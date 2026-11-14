@@ -124,12 +124,16 @@ async function configureGovernance(
       ja: '日本語',
       ko: '한국어',
       es: 'Español',
+      de: 'Deutsch',
+      fr: 'Français',
+      it: 'Italiano',
+      pt: 'Português',
     };
     const locale =
       value ||
       (await ui?.choose(
         'Language',
-        ['auto', 'zh-CN', 'en', 'ru', 'ja', 'ko', 'es'].map((value) => ({
+        ['auto', ...locales].map((value) => ({
           value,
           command: names[value],
           description: value,
@@ -137,7 +141,7 @@ async function configureGovernance(
       ));
     if (!locale) return notice(saved.language || 'auto');
     if (!['auto', ...locales].includes(locale))
-      throw new Error('Language must be auto, en, zh-CN, ru, ja, ko or es.');
+      throw new Error('Language must be auto, en, zh-CN, ru, ja, ko, es, de, fr, it or pt.');
     saveSettings({ language: locale });
     if (ui?.setLanguage) ui.setLanguage(resolveLocale(locale));
     return notice('Language: ' + locale);

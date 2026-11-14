@@ -847,7 +847,10 @@ program
     '--max-output-tokens <count>',
     'output budget including thinking (automatic for known models)',
   )
-  .option('--language <locale>', 'auto, en, zh-CN, ja, ko or es; JSON system fields stay English')
+  .option(
+    '--language <locale>',
+    'auto, en, zh-CN, ja, ko, es, ru, de, fr, it or pt; JSON system fields stay English',
+  )
   .option('--sandbox-image <image>', 'pre-pulled Linux image for Docker execution')
   .option('--model <id>', 'model ID')
   .option('--base-url <url>', 'provider API base')
