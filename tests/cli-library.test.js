@@ -35,6 +35,53 @@ test('download package preserves CLI official resources and excludes desktop imp
   const catalog = JSON.parse(await zip.file('extensions/catalog.json').async('string'));
   const official = JSON.parse(fs.readFileSync(path.join(root, 'extensions/catalog.json'), 'utf8')).filter(require('../cli/extension-policy').isCliExtension);
   assert.deepEqual(catalog.map(e => e.id), official.map(e => e.id));
+  const webSkills = {
+    'achernar-browser-automation': ['SKILL.md', 'references/command-recipes.md'],
+    'achernar-web-extraction': ['SKILL.md'],
+    'achernar-webapp-testing': ['SKILL.md', 'references/qa-workflow.md'],
+  };
+  for (const [name, resources] of Object.entries(webSkills)) {
+    assert.ok(catalog.some(entry => entry.kind === 'skills' && entry.name === name), `Packaged catalog is missing ${name}`);
+    for (const resource of resources) {
+      const file = `extensions/skills/achernar/${name}/${resource}`;
+      assert.ok(zip.file(file), file);
+      assert.equal(await zip.file(file).async('string'), fs.readFileSync(path.join(root, file), 'utf8'), file);
+    }
+  }
+  const designer = catalog.find(entry => entry.id === 'skills/achernar/achernar-designer');
+  assert.ok(designer, 'Designer must be discoverable in the packaged CLI catalog');
+  const designerRoot = path.join(root, 'extensions', designer.path);
+  const designerProject = path.join(home, 'designer-project');
+  const checkDesignerFiles = async (directory, relative = '') => {
+    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+      const resource = relative ? `${relative}/${entry.name}` : entry.name;
+      const source = path.join(directory, entry.name);
+      if (entry.isDirectory()) await checkDesignerFiles(source, resource);
+      else if (entry.isFile()) {
+        const packaged = `extensions/${designer.path}/${resource}`;
+        assert.ok(zip.file(packaged), packaged);
+        const data = await zip.file(packaged).async('nodebuffer');
+        assert.deepEqual(data, fs.readFileSync(source), packaged);
+        const extracted = path.join(designerProject, resource);
+        fs.mkdirSync(path.dirname(extracted), { recursive: true });
+        fs.writeFileSync(extracted, data);
+      }
+    }
+  };
+  await checkDesignerFiles(designerRoot);
+  for (const resource of ['scripts/motion-plan.cjs', 'scripts/render-video.cjs', 'assets/motion-presets.json', 'assets/templates/video-starter.html', 'references/motion-direction.md', 'references/scene-recipes.md', 'assets/fonts/LICENSE.md']) {
+    assert.ok(zip.file(`extensions/${designer.path}/${resource}`), resource);
+  }
+  const runDesigner = args => JSON.parse(require('node:child_process').execFileSync(process.execPath, ['scripts/motion-plan.cjs', ...args], { cwd: designerProject, encoding: 'utf8' }));
+  assert.ok(runDesigner(['list', '--query', 'editorial-contrast']).some(preset => preset.id === 'editorial-contrast'));
+  const generated = runDesigner(['create', '--preset', 'editorial-contrast', '--title', 'Packaged animation', '--duration', '1', '--fps', '2', '--size', '640x360', '--seed', '42', '--out', 'new.html']);
+  assert.equal(generated.frames, 2);
+  assert.equal(runDesigner(['validate', 'new.motion.json']).valid, true);
+  const rebuilt = runDesigner(['build', '--plan', 'new.motion.json', '--out', 'revised.html']);
+  assert.equal(rebuilt.frames, 2);
+  assert.ok(fs.existsSync(path.join(designerProject, 'revised.motion.json')));
+  const exporterHelp = require('node:child_process').execFileSync(process.execPath, ['scripts/render-video.cjs', '--help'], { cwd: designerProject, encoding: 'utf8' });
+  assert.match(exporterHelp, /--input scene.html/);
   for (const file of ['src/services/tools.js', 'src/services/agent-desktop-host.js', 'src/services/computer.js', 'src/services/memory.js', 'src/services/skill-policy.js']) assert.equal(zip.file(file), null, file);
   assert.ok(zip.file('src/services/core-tools.js'));
   assert.ok(!Object.keys(zip.files).some(file => /achernar-(computer-use|windows-automation|desktop-pet|appearance|voice-stack)\//.test(file)));

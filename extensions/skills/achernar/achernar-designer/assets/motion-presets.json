@@ -1,0 +1,653 @@
+{
+  "version": 1,
+  "presets": [
+    {
+      "id": "editorial-contrast",
+      "name": "Editorial Contrast",
+      "intent": "A concise point of view with typographic contrast and a clear final statement.",
+      "tags": [
+        "serif",
+        "balanced",
+        "low",
+        "title",
+        "kinetic-type",
+        "spotlight",
+        "closing"
+      ],
+      "background": "#f3f0e8",
+      "foreground": "#191a1b",
+      "accent": "#c4472d",
+      "muted": "#8a857b",
+      "fontFamily": "Georgia, serif",
+      "energy": "balanced",
+      "density": "low",
+      "recipes": [
+        "title",
+        "kinetic-type",
+        "spotlight",
+        "closing"
+      ]
+    },
+    {
+      "id": "precision-grid",
+      "name": "Precision Grid",
+      "intent": "Explain relationships and measured progress with a stable underlying grid.",
+      "tags": [
+        "mono",
+        "calm",
+        "medium",
+        "title",
+        "diagram",
+        "metrics",
+        "closing"
+      ],
+      "background": "#101416",
+      "foreground": "#e8f0ed",
+      "accent": "#b6d96b",
+      "muted": "#6d807a",
+      "fontFamily": "ui-monospace, SFMono-Regular, Consolas, monospace",
+      "energy": "calm",
+      "density": "medium",
+      "recipes": [
+        "title",
+        "diagram",
+        "metrics",
+        "closing"
+      ]
+    },
+    {
+      "id": "quiet-product",
+      "name": "Quiet Product",
+      "intent": "Give a real product feature a patient reveal and an uncomplicated next step.",
+      "tags": [
+        "sans",
+        "calm",
+        "low",
+        "title",
+        "spotlight",
+        "cards",
+        "closing"
+      ],
+      "background": "#f6f7f8",
+      "foreground": "#1a2026",
+      "accent": "#3d698e",
+      "muted": "#71808d",
+      "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+      "energy": "calm",
+      "density": "low",
+      "recipes": [
+        "title",
+        "spotlight",
+        "cards",
+        "closing"
+      ]
+    },
+    {
+      "id": "signal-terminal",
+      "name": "Signal Terminal",
+      "intent": "Reveal code or an engineering concept without pretending a command has executed.",
+      "tags": [
+        "mono",
+        "balanced",
+        "medium",
+        "title",
+        "code",
+        "diagram",
+        "closing"
+      ],
+      "background": "#111813",
+      "foreground": "#dee9df",
+      "accent": "#9dcf9d",
+      "muted": "#758c77",
+      "fontFamily": "ui-monospace, SFMono-Regular, Consolas, monospace",
+      "energy": "balanced",
+      "density": "medium",
+      "recipes": [
+        "title",
+        "code",
+        "diagram",
+        "closing"
+      ]
+    },
+    {
+      "id": "architectural-line",
+      "name": "Architectural Line",
+      "intent": "Build a spatial explanation from alignment, edges, and deliberate negative space.",
+      "tags": [
+        "serif",
+        "calm",
+        "low",
+        "title",
+        "diagram",
+        "spotlight",
+        "closing"
+      ],
+      "background": "#eae5db",
+      "foreground": "#302e29",
+      "accent": "#95613f",
+      "muted": "#948f84",
+      "fontFamily": "Georgia, serif",
+      "energy": "calm",
+      "density": "low",
+      "recipes": [
+        "title",
+        "diagram",
+        "spotlight",
+        "closing"
+      ]
+    },
+    {
+      "id": "tactile-paper",
+      "name": "Tactile Paper",
+      "intent": "Present human-scale ideas as ordered cards on a warm, flat paper field.",
+      "tags": [
+        "serif",
+        "calm",
+        "medium",
+        "title",
+        "cards",
+        "kinetic-type",
+        "closing"
+      ],
+      "background": "#f1e4ce",
+      "foreground": "#32271f",
+      "accent": "#aa543c",
+      "muted": "#a68d75",
+      "fontFamily": "Georgia, serif",
+      "energy": "calm",
+      "density": "medium",
+      "recipes": [
+        "title",
+        "cards",
+        "kinetic-type",
+        "closing"
+      ]
+    },
+    {
+      "id": "kinetic-poster",
+      "name": "Kinetic Poster",
+      "intent": "Make a short phrase carry the energy through large type and decisive cuts.",
+      "tags": [
+        "display",
+        "bold",
+        "low",
+        "kinetic-type",
+        "title",
+        "cards",
+        "closing"
+      ],
+      "background": "#e9e727",
+      "foreground": "#111308",
+      "accent": "#d74721",
+      "muted": "#77752a",
+      "fontFamily": "Impact, Haettenschweiler, Arial Narrow Bold, sans-serif",
+      "energy": "bold",
+      "density": "low",
+      "recipes": [
+        "kinetic-type",
+        "title",
+        "cards",
+        "closing"
+      ]
+    },
+    {
+      "id": "sports-impact",
+      "name": "Sports Impact",
+      "intent": "Use quick directional entrances followed by a stable result or subject hold.",
+      "tags": [
+        "display",
+        "bold",
+        "medium",
+        "title",
+        "spotlight",
+        "kinetic-type",
+        "closing"
+      ],
+      "background": "#121212",
+      "foreground": "#f5f5ee",
+      "accent": "#f1682a",
+      "muted": "#85857f",
+      "fontFamily": "Impact, Haettenschweiler, Arial Narrow Bold, sans-serif",
+      "energy": "bold",
+      "density": "medium",
+      "recipes": [
+        "title",
+        "spotlight",
+        "kinetic-type",
+        "closing"
+      ]
+    },
+    {
+      "id": "luxury-monochrome",
+      "name": "Luxury Monochrome",
+      "intent": "Let fine type, controlled scale, and long quiet intervals carry the subject.",
+      "tags": [
+        "serif",
+        "calm",
+        "low",
+        "title",
+        "spotlight",
+        "cards",
+        "closing"
+      ],
+      "background": "#111112",
+      "foreground": "#f5f1e8",
+      "accent": "#bca87a",
+      "muted": "#85827c",
+      "fontFamily": "Georgia, serif",
+      "energy": "calm",
+      "density": "low",
+      "recipes": [
+        "title",
+        "spotlight",
+        "cards",
+        "closing"
+      ]
+    },
+    {
+      "id": "soft-organic",
+      "name": "Soft Organic",
+      "intent": "Connect gentle motion and rounded relationships with a grounded natural palette.",
+      "tags": [
+        "sans",
+        "calm",
+        "low",
+        "title",
+        "diagram",
+        "cards",
+        "closing"
+      ],
+      "background": "#ecefe3",
+      "foreground": "#283527",
+      "accent": "#7b9471",
+      "muted": "#89957d",
+      "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+      "energy": "calm",
+      "density": "low",
+      "recipes": [
+        "title",
+        "diagram",
+        "cards",
+        "closing"
+      ]
+    },
+    {
+      "id": "scientific-field",
+      "name": "Scientific Field",
+      "intent": "Show a process as legible steps and annotated relationships rather than decoration.",
+      "tags": [
+        "mono",
+        "balanced",
+        "medium",
+        "title",
+        "diagram",
+        "metrics",
+        "closing"
+      ],
+      "background": "#081b24",
+      "foreground": "#e4f2f2",
+      "accent": "#67c8cd",
+      "muted": "#708d94",
+      "fontFamily": "ui-monospace, SFMono-Regular, Consolas, monospace",
+      "energy": "balanced",
+      "density": "medium",
+      "recipes": [
+        "title",
+        "diagram",
+        "metrics",
+        "closing"
+      ]
+    },
+    {
+      "id": "data-editorial",
+      "name": "Data Editorial",
+      "intent": "Lead with an evidence-backed claim and explain the measure before the conclusion.",
+      "tags": [
+        "sans",
+        "balanced",
+        "medium",
+        "title",
+        "metrics",
+        "diagram",
+        "closing"
+      ],
+      "background": "#f4f3ed",
+      "foreground": "#242c32",
+      "accent": "#b75939",
+      "muted": "#929991",
+      "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+      "energy": "balanced",
+      "density": "medium",
+      "recipes": [
+        "title",
+        "metrics",
+        "diagram",
+        "closing"
+      ]
+    },
+    {
+      "id": "modular-blocks",
+      "name": "Modular Blocks",
+      "intent": "Assemble reusable parts into a clear hierarchy with one emphasis at a time.",
+      "tags": [
+        "sans",
+        "balanced",
+        "high",
+        "title",
+        "cards",
+        "diagram",
+        "closing"
+      ],
+      "background": "#eaeaea",
+      "foreground": "#1b1b1b",
+      "accent": "#26674f",
+      "muted": "#878787",
+      "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+      "energy": "balanced",
+      "density": "high",
+      "recipes": [
+        "title",
+        "cards",
+        "diagram",
+        "closing"
+      ]
+    },
+    {
+      "id": "warm-explainer",
+      "name": "Warm Explainer",
+      "intent": "Teach an unfamiliar idea with plain labels, a visible sequence, and generous pacing.",
+      "tags": [
+        "sans",
+        "calm",
+        "medium",
+        "title",
+        "diagram",
+        "cards",
+        "closing"
+      ],
+      "background": "#fff3df",
+      "foreground": "#41372b",
+      "accent": "#cf7535",
+      "muted": "#9c8a70",
+      "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+      "energy": "calm",
+      "density": "medium",
+      "recipes": [
+        "title",
+        "diagram",
+        "cards",
+        "closing"
+      ]
+    },
+    {
+      "id": "neon-trace",
+      "name": "Neon Trace",
+      "intent": "Use one luminous accent to trace a technical relationship on a quiet dark field.",
+      "tags": [
+        "mono",
+        "bold",
+        "low",
+        "title",
+        "code",
+        "diagram",
+        "closing"
+      ],
+      "background": "#10151d",
+      "foreground": "#eef3fb",
+      "accent": "#b3e850",
+      "muted": "#748193",
+      "fontFamily": "ui-monospace, SFMono-Regular, Consolas, monospace",
+      "energy": "bold",
+      "density": "low",
+      "recipes": [
+        "title",
+        "code",
+        "diagram",
+        "closing"
+      ]
+    },
+    {
+      "id": "ink-and-rule",
+      "name": "Ink And Rule",
+      "intent": "Structure an editorial sequence with rules, contrasting text sizes, and clean reveals.",
+      "tags": [
+        "serif",
+        "balanced",
+        "low",
+        "kinetic-type",
+        "cards",
+        "title",
+        "closing"
+      ],
+      "background": "#f5f2e8",
+      "foreground": "#20201d",
+      "accent": "#9d403b",
+      "muted": "#8e8a7e",
+      "fontFamily": "Georgia, serif",
+      "energy": "balanced",
+      "density": "low",
+      "recipes": [
+        "kinetic-type",
+        "cards",
+        "title",
+        "closing"
+      ]
+    },
+    {
+      "id": "wireframe-blueprint",
+      "name": "Wireframe Blueprint",
+      "intent": "Make systems understandable through labeled nodes and explicit dependencies.",
+      "tags": [
+        "mono",
+        "calm",
+        "high",
+        "title",
+        "diagram",
+        "code",
+        "closing"
+      ],
+      "background": "#101f2d",
+      "foreground": "#dfeaf3",
+      "accent": "#89bdcf",
+      "muted": "#6f8d9f",
+      "fontFamily": "ui-monospace, SFMono-Regular, Consolas, monospace",
+      "energy": "calm",
+      "density": "high",
+      "recipes": [
+        "title",
+        "diagram",
+        "code",
+        "closing"
+      ]
+    },
+    {
+      "id": "gallery-still",
+      "name": "Gallery Still",
+      "intent": "Frame the subject with generous margins and let it rest after the reveal.",
+      "tags": [
+        "serif",
+        "calm",
+        "low",
+        "title",
+        "spotlight",
+        "cards",
+        "closing"
+      ],
+      "background": "#eeece6",
+      "foreground": "#262623",
+      "accent": "#a06545",
+      "muted": "#979389",
+      "fontFamily": "Georgia, serif",
+      "energy": "calm",
+      "density": "low",
+      "recipes": [
+        "title",
+        "spotlight",
+        "cards",
+        "closing"
+      ]
+    },
+    {
+      "id": "contrast-archive",
+      "name": "Contrast Archive",
+      "intent": "Organize a collection with numbered rhythm, stable alignment, and a single accent.",
+      "tags": [
+        "serif",
+        "balanced",
+        "medium",
+        "title",
+        "cards",
+        "metrics",
+        "closing"
+      ],
+      "background": "#202020",
+      "foreground": "#efece3",
+      "accent": "#e0b151",
+      "muted": "#969186",
+      "fontFamily": "Georgia, serif",
+      "energy": "balanced",
+      "density": "medium",
+      "recipes": [
+        "title",
+        "cards",
+        "metrics",
+        "closing"
+      ]
+    },
+    {
+      "id": "chapter-cards",
+      "name": "Chapter Cards",
+      "intent": "Divide a narrative into distinct typographic beats with useful reading holds.",
+      "tags": [
+        "serif",
+        "balanced",
+        "low",
+        "title",
+        "kinetic-type",
+        "cards",
+        "closing"
+      ],
+      "background": "#efe5d6",
+      "foreground": "#28221c",
+      "accent": "#9b4837",
+      "muted": "#9a8874",
+      "fontFamily": "Georgia, serif",
+      "energy": "balanced",
+      "density": "low",
+      "recipes": [
+        "title",
+        "kinetic-type",
+        "cards",
+        "closing"
+      ]
+    },
+    {
+      "id": "dashboard-evidence",
+      "name": "Dashboard Evidence",
+      "intent": "Explain trustworthy measurements with explicit labels and restrained numeric motion.",
+      "tags": [
+        "sans",
+        "calm",
+        "high",
+        "title",
+        "metrics",
+        "cards",
+        "closing"
+      ],
+      "background": "#10191b",
+      "foreground": "#e5eeee",
+      "accent": "#72b6a4",
+      "muted": "#748f90",
+      "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+      "energy": "calm",
+      "density": "high",
+      "recipes": [
+        "title",
+        "metrics",
+        "cards",
+        "closing"
+      ]
+    },
+    {
+      "id": "human-notes",
+      "name": "Human Notes",
+      "intent": "Make a practical message feel personal through warm spacing and conversational copy.",
+      "tags": [
+        "serif",
+        "calm",
+        "medium",
+        "title",
+        "cards",
+        "kinetic-type",
+        "closing"
+      ],
+      "background": "#f5e9d9",
+      "foreground": "#3d3027",
+      "accent": "#bd6446",
+      "muted": "#9c8879",
+      "fontFamily": "Georgia, serif",
+      "energy": "calm",
+      "density": "medium",
+      "recipes": [
+        "title",
+        "cards",
+        "kinetic-type",
+        "closing"
+      ]
+    },
+    {
+      "id": "interface-story",
+      "name": "Interface Story",
+      "intent": "Demonstrate a real interface change from context through action to visible outcome.",
+      "tags": [
+        "sans",
+        "balanced",
+        "medium",
+        "title",
+        "cards",
+        "spotlight",
+        "closing"
+      ],
+      "background": "#16191c",
+      "foreground": "#edf0f2",
+      "accent": "#7dafa5",
+      "muted": "#7e898f",
+      "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+      "energy": "balanced",
+      "density": "medium",
+      "recipes": [
+        "title",
+        "cards",
+        "spotlight",
+        "closing"
+      ]
+    },
+    {
+      "id": "color-block-play",
+      "name": "Color Block Play",
+      "intent": "Use confident flat color and simple geometric changes for an upbeat short message.",
+      "tags": [
+        "display",
+        "bold",
+        "low",
+        "kinetic-type",
+        "cards",
+        "diagram",
+        "closing"
+      ],
+      "background": "#e85c3a",
+      "foreground": "#fff2da",
+      "accent": "#f7d154",
+      "muted": "#ffbea0",
+      "fontFamily": "Impact, Haettenschweiler, Arial Narrow Bold, sans-serif",
+      "energy": "bold",
+      "density": "low",
+      "recipes": [
+        "kinetic-type",
+        "cards",
+        "diagram",
+        "closing"
+      ]
+    }
+  ]
+}

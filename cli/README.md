@@ -144,7 +144,7 @@ achernar tool-call files '{"action":"read","path":"package.json"}'
 
 ## 扩展导入与联网
 
-官方 Achernar Skills 和 Plugins 全部随 ZIP 打包，作为受保护的内置库保留。用户导入内容位于独立目录，不覆盖官方资源，界面不提供删除官方扩展的入口。
+CLI 能力白名单内的官方 Achernar Skills 和 Plugins 随 ZIP 打包，作为受保护的内置库保留；桌面专用资源不进入 CLI 包。用户导入内容位于独立目录，不覆盖官方资源，界面不提供删除官方扩展的入口。
 
 - `/skills`：查看、调用、导入含 `SKILL.md` 的目录。
 - `/plugins`：查看、调用、导入含 `README.md` 和可选 `.mcp.json` 的目录。
@@ -161,7 +161,7 @@ achernar tool-call files '{"action":"read","path":"package.json"}'
 
 联网可以直接调用 `web.search` / `web.read`，或通过 MCP 调用官方检索插件。内置 `achernar-web-research` 已补充 CLI 工具路径、官方文档优先、版本核对、按需读取、引用来源及查询失败处理。
 
-官方 `achernar-coding` 用于编程实现和验证，`achernar-ui-design` 用于网站与软件界面。UI Skill 附带三套可运行的原创 HTML 模板：`workbench`（工作台）、`data-overview`（数据概览）、`editorial`（内容展示）。均支持离线运行、SVG、深浅色和窄屏。Agent 可用 `files.write` 的 `template` 参数直接复制到新 `.html` 文件，再按任务改造；复制不需要逐字生成模板，仍受实时审批和只读模式限制，不覆盖现有文件。可通过 `/skills` 选择 UI Skill；自然语言 UI 任务也有自动路由提示。模板含示例数据，接入真实业务仍需实现并验证。
+官方 `achernar-coding` 用于编程实现和验证，`achernar-ui-design` 用于网站与软件界面。UI Skill 附带三套可运行的原创 HTML 模板：`workbench`（工作台）、`data-overview`（数据概览）、`editorial`（内容展示）。均支持离线运行、SVG、深浅色和窄屏。CLI Agent 通过 `skills` 的 `read` 操作取得模板资源，再将返回的 HTML 作为 `files.write` 的 `content` 写入新文件并按任务改造；当前 CLI 文件工具不提供 `template` 参数。写入仍受实时审批和只读模式限制，不覆盖现有文件。可通过 `/skills` 选择 UI Skill；自然语言 UI 任务也有自动路由提示。模板含示例数据，接入真实业务仍需实现并验证。
 
 ## Token 状态
 
@@ -322,3 +322,23 @@ npm run eval:cli -- --live --models model-a,model-b --out output/eval-matrix-uni
 评测先验证阈值、费率和预算，再创建产物并请求模型。覆盖端点或接口格式时不读取旧端点的已保存密钥；覆盖模型时不沿用旧费率和上下文容量。失败报告保留此前已报告的 Token 和最后费用状态，并用 `usageComplete:false` 标明用量不完整，不将缺失用量记为零。
 
 `files.edit` 同时接受 `oldText + content` 和 `oldText + newText`。两者使用同一差异预览、审批、写入和自动诊断链路；两个替换值冲突会拒绝，拒批或文件已变化时不写入。`newText` 不用于 `files.write`。
+
+动画与视频任务可读取 `achernar-designer`：包含 24 个原创可修改方向、八类场景方案、
+确定性 HTML starter 和本地逐帧导出脚本。通过 `skills` 的 `read` 操作取得
+`scripts/motion-plan.cjs`、`scripts/render-video.cjs`、`assets/motion-presets.json` 与
+`assets/templates/video-starter.html`，按相同相对目录写入项目；无需 Desktop 源码或相邻仓库。
+随后可运行：
+
+```sh
+node scripts/motion-plan.cjs list --query editorial
+node scripts/motion-plan.cjs create --preset editorial-contrast --title "A clearer workflow" --duration 12 --fps 30 --size 1920x1080 --seed 42 --out new.html
+node scripts/motion-plan.cjs validate new.motion.json
+node scripts/motion-plan.cjs build --plan edited.motion.json --out revised.html
+node scripts/render-video.cjs --input revised.html --out frames-v1 --fps 30 --video final.mp4
+```
+
+先编辑并另存 `edited.motion.json` 再 build；HTML 与同名 `.motion.json` 均拒绝覆盖。
+planner 需要 Node.js；导出另需项目显式安装 `playwright-core` 和本地 Chrome/Edge，
+仅 MP4 编码需要 FFmpeg。导出范围是 `[from, to)`，无多余结尾帧；
+完整依赖、可选参数、字体与音频要求见 Skill 的 `references/video-pipeline.md`。
+生成内容是可改 starter，用户品牌、真实素材和最终阅读速度仍需逐项确认。

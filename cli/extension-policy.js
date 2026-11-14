@@ -14,6 +14,7 @@ const skills = new Set([
   'achernar-code-review',
   'achernar-codebase-inspection',
   'achernar-debugging',
+  'achernar-designer',
   'achernar-electron-ui',
   'achernar-ui-design',
   'achernar-implementation',
@@ -22,6 +23,9 @@ const skills = new Set([
   'achernar-security',
   'achernar-verification',
   'achernar-web-research',
+  'achernar-browser-automation',
+  'achernar-web-extraction',
+  'achernar-webapp-testing',
   'achernar-coding',
 ]);
 function isCliExtension(entry) {

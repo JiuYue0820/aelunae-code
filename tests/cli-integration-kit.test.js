@@ -40,5 +40,5 @@ test('CLI extension catalog excludes desktop control resources while desktop cat
     assert.ok(!items.some(item => item.name === name), name);
     assert.ok(!library.servers(root).some(server => server.name === name), name);
   }
-  for (const name of ['achernar-coding', 'achernar-ui-design', 'achernar-web-research', 'achernar-git-tools']) assert.ok(items.some(item => item.name === name));
+  for (const name of ['achernar-coding', 'achernar-ui-design', 'achernar-designer', 'achernar-web-research', 'achernar-git-tools']) assert.ok(items.some(item => item.name === name));
 });

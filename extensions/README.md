@@ -2,15 +2,16 @@
 
 This directory contains the first-party Achernar extension catalog.
 
-- `plugins/achernar/` contains eleven maintained integrations. Web Search,
+- `plugins/achernar/` contains ten maintained integrations. Web Search,
   Project Tools, Runtime Checks, Git Tools, JSON Tools, and Package Tools expose
   local stdio MCP servers. Context7 connects to Upstash's official remote MCP;
   its service and documentation remain third-party resources. Computer Use,
-  Memory, Appearance, and Desktop Pet document the capabilities already owned
+  Memory, and Appearance document the capabilities already owned
   by the Electron runtime.
-- `skills/achernar/` contains sixteen focused Skills with project-specific
+- `skills/achernar/` contains twenty-two focused Skills with project-specific
   instructions. Their descriptions and validation rules are independent of
-  any external host.
+  any external host. The catalog builder takes each Skill's description from
+  its own SKILL.md frontmatter, so entries stay distinguishable in `skills.list`.
 - `plugins/user/` and `skills/user/` are reserved for directories explicitly
   imported by the user. The catalog rebuild script never copies a remote
   marketplace or scans outside these buckets.
@@ -42,3 +43,19 @@ configurations in total and keeps them disabled until selected. Git Tools needs
 Git on PATH and a repository under its configured `ACHERNAR_PROJECT_ROOT`.
 Shared MCP registration helpers live in `extensions/lib/`; these plugins run
 within the Achernar distribution and use its installed dependencies.
+
+The three new web-interaction Skills are `achernar-browser-automation`
+(live-page operation via the agent-browser CLI with consent gates and session
+hygiene), `achernar-web-extraction` (clean markdown extraction and bounded
+crawls via the defuddle CLI), and `achernar-webapp-testing` (scripted
+Playwright checks plus repro-first exploratory QA). They complement
+`achernar-web-research`, which remains the entry point for search, reading and
+citations; their texts are original Achernar instructions and no third-party
+Skill package is vendored.
+
+`achernar-designer` adds original motion direction, eight scene recipe families,
+24 editable direction presets, deterministic HTML rendering, and local PNG/MP4
+export helpers. Its scripts and assets are self-contained and ship in the CLI
+package; Node.js, an explicit `playwright-core` dependency, a local browser, and
+optional FFmpeg are project prerequisites rather than bundled exporters. Read
+the Skill's `references/video-pipeline.md` for resource copying and commands.

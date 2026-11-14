@@ -25,6 +25,19 @@ function sourceFor(relative) {
   return first === 'achernar' ? 'Achernar Project' : first === 'user' ? '用户导入' : null;
 }
 
+// Skills surface their catalog description through skills.list; the frontmatter
+// description of each SKILL.md is authoritative, so identical placeholder rows
+// would make same-bucket skills indistinguishable to the host.
+function readSkillDescription(document) {
+  const lines = fs.readFileSync(document, 'utf8').split(/\r?\n/);
+  if (lines[0] !== '---') return '';
+  for (let index = 1; index < lines.length && lines[index] !== '---'; index += 1) {
+    const match = /^description:\s*(.+)$/.exec(lines[index]);
+    if (match) return match[1].trim();
+  }
+  return '';
+}
+
 function scanSkillDirectory(directory, source) {
   if (!isDirectory(directory)) return;
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
@@ -42,7 +55,7 @@ function scanSkillDirectory(directory, source) {
       path: portable(directory),
       document: portable(document),
       status: 'imported',
-      description: 'Achernar Skill instructions'
+      description: readSkillDescription(document) || 'Achernar Skill instructions'
     });
   }
 }

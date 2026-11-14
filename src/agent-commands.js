@@ -11,7 +11,6 @@
     ['models', '模型管理', '配置服务商与模型', 'boxes', 'local'],
     ['skills', '插件与 Skills', '查看和管理可用扩展', 'blocks', 'local'],
     ['memory', '记忆', '查看已保存的记忆', 'brain', 'local'],
-    ['pet', '桌面伙伴', '打开官方桌宠', 'orbit', 'local'],
     ['stop', '停止执行', '停止当前任务', 'square', 'local'],
     ['help', '指令说明', '查看键盘操作与调用方式', 'circle-help', 'local'],
   ].map(([id, label, description, icon, type]) => ({ id, command: '/' + id, label, description, icon, type, group: '常用指令' }));
