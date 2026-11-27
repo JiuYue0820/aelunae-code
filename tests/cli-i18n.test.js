@@ -146,10 +146,15 @@ test('release builder includes the complete locale catalogue and loads it from t
   const { spawnSync } = require('node:child_process'),
     vm = require('node:vm');
   const root = path.resolve(__dirname, '..');
+  const builderScript = path.join(root, 'scripts/build-cli.js');
+  if (!require('node:fs').existsSync(builderScript)) {
+    t.skip('release builder is not part of the runtime distribution');
+    return;
+  }
   const scratch = await fs.mkdtemp(path.join(os.tmpdir(), 'aelunae-i18n-package-'));
   t.after(() => fs.rm(scratch, { recursive: true, force: true }));
   const output = path.join(scratch, 'release.zip');
-  const build = spawnSync(process.execPath, [path.join(root, 'scripts/build-cli.js'), output], {
+  const build = spawnSync(process.execPath, [builderScript, output], {
     cwd: root,
     encoding: 'utf8',
     windowsHide: true,

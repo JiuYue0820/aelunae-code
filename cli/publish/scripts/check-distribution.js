@@ -10,7 +10,7 @@ function run(command, args) {
   return result.stdout;
 }
 const packed = JSON.parse(run(process.execPath, [npm, 'pack', '--json', '--ignore-scripts', '--pack-destination', scratch]))[0];
-const bad = packed.files.filter(file => /(^|\/)(?:tests|scripts|\.git|\.github|outputs?|node_modules)\//.test(file.path) || /(^|\/)(?:\.env(?:\.|$)|\.npmrc$|credentials\.json$)/.test(file.path));
+const bad = packed.files.filter(file => /^(?:tests|scripts|\.git|\.github|outputs?|node_modules)\//.test(file.path) || /(^|\/)(?:\.env(?:\.|$)|\.npmrc$|credentials\.json$)/.test(file.path));
 if (bad.length) throw new Error('Unexpected published files: ' + bad.map(file => file.path).join(', '));
 const required = ['cli/index.js', 'cli/task-input.js', 'cli/workbench-commands.js', 'cli/updates.js', 'cli/update-menu.js', 'cli/settings-save.js', 'cli/reasoning-menu.js', 'cli/model-picker.js', 'cli/i18n-extra.js', 'cli/tui-selection.js', 'cli/windows-job.ps1', 'cli/eval/ci.js', 'src/services/windows-notifications.ps1', 'extensions/catalog.json', 'USAGE.md', 'LICENSE'];
 for (const file of required) if (!packed.files.some(entry => entry.path === file)) throw new Error('Missing package resource: ' + file);

@@ -4,7 +4,7 @@ async function buildCliPackage(root, output) {
   const files = ['cli/index.js', 'cli/README.md', 'src/runtime-settings.js', 'src/agent-commands.js', 'src/reasoning.js', 'src/provider-formats.js', ...['agent-core', 'agent-workflow', 'coding-context', 'providers', 'llm-protocols', 'core-tools', 'project-path', 'commands', 'approval', 'extensions', 'mcp', 'file-drafts', 'subagents'].map(name => `src/services/${name}.js`), 'extensions/plugins/aelunae/aelunae-web-search/search.js'];
   files.push('src/services/task-notifications.js', 'src/services/windows-notifications.js', 'src/services/windows-notifications.ps1');
   files.push('src/services/execution-context.js');
-  files.push(...['search-worker', 'bounded-worker', 'file-mutation', 'file-diagnostics', 'diagnostics-worker'].map(name => `src/services/${name}.js`));
+  files.push(...['search-worker', 'bounded-worker', 'file-mutation', 'file-diagnostics', 'diagnostics-pool', 'diagnostics-worker'].map(name => `src/services/${name}.js`));
   files.push('src/services/turn-history.js');
   files.push(...['git-tools', 'machine-output', 'model-runtime', 'tool-hooks', 'session-export', 'session-history', 'governance-menu', 'i18n'].map(name => `cli/${name}.js`));
   files.push(...['tasks', 'report', 'index', 'matrix', 'ci'].map(name => `cli/eval/${name}.js`));
