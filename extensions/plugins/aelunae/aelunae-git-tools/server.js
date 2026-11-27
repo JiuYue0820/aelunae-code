@@ -6,7 +6,7 @@ const { execFile } = require('node:child_process');
 const { promisify } = require('node:util');
 const { createServer, z } = require('../../../lib/mcp-server');
 const exec = promisify(execFile);
-const root = fs.realpathSync(process.env.AELUNAE_PROJECT_ROOT || process.cwd());
+const root = fs.realpathSync.native(process.env.AELUNAE_PROJECT_ROOT || process.cwd());
 const server = createServer('aelunae-git-tools');
 const repo = z.string().max(1024).default('.').describe('Repository directory relative to AELUNAE_PROJECT_ROOT.');
 function inside(target) {
@@ -28,9 +28,9 @@ async function git(directory, args, signal) {
 }
 async function inspect(repo, args, signal) {
   if (path.isAbsolute(repo)) throw new Error('Use a relative repository path');
-  const directory = inside(fs.realpathSync(inside(path.resolve(root, repo))));
+  const directory = inside(fs.realpathSync.native(inside(path.resolve(root, repo))));
   const top = (await git(directory, ['rev-parse', '--show-toplevel'], signal)).trim();
-  inside(fs.realpathSync(top));
+  inside(fs.realpathSync.native(top));
   const output = await git(directory, args, signal);
   return { repository: top, truncated: output.length > 50000, output: output.slice(0,50000) };
 }

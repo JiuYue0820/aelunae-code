@@ -10,11 +10,13 @@ test('workspace routes admitted paths, requires consent for new roots, and rejec
   const root = temp(), other = temp(), forbidden = temp(); fs.writeFileSync(path.join(other, 'original.txt'), 'data');
   let approvals = 0;
   const workspace = createWorkspace(root, [other], async () => { approvals++; return false; });
-  const resolved = await workspace.resolveFile({ action: 'read', path: path.join(other, 'original.txt') }); assert.equal(resolved.project, fs.realpathSync(other)); assert.equal(resolved.args.path, 'original.txt');
-  assert.equal((await workspace.resolveTerminal({ command: 'pwd', reason: 'test', cwd: other })).project, fs.realpathSync(other));
+  const resolved = await workspace.resolveFile({ action: 'read', path: path.join(other, 'original.txt') }); assert.equal(resolved.project, fs.realpathSync.native(other)); assert.equal(resolved.args.path, 'original.txt');
+  const pending = await workspace.resolveFile({ action: 'write', path: path.join(other, 'new', 'nested.txt') });
+  assert.deepEqual([pending.project, pending.args.path], [fs.realpathSync.native(other), path.join('new', 'nested.txt')]);
+  assert.equal((await workspace.resolveTerminal({ command: 'pwd', reason: 'test', cwd: other })).project, fs.realpathSync.native(other));
   await assert.rejects(workspace.resolveFile({ action: 'write', path: path.join(forbidden, 'bad.txt') }), /not admitted/);
   assert.equal((await workspace.add(forbidden)).denied, true); assert.equal(approvals, 1);
-  await workspace.add(forbidden, false); assert.equal((await workspace.resolveFile({ action: 'write', root: forbidden, path: 'new.txt' })).project, fs.realpathSync(forbidden));
+  await workspace.add(forbidden, false); assert.equal((await workspace.resolveFile({ action: 'write', root: forbidden, path: 'new.txt' })).project, fs.realpathSync.native(forbidden));
   const outside = temp(); fs.symlinkSync(outside, path.join(root, 'linked'), process.platform === 'win32' ? 'junction' : 'dir');
   await assert.rejects(workspace.resolveFile({ action: 'write', path: 'linked/no.txt' }), /链接/);
   const readonly = require('../src/services/agent-workflow').readOnly({ definitions: [workspace.definition], execute: (_name, args) => workspace.execute(args) });
@@ -24,12 +26,12 @@ test('workspace routes admitted paths, requires consent for new roots, and rejec
 test('CLI inherits launch cwd, performs cross-directory edits and commands, and restores roots on resume', async t => {
   const root = temp(), extra = temp(), home = temp(); let checked = false;
   const url = await server(t, body => {
-    const system = body.messages[0].content; assert.ok(system.includes(root)); assert.ok(system.includes(JSON.stringify(extra)));
+    const system = body.messages[0].content; assert.ok(system.includes(JSON.stringify(fs.realpathSync.native(root)))); assert.ok(system.includes(JSON.stringify(fs.realpathSync.native(extra))));
     if (body.messages.some(m => m.role === 'user' && m.content === 'resume roots')) { checked = true; return { choices: [{ message: { content: 'Roots restored.' } }] }; }
     const outputs = body.messages.filter(m => m.role === 'tool');
     if (!outputs.length) return { choices: [{ message: { tool_calls: [toolCall('primary', 'files', { action: 'write', path: 'primary.txt', content: 'root' }), toolCall('secondary', 'files', { action: 'write', root: extra, path: 'shared.txt', content: 'extra' })] } }] };
     if (outputs.length === 2) return { choices: [{ message: { tool_calls: [toolCall('cwd', 'terminal', { cwd: extra, command: 'node -p "process.cwd()"', reason: 'Check command directory' })] } }] };
-    assert.match(outputs.at(-1).content, /exitCode\":0/); assert.ok(JSON.parse(outputs.at(-1).content).stdout.trim() === fs.realpathSync(extra));
+    assert.match(outputs.at(-1).content, /exitCode\":0/); assert.ok(JSON.parse(outputs.at(-1).content).stdout.trim() === fs.realpathSync.native(extra));
     return { choices: [{ message: { content: 'Edited both directories and verified cwd.' } }] };
   });
   const env = { AELUNAE_CLI_HOME: home, AELUNAE_MODEL: 'fixture', AELUNAE_BASE_URL: url, AELUNAE_API_KEY: 'test-only' };
@@ -39,7 +41,7 @@ test('CLI inherits launch cwd, performs cross-directory edits and commands, and 
   assert.equal(result.code, 0, result.stdout + result.stderr);
   assert.equal(fs.readFileSync(path.join(root, 'primary.txt'), 'utf8'), 'root'); assert.equal(fs.readFileSync(path.join(extra, 'shared.txt'), 'utf8'), 'extra');
   const id = JSON.parse(result.stdout).data.sessionId, saved = JSON.parse(fs.readFileSync(require('../cli/session-records').sessionFile(home, id, root)));
-  assert.equal(saved.project, fs.realpathSync(root)); assert.ok(saved.directories.includes(fs.realpathSync(extra)));
+  assert.equal(saved.project, fs.realpathSync.native(root)); assert.ok(saved.directories.includes(fs.realpathSync.native(extra)));
   const resumed = await cli(['--json', 'resume', id, 'resume roots'], env, root); assert.equal(resumed.code, 0, resumed.stdout); assert.equal(checked, true);
 });
 test('CLI banner animation stops with cursor restored and plain mode emits no control codes', async () => {

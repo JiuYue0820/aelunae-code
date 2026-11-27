@@ -16,6 +16,26 @@ function contains(root, target) {
   const relative = path.relative(root, target);
   return relative !== '..' && !relative.startsWith('..' + path.sep) && !path.isAbsolute(relative);
 }
+// Keep the lexical route through junctions for projectPath's boundary check. Windows
+// also accepts DOS aliases for ordinary components, including parents of new files.
+function expandShortNames(target) {
+  if (process.platform !== 'win32' || !/~\d/.test(target)) return target;
+  const volume = path.parse(target).root;
+  let current = volume;
+  for (const component of target.slice(volume.length).split(path.sep)) {
+    const candidate = path.join(current, component);
+    current = candidate;
+    if (!/~\d/.test(component)) continue;
+    const entry = fs.lstatSync(candidate, { throwIfNoEntry: false });
+    if (entry && !entry.isSymbolicLink()) {
+      current = path.join(
+        path.dirname(candidate),
+        path.basename(fs.realpathSync.native(candidate)),
+      );
+    }
+  }
+  return current;
+}
 function createWorkspace(project, extras = [], approve = async () => false, changed = () => {}) {
   const root = directory(project),
     roots = [...new Set([root, ...extras.map((value) => directory(value, root))])];
@@ -40,7 +60,7 @@ function createWorkspace(project, extras = [], approve = async () => false, chan
     if (args.root != null && (typeof args.root !== 'string' || !args.root.trim()))
       throw new Error('root must be a directory path.');
     const anchor = args.root ? directory(args.root, root) : root;
-    const target = path.resolve(anchor, String(args.path || '.'));
+    const target = expandShortNames(path.resolve(anchor, String(args.path || '.')));
     // Prefer the narrowest admitted root so an overlapping directory keeps its own rules.
     const owner = roots
       .filter((candidate) => contains(candidate, target))
