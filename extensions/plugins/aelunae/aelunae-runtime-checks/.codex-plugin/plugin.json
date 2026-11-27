@@ -1,0 +1,19 @@
+{
+  "name": "aelunae-runtime-checks",
+  "version": "1.0.0",
+  "description": "Aelunae diagnostics for local model folders, WAV input, and OpenAI-compatible API reachability.",
+  "author": {
+    "name": "Aelunae Project"
+  },
+  "keywords": ["aelunae", "voice", "model", "diagnostics", "mcp"],
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Aelunae Runtime Checks",
+    "shortDescription": "Inspect voice assets and API reachability",
+    "longDescription": "Check local model directories, WAV metadata, and public OpenAI-compatible endpoint reachability without accepting credentials.",
+    "developerName": "Aelunae Project",
+    "category": "Developer Tools",
+    "capabilities": ["Diagnostics", "Read"],
+    "defaultPrompt": ["Check the configured voice runtime"]
+  }
+}

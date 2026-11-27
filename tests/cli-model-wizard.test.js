@@ -39,7 +39,7 @@ test('hover highlights choices without selecting; conversation aligns left and c
   assert.ok(frame.hitboxes.some(box => box.action === 'user-message')); ui.close();
 });
 test('Windows credential store encrypts on disk and round-trips without key in command arguments', { skip: process.platform !== 'win32' }, () => {
-  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'achernar-key-test-')), { createCredentialStore } = require('../cli/credentials');
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'aelunae-key-test-')), { createCredentialStore } = require('../cli/credentials');
   const store = createCredentialStore(home), key = 'fixture-key-only-12345', id = store.set('http://localhost:1234/v1', 'openai-chat-completions', key);
   const file = fs.readFileSync(path.join(home, 'credentials.json'), 'utf8'); assert.ok(!file.includes(key)); assert.match(file, /windows-dpapi-current-user/);
   assert.equal(createCredentialStore(home).get(id), key);

@@ -4,16 +4,16 @@ const { createTools } = require('../src/services/core-tools');
 const { createCliLibrary } = require('../cli/library');
 const { readOnly } = require('../src/services/agent-workflow');
 const { LiveControls } = require('../cli/live-controls');
-const root = path.resolve(__dirname, '..'), id = 'skills/achernar/achernar-ui-design';
+const root = path.resolve(__dirname, '..'), id = 'skills/aelunae/aelunae-ui-design';
 function setup(options = {}) {
-  const project = fs.mkdtempSync(path.join(os.tmpdir(), 'achernar-ui-template-')), events = [], tracked = [];
+  const project = fs.mkdtempSync(path.join(os.tmpdir(), 'aelunae-ui-template-')), events = [], tracked = [];
   const extensions = createCliLibrary(root, path.join(project, 'home'));
   const tools = createTools({ project, extensions, mode: 'all', signal: AbortSignal.timeout(10000), emit: e => events.push(e), trackMutation: async (operation, info) => { tracked.push(info); return operation(); }, ...options });
   return { tools, extensions, project, events, tracked };
 }
 test('official UI templates are discoverable and create exact assets with tracked changes', async () => {
   const { tools, extensions, project, events, tracked } = setup();
-  const found = await tools.execute('skills', { action: 'list', query: 'achernar-ui-design' }); assert.equal(found[0].id, id);
+  const found = await tools.execute('skills', { action: 'list', query: 'aelunae-ui-design' }); assert.equal(found[0].id, id);
   for (const template of ['workbench', 'data-overview', 'editorial']) {
     const resource = `assets/templates/${template}.html`, original = extensions.detail(id, resource).content;
     assert.ok(extensions.detail(id).files.includes(resource));
@@ -33,7 +33,7 @@ test('template writes preserve existing files, stay in workspace and validate ar
     { action: 'write', path: 'code.js', template: 'workbench' },
   ]) await assert.rejects(tools.execute('files', args));
   assert.equal(fs.readFileSync(path.join(project, 'existing.html'), 'utf8'), 'user content');
-  const outside = fs.mkdtempSync(path.join(os.tmpdir(), 'achernar-ui-outside-'));
+  const outside = fs.mkdtempSync(path.join(os.tmpdir(), 'aelunae-ui-outside-'));
   fs.symlinkSync(outside, path.join(project, 'link'), process.platform === 'win32' ? 'junction' : 'dir');
   await assert.rejects(tools.execute('files', { action: 'write', path: 'link/escape.html', template: 'workbench' }));
 });

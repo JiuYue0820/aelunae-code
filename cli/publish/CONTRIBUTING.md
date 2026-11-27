@@ -2,7 +2,7 @@
 
 Please open a focused issue with:
 
-1. OS, Node version and `achernar --version`.
+1. OS, Node version and `aelunae --version`.
 2. Provider protocol (no API key) and a small reproducible task.
 3. Expected result and actual behavior.
 4. Redacted error output and whether the issue also occurs in a fresh session.

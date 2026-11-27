@@ -20,7 +20,7 @@ Date: September 27, 2026. Release scope: standalone CLI only.
 
 Tested source commit: `57f6f473366d8ceaf008c5a07520b36a7d5b93cd`.
 
-GitHub PR CI: https://github.com/JiuYue0820/achernar-code/actions/runs/36295898055
+GitHub PR CI: https://github.com/JiuYue0820/aelunae-code/actions/runs/36295898055
 
 | Check | Result |
 | --- | --- |
@@ -50,8 +50,8 @@ the Windows Node 24 CI package output.
 
 | Artifact | SHA-256 |
 | --- | --- |
-| `achernar-code-0.2.0-rc.7.tgz` | `e848fdc3816b3e0fddd2b62b9f79fdd8bec63ef1657454166957dcd473ee4757` |
-| `achernar-code-0.2.0-rc.7.zip` | `196a5d629037b031c05683714f61a4adfa1831cc38000cce1b0066ad70a01324` |
+| `aelunae-code-0.2.0-rc.7.tgz` | `e848fdc3816b3e0fddd2b62b9f79fdd8bec63ef1657454166957dcd473ee4757` |
+| `aelunae-code-0.2.0-rc.7.zip` | `196a5d629037b031c05683714f61a4adfa1831cc38000cce1b0066ad70a01324` |
 
 The ZIP is the CLI-only install distribution. The GitHub source repository
 additionally includes verification scripts and CI; those scripts are not npm

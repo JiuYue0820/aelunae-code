@@ -98,8 +98,8 @@ test('processing output has subtle status animation, hidden thinking, tool cards
   ui.event({ type: 'reasoning', delta: 'Inspecting the implementation.' }); ui.event({ type: 'tool_start', name: 'files', callId: 'read', arguments: { path: 'main.js' } });
   ui.event({ type: 'tool_result', name: 'files', callId: 'read', failed: false }); ui.event({ type: 'token', delta: 'The check passed.' });
   const first = renderScreen(ui.state, 110, 40).canvas.lines(false).join('\n'); ui.state.tick = 8; const second = renderScreen(ui.state, 110, 40).canvas.lines(false).join('\n');
-  assert.notEqual(first, second); assert.match(second, /Thinking · Done/); assert.doesNotMatch(second, /Inspecting the implementation/); assert.match(second, /files · main\.js · Completed/); assert.doesNotMatch(second, /✦ Achernar/);
-  const lines = second.split('\n'); assert.ok(lines.findIndex(l => l.includes('files · main.js')) < lines.findIndex(l => l.includes('The check passed.'))); assert.doesNotMatch(second, /^Achernar$/m); ui.close();
+  assert.notEqual(first, second); assert.match(second, /Thinking · Done/); assert.doesNotMatch(second, /Inspecting the implementation/); assert.match(second, /files · main\.js · Completed/); assert.doesNotMatch(second, /✦ Aelunae/);
+  const lines = second.split('\n'); assert.ok(lines.findIndex(l => l.includes('files · main.js')) < lines.findIndex(l => l.includes('The check passed.'))); assert.doesNotMatch(second, /^Aelunae$/m); ui.close();
 });
 test('tool cards retain hidden streaming output, support hover and independent command/output folding', () => {
   const { ui, output } = fixture(); output.rows = 48; ui.begin('List files'); ui.state.busy = true;

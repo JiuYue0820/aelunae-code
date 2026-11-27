@@ -1,15 +1,15 @@
 {
-  "name": "achernar-code",
+  "name": "aelunae-code",
   "version": "0.2.0-rc.9",
   "description": "A terminal coding agent with live approvals, resumable sessions, MCP and bundled Skills.",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/JiuYue0820/achernar-code.git"
+    "url": "git+https://github.com/JiuYue0820/aelunae-code.git"
   },
-  "homepage": "https://github.com/JiuYue0820/achernar-code#readme",
+  "homepage": "https://github.com/JiuYue0820/aelunae-code#readme",
   "bugs": {
-    "url": "https://github.com/JiuYue0820/achernar-code/issues"
+    "url": "https://github.com/JiuYue0820/aelunae-code/issues"
   },
   "keywords": [
     "ai",
@@ -26,7 +26,7 @@
     "registry": "https://registry.npmjs.org/"
   },
   "bin": {
-    "achernar": "cli/index.js"
+    "aelunae": "cli/index.js"
   },
   "files": [
     "cli/**/*.js",

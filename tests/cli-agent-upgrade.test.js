@@ -1,7 +1,7 @@
 const test = require('node:test'), assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path'), os = require('node:os'), http = require('node:http');
 const { spawn } = require('node:child_process');
-const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'achernar-upgrade-'));
+const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'aelunae-upgrade-'));
 async function server(t, handler) { const s = http.createServer(async (req, res) => { let text = ''; for await (const chunk of req) text += chunk; try { const data = await handler(text ? JSON.parse(text) : null, req); res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(data)); } catch (e) { res.statusCode = 500; res.end(JSON.stringify({ error: e.message })); } }); await new Promise(r => s.listen(0, '127.0.0.1', r)); t.after(() => s.close()); return `http://127.0.0.1:${s.address().port}/v1`; }
 const toolCall = (id, name, args) => ({ id, type: 'function', function: { name, arguments: JSON.stringify(args) } });
 const cli = (args, env = {}, directory = os.tmpdir()) => new Promise(resolve => { const p = spawn(process.execPath, [path.resolve(__dirname, '../cli/index.js'), '--trust-project', ...args], { cwd: directory, env: { ...process.env, ...env }, windowsHide: true }); let stdout = '', stderr = ''; p.stdout.on('data', b => stdout += b); p.stderr.on('data', b => stderr += b); p.on('close', code => resolve({ code, stdout, stderr })); });
@@ -32,7 +32,7 @@ test('CLI inherits launch cwd, performs cross-directory edits and commands, and 
     assert.match(outputs.at(-1).content, /exitCode\":0/); assert.ok(JSON.parse(outputs.at(-1).content).stdout.trim() === fs.realpathSync(extra));
     return { choices: [{ message: { content: 'Edited both directories and verified cwd.' } }] };
   });
-  const env = { ACHERNAR_CLI_HOME: home, ACHERNAR_MODEL: 'fixture', ACHERNAR_BASE_URL: url, ACHERNAR_API_KEY: 'test-only' };
+  const env = { AELUNAE_CLI_HOME: home, AELUNAE_MODEL: 'fixture', AELUNAE_BASE_URL: url, AELUNAE_API_KEY: 'test-only' };
   // --trust-project covers only the startup folder; trust the added root explicitly first.
   assert.equal((await cli(['--json', 'sessions'], env, extra)).code, 0);
   const result = await cli(['--json', '--add-dir', extra, 'run', '--approval', 'auto', 'work across roots'], env, root);
@@ -45,13 +45,13 @@ test('CLI inherits launch cwd, performs cross-directory edits and commands, and 
 test('CLI banner animation stops with cursor restored and plain mode emits no control codes', async () => {
   const { frame, showBanner } = require('../cli/banner');
   let text = ''; const stream = { isTTY: true, columns: 90, rows: 24, write: value => text += value };
-  await showBanner({ stream, animate: false, env: { NO_COLOR: '' } }); assert.match(text, /Achernar/); assert.doesNotMatch(text, /\x1b/);
+  await showBanner({ stream, animate: false, env: { NO_COLOR: '' } }); assert.match(text, /Aelunae/); assert.doesNotMatch(text, /\x1b/);
   text = ''; const controller = new AbortController(); const pending = showBanner({ stream, env: {}, signal: controller.signal }); controller.abort();
   await assert.rejects(pending, /abort/i); assert.ok(text.endsWith('\x1b[0m\x1b[?25h\n'));
   assert.notDeepEqual(frame(0), frame(4)); assert.ok(frame(13, { width: 32, final: true, color: false }).every(line => line.length < 32));
 });
 test('CLI config command accepts documented global flags and returns JSON on parser errors', async () => {
-  const home = temp(), env = { ACHERNAR_CLI_HOME: home, ACHERNAR_MODEL: '', ACHERNAR_BASE_URL: '', ACHERNAR_API_FORMAT: '' };
+  const home = temp(), env = { AELUNAE_CLI_HOME: home, AELUNAE_MODEL: '', AELUNAE_BASE_URL: '', AELUNAE_API_FORMAT: '' };
   const configured = await cli(['--json', 'config', 'set', '--model', 'fixture', '--base-url', 'http://127.0.0.1:12345/v1', '--format', 'openai-responses'], env);
   assert.equal(configured.code, 0, configured.stdout + configured.stderr); assert.equal(JSON.parse(configured.stdout).ok, true);
   const settings = JSON.parse(fs.readFileSync(path.join(home, 'config.json'))); assert.equal(settings.modelId, 'fixture'); assert.equal(settings.apiFormat, 'openai-responses');
@@ -73,7 +73,7 @@ test('CLI writes and verifies a real file, resumes, denies unattended writes, su
     if (outputs.length === 1) return { choices: [{ message: { tool_calls: [toolCall('verify', 'terminal', { command: 'node -e "process.stdout.write(require(\'fs\').readFileSync(\'result.txt\',\'utf8\'))"', reason: 'Verify saved bytes' })] } }] };
     return { choices: [{ message: { content: 'Verified actual file and command.' } }] };
   });
-  const env = { ACHERNAR_CLI_HOME: home, ACHERNAR_BASE_URL: url, ACHERNAR_MODEL: 'fixture', ACHERNAR_API_KEY: 'test-secret' };
+  const env = { AELUNAE_CLI_HOME: home, AELUNAE_BASE_URL: url, AELUNAE_MODEL: 'fixture', AELUNAE_API_KEY: 'test-secret' };
   const run = await cli(['--json', '-C', root, 'run', '--approval', 'auto', 'write file'], env); assert.equal(run.code, 0, run.stderr + run.stdout);
   const data = JSON.parse(run.stdout).data; assert.equal(fs.readFileSync(path.join(root, 'result.txt'), 'utf8'), 'verified-content'); assert.ok(data.events.some(e => e.type === 'tool_result' && e.name === 'terminal' && !e.failed)); assert.doesNotMatch(run.stdout, /test-secret/);
   const resumed = await cli(['--json', '-C', root, 'resume', data.sessionId, 'continue'], env); assert.equal(resumed.code, 0, resumed.stdout); assert.match(JSON.parse(resumed.stdout).data.content, /Resumed/);
@@ -95,6 +95,6 @@ test('CLI agent changes execution phase with enforced read-only tools, then retu
     const call = steps[round++];
     return { choices: [{ message: call ? { tool_calls: [call] } : { content: 'Verified phase permissions.' } }] };
   });
-  const result = await cli(['--json', '-C', root, 'run', '--approval', 'auto', 'Verify live phase changes'], { ACHERNAR_CLI_HOME: home, ACHERNAR_BASE_URL: url, ACHERNAR_MODEL: 'fixture' });
+  const result = await cli(['--json', '-C', root, 'run', '--approval', 'auto', 'Verify live phase changes'], { AELUNAE_CLI_HOME: home, AELUNAE_BASE_URL: url, AELUNAE_MODEL: 'fixture' });
   assert.equal(result.code, 0, result.stdout); assert.equal(blocked, true); assert.equal(fs.readFileSync(path.join(root, 'allowed.js'), 'utf8'), 'verified');
 });

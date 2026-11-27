@@ -4,7 +4,7 @@ function helpText(language, catalog, shortcuts) {
     bindings = require('./shortcuts');
   const config = bindings.normalize(shortcuts);
   return [
-    'Achernar',
+    'Aelunae',
     ...catalog.map((entry) => entry.command.padEnd(17) + t(entry.description)),
     '',
     t('Keyboard shortcuts'),

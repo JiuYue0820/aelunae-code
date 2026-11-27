@@ -1,7 +1,7 @@
-# Achernar reliability and capability work
+# Aelunae reliability and capability work
 
 This is a working implementation checklist, not a completed-feature claim.
-Public evaluation remains Achernar-only and identifies model, protocol, environment,
+Public evaluation remains Aelunae-only and identifies model, protocol, environment,
 failures and assisted continuations.
 
 ## Already implemented in the rc.3 candidate

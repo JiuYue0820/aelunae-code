@@ -26,8 +26,8 @@
 
 ## 本地候选包
 
-- [npm tgz](../outputs/release/0.2.0-rc.4/achernar-code-0.2.0-rc.4.tgz)
-- [独立 ZIP](../outputs/release/0.2.0-rc.4/achernar-code-0.2.0-rc.4.zip)
+- [npm tgz](../outputs/release/0.2.0-rc.4/aelunae-code-0.2.0-rc.4.tgz)
+- [独立 ZIP](../outputs/release/0.2.0-rc.4/aelunae-code-0.2.0-rc.4.zip)
 - [安装验证报告](../outputs/release/0.2.0-rc.4/package-verification.json)
 - [源码测试日志](../outputs/reliability-tests.log)
 - [独立包测试日志](../outputs/reliability-package.log)

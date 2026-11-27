@@ -1,7 +1,7 @@
 const test = require('node:test'), assert = require('node:assert/strict');
 const fs = require('node:fs/promises'), os = require('node:os'), path = require('node:path');
 const reasoning = require('../src/reasoning');
-async function workspace(t) { const root = await fs.mkdtemp(path.join(os.tmpdir(), 'achernar-reasoning-')); t.after(() => fs.rm(root, { recursive: true, force: true })); return root; }
+async function workspace(t) { const root = await fs.mkdtemp(path.join(os.tmpdir(), 'aelunae-reasoning-')); t.after(() => fs.rm(root, { recursive: true, force: true })); return root; }
 test('reasoning selection validates custom API values and model switches do not inherit unrelated options', () => {
   const current = { modelId: 'one', baseUrl: 'https://example.invalid/v1', apiFormat: 'openai-chat-completions', reasoningMode: 'custom', reasoningOptions: [{ label: 'Deep work', value: 'very_deep' }], reasoningLevel: 'very_deep' };
   assert.equal(reasoning.select(current, 'very_deep').reasoningLevel, 'very_deep');
@@ -35,7 +35,7 @@ test('noninteractive reasoning command persists custom choices; one-run override
   const optionsFile = path.join(root, 'levels.json');
   await fs.writeFile(optionsFile, JSON.stringify([{ label: 'Deep work', value: 'very_deep' }]));
   const cli = args => {
-    const result = spawnSync(process.execPath, [path.resolve(__dirname, '../cli/index.js'), '--json', ...args], { windowsHide: true, encoding: 'utf8', timeout: 10000, env: { ...process.env, ACHERNAR_CLI_HOME: root } });
+    const result = spawnSync(process.execPath, [path.resolve(__dirname, '../cli/index.js'), '--json', ...args], { windowsHide: true, encoding: 'utf8', timeout: 10000, env: { ...process.env, AELUNAE_CLI_HOME: root } });
     assert.equal(result.status, 0, result.stdout + result.stderr); return JSON.parse(result.stdout).data;
   };
   const result = cli(['reasoning', 'very_deep', '--mode', 'custom', '--options-file', optionsFile]);

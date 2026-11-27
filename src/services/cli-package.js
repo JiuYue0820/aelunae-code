@@ -1,7 +1,7 @@
 const fs = require('node:fs/promises'), path = require('node:path');
 async function buildCliPackage(root, output) {
   const JSZip = require('jszip'), zip = new JSZip();
-  const files = ['cli/index.js', 'cli/README.md', 'src/runtime-settings.js', 'src/agent-commands.js', 'src/reasoning.js', 'src/provider-formats.js', ...['agent-core', 'agent-workflow', 'coding-context', 'providers', 'llm-protocols', 'core-tools', 'project-path', 'commands', 'approval', 'extensions', 'mcp', 'file-drafts', 'subagents'].map(name => `src/services/${name}.js`), 'extensions/plugins/achernar/achernar-web-search/search.js'];
+  const files = ['cli/index.js', 'cli/README.md', 'src/runtime-settings.js', 'src/agent-commands.js', 'src/reasoning.js', 'src/provider-formats.js', ...['agent-core', 'agent-workflow', 'coding-context', 'providers', 'llm-protocols', 'core-tools', 'project-path', 'commands', 'approval', 'extensions', 'mcp', 'file-drafts', 'subagents'].map(name => `src/services/${name}.js`), 'extensions/plugins/aelunae/aelunae-web-search/search.js'];
   files.push('src/services/task-notifications.js', 'src/services/windows-notifications.js', 'src/services/windows-notifications.ps1');
   files.push('src/services/execution-context.js');
   files.push(...['search-worker', 'bounded-worker', 'file-mutation', 'file-diagnostics', 'diagnostics-worker'].map(name => `src/services/${name}.js`));

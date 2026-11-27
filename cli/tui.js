@@ -31,7 +31,7 @@ function commandCatalog(extensions = []) {
     ['plugins', 'Browse or import plugins'],
     ['mcp', 'Manage and import MCP servers'],
     ['import', 'Import models, Skills, plugins or MCP'],
-    ['exit', 'Exit Achernar'],
+    ['exit', 'Exit Aelunae'],
     ['details', 'Toggle tool details · Ctrl+O'],
     ['thinking', 'Toggle reasoning display · Ctrl+T'],
     ['shell', 'Select the command shell'],
@@ -107,7 +107,7 @@ class TerminalUI {
       copyText,
     });
     this.color = !Object.hasOwn(env, 'NO_COLOR');
-    this.animate = animate && env.ACHERNAR_NO_ANIMATION !== '1';
+    this.animate = animate && env.AELUNAE_NO_ANIMATION !== '1';
     this.editor = new Editor();
     this.metrics = new Metrics();
     this.catalog = commandCatalog(extensions);

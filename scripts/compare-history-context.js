@@ -2,7 +2,7 @@ const fs = require('node:fs'), path = require('node:path');
 const { runAgent, modelMessages } = require('../src/services/agent');
 (async () => {
   const variant=process.argv[2];if(!['original','compact'].includes(variant))throw Error('Use original or compact');
-  const root='D:/User/Desktop/Project/Test-CLI',source=path.join(root,'ui-generation-20260926/achernar/cli-home/sessions');
+  const root='D:/User/Desktop/Project/Test-CLI',source=path.join(root,'ui-generation-20260926/aelunae/cli-home/sessions');
   const record=JSON.parse(fs.readFileSync(path.join(source,fs.readdirSync(source).find(f=>f.endsWith('.json'))),'utf8'));
   const output=path.join(root,'history-context-20260926',variant);if(fs.existsSync(output))throw Error('Evidence exists');fs.mkdirSync(output,{recursive:true});
   const messages=modelMessages(record.messages,{},variant==='compact'?'cli':'desktop');

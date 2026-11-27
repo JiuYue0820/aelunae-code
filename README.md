@@ -1,6 +1,8 @@
-# Achernar Code
+<img src="cli/publish/docs/assets/aelunae-icon.png" width="64" height="64" alt="">
 
-专注编程的 Node.js CLI 编码智能体:实时审批、可恢复会话、MCP 扩展与内置 Skills。与 [Achernar 桌面端](../Achernar-Desktop)共用模型适配、智能体循环与执行准则。
+# Aelunae Code
+
+专注编程的 Node.js CLI 编码智能体:实时审批、可恢复会话、MCP 扩展与内置 Skills。与 [Aelunae 桌面端](https://github.com/JiuYue0820/aelunae-desktop-releases)共用模型适配、智能体循环与执行准则。
 
 ## 特性
 
@@ -14,22 +16,21 @@
 
 ## 快速开始
 
-需要 Node.js ≥ 22.22.2。一条命令全局安装,之后在任意项目目录输入 `achernar` 启动:
+需要 **Node.js 22.22.2 或更新版本** 和 npm。从官方 GitHub 源码包安装当前的 Aelunae CLI：
 
 ```powershell
-npm install -g achernar-code
-cd D:\Projects\YourProject
-achernar            # 或 achernar --json doctor 检查环境
+npm install -g https://github.com/JiuYue0820/aelunae-code/archive/refs/heads/main.tar.gz
+aelunae --version
 ```
 
-后续更新:`npm install -g achernar-code@latest`,或在 CLI 内输入 `/update` 检查并安装新版本。
+后续更新可重复运行这条安装命令。npm 注册表包待发布，历史发行附件保留了各版本原有的命令名。
 
 从源码开发运行:
 
 ```powershell
 npm ci
 npm link
-achernar
+aelunae
 ```
 
 也可以不经安装直接在项目源码内运行:`node cli/index.js`。配置模型后即可对话(`/model add` 添加模型);`/settings` 是模型、执行限制、预算、扩展与语言的分组入口。

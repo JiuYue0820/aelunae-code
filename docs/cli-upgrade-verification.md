@@ -1,4 +1,4 @@
-# Achernar CLI 改进清单与本地验证
+# Aelunae CLI 改进清单与本地验证
 
 本轮按新的 P0/P1/P2 清单实现并接入 CLI。原有未提交的桌面/UI 修改已保留，当前分支为 `codex/cli-reliability-upgrade`。没有推送、发布或覆盖用户模型配置。
 
@@ -80,4 +80,4 @@ D:\User\Desktop\Project\Test-CLI\reliability-20260926-agnes-r2
 - 导出扫描常见敏感模式，不能保证识别自然语言中的全部隐私，分享前需查看。
 - 远程 CI 未触发；本机 Docker 实机隔离未验证。真实模型稳定性仍受服务商限流影响。
 
-GitHub 的真实 eval 可手动运行；配置 `ACHERNAR_EVAL_API_KEY` secret、`ACHERNAR_EVAL_BASE_URL` / `ACHERNAR_EVAL_MODEL` 变量后，可用 `ACHERNAR_EVAL_ENABLED=true` 在可信推送自动执行。PR fixture 不使用模型凭据。
+GitHub 的真实 eval 可手动运行；配置 `AELUNAE_EVAL_API_KEY` secret、`AELUNAE_EVAL_BASE_URL` / `AELUNAE_EVAL_MODEL` 变量后，可用 `AELUNAE_EVAL_ENABLED=true` 在可信推送自动执行。PR fixture 不使用模型凭据。

@@ -4,7 +4,7 @@ const { createLanguageTools } = require('../cli/language-tools');
 const { LiveControls, requiresApproval } = require('../cli/live-controls');
 
 test('real bundled LSP resolves cross-file symbols, references, types and diagnostics through aliased project roots', { timeout: 45000 }, async () => {
-  const parent = fs.mkdtempSync(path.join(os.tmpdir(), 'achernar-language-test-'));
+  const parent = fs.mkdtempSync(path.join(os.tmpdir(), 'aelunae-language-test-'));
   const actual = path.join(parent, 'project'), root = path.join(parent, 'alias');
   fs.mkdirSync(actual);
   fs.symlinkSync(actual, root, process.platform === 'win32' ? 'junction' : 'dir');
@@ -39,7 +39,7 @@ test('LSP respects Strict and remains read-only in Plan and Review', () => {
   assert.equal(requiresApproval('code', 'lsp', { action: 'symbols' }), false);
 });
 test('aborting language queries terminates the owned server and prevents further requests', async () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'achernar-language-abort-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'aelunae-language-abort-'));
   fs.writeFileSync(path.join(root, 'main.ts'), 'export const x = 1;\n');
   const controller = new AbortController(), service = createLanguageTools(root, { signal: controller.signal });
   const pending = service.execute({ action: 'symbols', path: 'main.ts' }); controller.abort(new Error('test-canceled'));
@@ -49,11 +49,11 @@ test('aborting language queries terminates the owned server and prevents further
 });
 test('CLI read-only tool router permits real LSP queries and refuses removed desktop tools', () => {
   const { spawnSync } = require('node:child_process');
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'achernar-language-route-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'aelunae-language-route-'));
   fs.writeFileSync(path.join(root, 'index.ts'), 'export const answer = 42;\n');
   const entry = path.resolve(__dirname, '../cli/index.js');
   const run = (name, args, options = []) => spawnSync(process.execPath, [entry, '--trust-project', '-C', root, '--json', ...options, 'tool-call', name, JSON.stringify(args)], {
-    env: { ...process.env, ACHERNAR_CLI_HOME: path.join(root, 'home'), ACHERNAR_NOTIFICATIONS: '0' }, encoding: 'utf8', windowsHide: true, timeout: 15000,
+    env: { ...process.env, AELUNAE_CLI_HOME: path.join(root, 'home'), AELUNAE_NOTIFICATIONS: '0' }, encoding: 'utf8', windowsHide: true, timeout: 15000,
   });
   const read = run('lsp', { action: 'symbols', path: 'index.ts' });
   assert.equal(read.status, 0, read.stdout + read.stderr); assert.ok(JSON.parse(read.stdout).data.items.some(item => item.name === 'answer'));

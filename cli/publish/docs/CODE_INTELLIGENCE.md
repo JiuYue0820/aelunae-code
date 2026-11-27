@@ -10,12 +10,12 @@ host. Returned source locations are restricted to the admitted root. This is a
 read-only tool interface, not OS read isolation.
 
 ```sh
-achernar code status
-achernar -C ./project --json code symbols src/index.ts
-achernar -C ./project --json code definition src/index.ts --line 12 --column 9
-achernar -C ./project --json code references src/index.ts --line 12 --column 9
-achernar -C ./project --json code hover src/index.ts --line 12 --column 9
-achernar -C ./project --json code diagnostics src/index.ts
+aelunae code status
+aelunae -C ./project --json code symbols src/index.ts
+aelunae -C ./project --json code definition src/index.ts --line 12 --column 9
+aelunae -C ./project --json code references src/index.ts --line 12 --column 9
+aelunae -C ./project --json code hover src/index.ts --line 12 --column 9
+aelunae -C ./project --json code diagnostics src/index.ts
 ```
 
 Positions use 1-based lines and UTF-16 columns. Symbol/location lists return at most
@@ -29,9 +29,9 @@ Plan/Review allow the five read-only actions.
 ## Choose command execution
 
 ```sh
-achernar environment --set-shell auto
-achernar --shell bash run "Run the project's existing tests"
-achernar --json doctor
+aelunae environment --set-shell auto
+aelunae --shell bash run "Run the project's existing tests"
+aelunae --json doctor
 ```
 
 `/shell` and `/sandbox` configure subsequent tasks from the TUI and persist the
@@ -40,10 +40,10 @@ Automatic approvals never imply isolation.
 
 ```sh
 docker pull node:24-bookworm-slim
-achernar environment --set-sandbox docker
-achernar --json doctor
-achernar --sandbox docker --shell auto run "Run the installed project tests"
-achernar environment --set-sandbox off
+aelunae environment --set-sandbox docker
+aelunae --json doctor
+aelunae --sandbox docker --shell auto run "Run the installed project tests"
+aelunae environment --set-sandbox off
 ```
 
 Docker must run Linux containers. Pull the image yourself; `--sandbox-image` can

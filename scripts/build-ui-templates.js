@@ -1,6 +1,6 @@
 // Produce portable, dependency-free Skill assets from shared tokens.
 const fs = require('node:fs'), path = require('node:path');
-const destination = path.resolve(__dirname, '../extensions/skills/achernar/achernar-ui-design/assets/templates');
+const destination = path.resolve(__dirname, '../extensions/skills/aelunae/aelunae-ui-design/assets/templates');
 const css = `
 :root{color-scheme:light;--bg:#f7f7f5;--surface:#fff;--soft:#eeefeb;--ink:#242623;--muted:#666b63;--line:#dcded7;--accent:#3e604e;--inverse:#fff;--shadow:0 8px 32px #20251b0a}
 :root[data-theme=dark]{color-scheme:dark;--bg:#141314;--surface:#1d1c1d;--soft:#292829;--ink:#e9e7e8;--muted:#a5a3a4;--line:#393739;--accent:#b4c9b6;--inverse:#1d251e;--shadow:none}
@@ -9,14 +9,14 @@ const css = `
 // Theme glyph: Lucide (ISC), Copyright (c) Lucide Contributors.
 const theme = `<button class="theme" id="theme" type="button" aria-label="Use dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span>Theme</span></button>`;
 const init = `
-const root=document.documentElement,theme=document.getElementById('theme'),themeKey='achernar-template:'+location.pathname;
+const root=document.documentElement,theme=document.getElementById('theme'),themeKey='aelunae-template:'+location.pathname;
 function setTheme(dark){root.dataset.theme=dark?'dark':'light';theme.setAttribute('aria-pressed',String(dark));theme.setAttribute('aria-label',dark?'Use light theme':'Use dark theme')}
 let saved;try{saved=localStorage.getItem(themeKey)}catch{}setTheme(saved?saved==='dark':matchMedia('(prefers-color-scheme: dark)').matches);
 theme.addEventListener('click',()=>{setTheme(root.dataset.theme!=='dark');try{localStorage.setItem(themeKey,root.dataset.theme)}catch{}});
 const escapeHTML=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 `;
 function page(title, style, body, script){return `<!doctype html>
-<!-- Achernar original starter. May be reused and adapted in generated user projects.
+<!-- Aelunae original starter. May be reused and adapted in generated user projects.
 Theme icon: Lucide, ISC, Copyright (c) Lucide Contributors.
 Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.
 THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.

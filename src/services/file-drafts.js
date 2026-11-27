@@ -12,7 +12,7 @@ function createFileDrafts(project, emit, signal, extensions) {
       if (complete && args.action === 'write' && args.content == null && ['workbench', 'data-overview', 'editorial'].includes(args.template) && /\.html$/i.test(file)) {
         // Copy previews do not write; denied operations never create a file.
         try { await fs.stat(file); return; } catch (error) { if (error.code !== 'ENOENT') return; }
-        text = extensions?.detail('skills/achernar/achernar-ui-design', `assets/templates/${args.template}.html`).content;
+        text = extensions?.detail('skills/aelunae/aelunae-ui-design', `assets/templates/${args.template}.html`).content;
       }
       if (args.action === 'edit') {
         if (typeof args.oldText !== 'string' || !args.oldText || typeof args.content !== 'string') return;

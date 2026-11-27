@@ -4,7 +4,7 @@ const { createTools } = require('../src/services/core-tools');
 const { search } = require('../src/services/coding-context');
 
 function workspace(t) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'achernar-reliability-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'aelunae-reliability-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   return root;
 }
@@ -156,7 +156,7 @@ test('the human CLI search command exposes regex/include/exclude filters', async
   fs.writeFileSync(path.join(root, 'note.txt'), 'const answer = 42;');
   const result = require('node:child_process').spawnSync(process.execPath, [
     path.resolve(__dirname, '../cli/index.js'), '--trust-project', '--json', '-C', root, 'search', 'answer\\s*=', '--regex', '--include', '*.{ts,tsx}', '--exclude', 'ignore.ts', '--limit', '5',
-  ], { windowsHide: true, encoding: 'utf8', timeout: 10000, env: { ...process.env, ACHERNAR_CLI_HOME: path.join(root, 'home') } });
+  ], { windowsHide: true, encoding: 'utf8', timeout: 10000, env: { ...process.env, AELUNAE_CLI_HOME: path.join(root, 'home') } });
   assert.equal(result.status, 0, result.stdout + result.stderr);
   assert.deepEqual(JSON.parse(result.stdout).data.matches.map(m => m.path), ['main.ts']);
 });
@@ -176,7 +176,7 @@ test('a task deadline reports TASK_TIMEOUT with a resume hint instead of a read-
   // The model never answers, so the task deadline fires mid-request.
   const server = http.createServer(() => {}); await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   t.after(() => { server.closeAllConnections(); server.close(); });
-  const env = { ...process.env, ACHERNAR_CLI_HOME: home, ACHERNAR_MODEL: 'fixture', ACHERNAR_BASE_URL: `http://127.0.0.1:${server.address().port}/v1`, ACHERNAR_API_KEY: 'test-only', ACHERNAR_NOTIFICATIONS: '0' };
+  const env = { ...process.env, AELUNAE_CLI_HOME: home, AELUNAE_MODEL: 'fixture', AELUNAE_BASE_URL: `http://127.0.0.1:${server.address().port}/v1`, AELUNAE_API_KEY: 'test-only', AELUNAE_NOTIFICATIONS: '0' };
   const result = await new Promise(resolve => {
     const child = spawn(process.execPath, [path.resolve(__dirname, '../cli/index.js'), '--trust-project', '--json', '--task-timeout-ms', '1500', 'run', 'never answers'], { cwd: root, env, windowsHide: true });
     let stdout = ''; child.stdout.on('data', b => stdout += b); child.on('close', code => resolve({ code, stdout }));

@@ -2,7 +2,7 @@ const test = require('node:test'), assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path'), os = require('node:os');
 const { setupVscode, packExtension, importBundle } = require('../cli/integration-kit');
 const { createCliLibrary } = require('../cli/library');
-const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'achernar-kit-test-'));
+const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'aelunae-kit-test-'));
 test('VS Code preview does not write, setup preserves user tasks and is idempotent', async () => {
   const root = temp(), file = path.join(root, '.vscode/tasks.json');
   const preview = await setupVscode(root); assert.equal(preview.written, false); assert.ok(!fs.existsSync(file));
@@ -36,9 +36,9 @@ test('portable plugin bundles round-trip, verify file hashes, reject traversal a
 });
 test('CLI extension catalog excludes desktop control resources while desktop catalog is preserved', () => {
   const root = path.resolve(__dirname, '..'), library = createCliLibrary(root, temp()), items = library.list();
-  for (const name of ['achernar-computer-use', 'achernar-desktop-pet', 'achernar-windows-automation', 'achernar-appearance', 'achernar-memory', 'achernar-voice-stack']) {
+  for (const name of ['aelunae-computer-use', 'aelunae-desktop-pet', 'aelunae-windows-automation', 'aelunae-appearance', 'aelunae-memory', 'aelunae-voice-stack']) {
     assert.ok(!items.some(item => item.name === name), name);
     assert.ok(!library.servers(root).some(server => server.name === name), name);
   }
-  for (const name of ['achernar-coding', 'achernar-ui-design', 'achernar-designer', 'achernar-web-research', 'achernar-git-tools']) assert.ok(items.some(item => item.name === name));
+  for (const name of ['aelunae-coding', 'aelunae-ui-design', 'aelunae-designer', 'aelunae-web-research', 'aelunae-git-tools']) assert.ok(items.some(item => item.name === name));
 });

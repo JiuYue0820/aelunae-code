@@ -5,7 +5,7 @@ function terminal(extra = {}) {
   return new TerminalUI({ input: Object.assign(new EventEmitter(), { setRawMode() {}, pause() {} }),
     output: Object.assign(new EventEmitter(), { columns: 100, rows: 36, write() {} }), project: '.', version: 'test', animate: false, ...extra });
 }
-async function workspace(t) { const root = await fs.mkdtemp(path.join(os.tmpdir(), 'achernar-interaction-')); t.after(() => fs.rm(root, { recursive: true, force: true })); return root; }
+async function workspace(t) { const root = await fs.mkdtemp(path.join(os.tmpdir(), 'aelunae-interaction-')); t.after(() => fs.rm(root, { recursive: true, force: true })); return root; }
 test('model picker shortcuts target the highlighted saved row and restore the draft', async () => {
   const ui = terminal(); ui.editor.set('draft');
   const pending = ui.choose('Select model', [{ value: 'one', command: 'One', editable: true }, { value: '@add', command: 'Add' }], undefined,

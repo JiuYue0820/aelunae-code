@@ -1,11 +1,11 @@
 {
-  "name": "achernar-code",
+  "name": "aelunae-code",
   "version": "0.2.0-rc.8",
   "private": true,
   "description": "A terminal coding agent with live approvals, resumable sessions, MCP and bundled Skills.",
   "license": "MIT",
   "bin": {
-    "achernar": "cli/index.js"
+    "aelunae": "cli/index.js"
   },
   "engines": {
     "node": ">=22.22.2"

@@ -6,7 +6,7 @@
 
 | 能力 | 交互入口 | 无交互入口 / 边界 |
 | --- | --- | --- |
-| 命令发现 | Ctrl+P、`/commands`；名称匹配优先于说明文字 | `achernar --help` |
+| 命令发现 | Ctrl+P、`/commands`；名称匹配优先于说明文字 | `aelunae --help` |
 | 配置 | `/settings` 分组进入模型、执行、预算、扩展与语言 | `settings`、`config`、`pricing`、`budget` 等已有命令 |
 | 项目代码 | `/files [路径]`，有行号、语法颜色和滚动 | 本地只读预览前 128 KiB，超限标注；不请求模型 |
 | 搜索 | `/search` 交互选择字面/正则及 include/exclude | `search` 的 regex/glob 参数 |
@@ -67,8 +67,8 @@
 
 已实际验证的文件：
 
-- `outputs/release/0.2.0-rc.4/achernar-code-0.2.0-rc.4.zip`
-- `outputs/release/0.2.0-rc.4/achernar-code-0.2.0-rc.4.tgz`
+- `outputs/release/0.2.0-rc.4/aelunae-code-0.2.0-rc.4.zip`
+- `outputs/release/0.2.0-rc.4/aelunae-code-0.2.0-rc.4.tgz`
 - `outputs/release/0.2.0-rc.4/package-verification.json`
 
 ZIP SHA-256：`68891f0c34b05e82f3a4ead925c68c257ea6169d2276b1cc8a6a6b221df8c4ca`
@@ -77,4 +77,4 @@ TGZ SHA-256：`afb79feb9998a90bfd8dc79529067b464ff034240f894d4363bbe158fe7a80d3`
 
 保留 13 个官方编程 Skills、7 个 CLI 适用 Plugins；独立包不包含桌面控制实现。
 
-真实模型全套门禁仍未通过，需在服务商限流恢复或有合适额度的环境再测。远程 GitHub Actions 查询因本机连接中断失败，当前工作区也没有 Git remote；没有把历史远程结果当成本次结果。CI 需要 `ACHERNAR_EVAL_API_KEY` secret，以及 `ACHERNAR_EVAL_BASE_URL`、`ACHERNAR_EVAL_MODELS` variables；可选接口格式变量为 `ACHERNAR_EVAL_API_FORMAT`。GitHub 合并规则需另行配置，本地工作流不会自动启用分支保护。当前不作为已通过发布条件的版本宣传。
+真实模型全套门禁仍未通过，需在服务商限流恢复或有合适额度的环境再测。远程 GitHub Actions 查询因本机连接中断失败，当前工作区也没有 Git remote；没有把历史远程结果当成本次结果。CI 需要 `AELUNAE_EVAL_API_KEY` secret，以及 `AELUNAE_EVAL_BASE_URL`、`AELUNAE_EVAL_MODELS` variables；可选接口格式变量为 `AELUNAE_EVAL_API_FORMAT`。GitHub 合并规则需另行配置，本地工作流不会自动启用分支保护。当前不作为已通过发布条件的版本宣传。

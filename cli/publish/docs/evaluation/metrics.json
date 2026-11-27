@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "subject": "Achernar CLI only",
+  "subject": "Aelunae CLI only",
   "endpoint": "https://opencode.ai/zen/v1",
   "host": {
     "os": "Windows",

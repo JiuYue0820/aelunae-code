@@ -1,4 +1,4 @@
-# Achernar Code · 60 秒宣传动画
+# Aelunae Code · 60 秒宣传动画
 
 浏览器直接打开 `index.html` 即可播放，无需构建、无远程资源。
 
@@ -11,8 +11,8 @@
 
 | 镜头 | 时间 | 画面 | 字幕 |
 | --- | --- | --- | --- |
-| 01 | 0–10s | 星空推近，像素恒星与 Achernar 字标逐点显现，`CODE` / 口号 / 命令依次淡入 | 一颗恒星，一个终端 |
-| 02 | 10–20s | 穿越进入终端：输入 `achernar`，小恒星横幅出现；`/` 展开指令，筛选到 `/mode`，Tab 补全、Esc 关闭 | 输入 / 展开指令，管理操作不消耗 Token |
+| 01 | 0–10s | 星空推近，像素恒星与 Aelunae 字标逐点显现，`CODE` / 口号 / 命令依次淡入 | 一颗恒星，一个终端 |
+| 02 | 10–20s | 穿越进入终端：输入 `aelunae`，小恒星横幅出现；`/` 展开指令，筛选到 `/mode`，Tab 补全、Esc 关闭 | 输入 / 展开指令，管理操作不消耗 Token |
 | 03 | 20–30s | Shift+Tab 循环 Code → Plan → Review → Code，F2 切换 Strict → Code，提示条同步；输入任务 | 模式与审批，一键切换 |
 | 04 | 30–40s | 思考、计划卡片、`files.read` / `search` / `files.edit` 摘要与 diff | 先读后改，计划实时可见 |
 | 05 | 40–48s | 终端命令审批弹窗，Allow once 后测试结果流式输出 | 关键操作，由你批准 |
@@ -37,7 +37,7 @@ node docs/cli-animation/export-frames.js --fps 30 --out outputs/cli-animation/fr
 脚本结束时会打印对应的 FFmpeg 命令，例如：
 
 ```bash
-ffmpeg -framerate 30 -i outputs/cli-animation/frames/frame-%05d.png -c:v libx264 -pix_fmt yuv420p -crf 18 achernar-code.mp4
+ffmpeg -framerate 30 -i outputs/cli-animation/frames/frame-%05d.png -c:v libx264 -pix_fmt yuv420p -crf 18 aelunae-code.mp4
 ```
 
 可用 `--from` / `--to`（毫秒）只导出片段，`--no-grain` 关闭颗粒以减小视频体积。

@@ -3,9 +3,9 @@ const fs = require('node:fs/promises'), path = require('node:path');
 async function main() {
   const root = path.resolve(__dirname, '..');
   const manifest = JSON.parse(await fs.readFile(path.join(root, 'cli/package-manifest.json'), 'utf8'));
-  const destination = path.resolve(process.argv[2] || `outputs/publish/achernar-code-${manifest.version}`);
+  const destination = path.resolve(process.argv[2] || `outputs/publish/aelunae-code-${manifest.version}`);
   try { await fs.access(destination); throw new Error('Choose a fresh publishing directory; existing work is never overwritten'); } catch (error) { if (error.code !== 'ENOENT') throw error; }
-  const archive = path.join(root, 'outputs/release', manifest.version, `achernar-code-${manifest.version}.zip`);
+  const archive = path.join(root, 'outputs/release', manifest.version, `aelunae-code-${manifest.version}.zip`);
   const built = await require('../src/services/cli-package').buildCliPackage(root, archive);
   const zip = await require('jszip').loadAsync(await fs.readFile(archive));
   await fs.mkdir(destination, { recursive: true });

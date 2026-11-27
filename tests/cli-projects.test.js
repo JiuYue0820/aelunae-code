@@ -8,7 +8,7 @@ const { spawnSync } = require('node:child_process');
 const records = require('../cli/session-records');
 
 function fixture(t) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'achernar-projects-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'aelunae-projects-'));
   const home = path.join(root, 'home'), a = path.join(root, 'a'), b = path.join(a, 'nested');
   for (const dir of [home, a, b]) fs.mkdirSync(dir, { recursive: true });
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
@@ -58,7 +58,7 @@ test('trust is explicit, persistent and exact-folder only; aliases share identit
 test('untrusted CLI refuses project reads and task input before model setup; help remains usable', t => {
   const { home, a } = fixture(t);
   const call = args => spawnSync(process.execPath, [path.resolve(__dirname, '../cli/index.js'), '-C', a, '--json', ...args], {
-    env: { ...process.env, ACHERNAR_CLI_HOME: home, ACHERNAR_NOTIFICATIONS: '0' }, encoding: 'utf8', windowsHide: true,
+    env: { ...process.env, AELUNAE_CLI_HOME: home, AELUNAE_NOTIFICATIONS: '0' }, encoding: 'utf8', windowsHide: true,
   });
   for (const args of [['inspect'], ['sessions'], ['run', '--approval', 'auto', '--task-file', 'does-not-exist.txt']]) {
     const result = call(args);

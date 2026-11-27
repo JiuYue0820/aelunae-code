@@ -1,4 +1,4 @@
-// Real, synthetic, same-model comparison. Never points agents at Achernar source.
+// Real, synthetic, same-model comparison. Never points agents at Aelunae source.
 const fs = require('node:fs'), path = require('node:path'), { spawn } = require('node:child_process');
 const root = 'D:/User/Desktop/Project/Test-CLI';
 const model = 'space-bunny-free';
@@ -32,10 +32,10 @@ async function child(exe, args, cwd, env, output, limit = 240000) {
 }
 async function main() {
   const variant = process.argv[2], runName = process.argv[3];
-  if (!['opencode', 'achernar-before', 'achernar-after'].includes(variant) || !/^[\w-]+$/.test(runName || '')) throw Error('Usage: node scripts/compare-cli.js opencode|achernar-before|achernar-after run-id');
+  if (!['opencode', 'aelunae-before', 'aelunae-after'].includes(variant) || !/^[\w-]+$/.test(runName || '')) throw Error('Usage: node scripts/compare-cli.js opencode|aelunae-before|aelunae-after run-id');
   const runRoot = path.join(root, runName, variant); fs.mkdirSync(runRoot, { recursive: true });
   let cliPath = path.resolve(__dirname, '../cli/index.js');
-  if (variant === 'achernar-before') {
+  if (variant === 'aelunae-before') {
     const snapshot = path.join(runRoot, 'cli-snapshot'), zipPath = path.join(runRoot, 'cli-before.zip');
     await require('../src/services/cli-package').buildCliPackage(path.resolve(__dirname, '..'), zipPath);
     const zip = await require('jszip').loadAsync(fs.readFileSync(zipPath));
@@ -49,8 +49,8 @@ async function main() {
     for (const [file, value] of Object.entries(task.files)) fs.writeFileSync(path.join(work, file), value);
     fs.writeFileSync(path.join(work, 'AGENTS.md'), 'Use Node.js built-in modules only. This is a small CommonJS project. Preserve user notes. Read relevant files, implement the requested behavior, run node --test, inspect failures and fix them before completing. Shell on this machine is Windows PowerShell.\n');
     fs.writeFileSync(path.join(evidence, 'task.txt'), task.prompt);
-    const env = { ...process.env, ACHERNAR_NOTIFICATIONS: '0', ACHERNAR_CLI_HOME: path.join(evidence, 'cli-home'), ACHERNAR_MODEL: model, ACHERNAR_BASE_URL: 'https://opencode.ai/zen/v1', ACHERNAR_API_FORMAT: 'openai-chat-completions', ACHERNAR_API_KEY: '', OPENAI_API_KEY: '', OPENCODE_CONFIG_CONTENT: JSON.stringify({ model: 'opencode/' + model, small_model: 'opencode/' + model, share: 'disabled', autoupdate: false }) };
-    const home = env.ACHERNAR_CLI_HOME; fs.mkdirSync(home, { recursive: true }); fs.writeFileSync(path.join(home, 'config.json'), JSON.stringify({ modelId: model, baseUrl: env.ACHERNAR_BASE_URL, contextWindow: 131072, apiFormat: 'openai-chat-completions' }));
+    const env = { ...process.env, AELUNAE_NOTIFICATIONS: '0', AELUNAE_CLI_HOME: path.join(evidence, 'cli-home'), AELUNAE_MODEL: model, AELUNAE_BASE_URL: 'https://opencode.ai/zen/v1', AELUNAE_API_FORMAT: 'openai-chat-completions', AELUNAE_API_KEY: '', OPENAI_API_KEY: '', OPENCODE_CONFIG_CONTENT: JSON.stringify({ model: 'opencode/' + model, small_model: 'opencode/' + model, share: 'disabled', autoupdate: false }) };
+    const home = env.AELUNAE_CLI_HOME; fs.mkdirSync(home, { recursive: true }); fs.writeFileSync(path.join(home, 'config.json'), JSON.stringify({ modelId: model, baseUrl: env.AELUNAE_BASE_URL, contextWindow: 131072, apiFormat: 'openai-chat-completions' }));
     const exe = variant === 'opencode' ? path.join(process.env.APPDATA, 'npm/node_modules/opencode-ai/bin/opencode.exe') : process.execPath;
     const args = variant === 'opencode' ? ['run', '--pure', '--auto', '--model', 'opencode/' + model, '--format', 'json', task.prompt] : [cliPath, '--json', 'run', '--approval', 'auto', '--max-rounds', '32', task.prompt];
     console.log(`${variant}/${name} started`);

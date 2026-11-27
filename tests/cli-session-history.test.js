@@ -2,7 +2,7 @@ const test = require('node:test'), assert = require('node:assert/strict');
 const fs = require('node:fs/promises'), os = require('node:os'), path = require('node:path');
 const api = (() => { try { return require('../cli/session-history'); } catch (e) { if (e.code !== 'MODULE_NOT_FOUND') throw e; return {}; } })();
 async function setup(t) {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'achernar-history-'));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'aelunae-history-'));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   const project = path.join(root, 'project'), other = path.join(root, 'other');
   await fs.mkdir(project); await fs.mkdir(other);

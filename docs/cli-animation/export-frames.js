@@ -34,20 +34,20 @@ async function main() {
     page.on('pageerror', (e) => errors.push(e.message));
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     await page.goto(pathToFileURL(path.join(__dirname, 'index.html')).href + '?export');
-    await page.waitForFunction(() => window.achernarAnimation);
-    if (process.argv.includes('--no-grain')) await page.evaluate(() => window.achernarAnimation.setGrain(false));
+    await page.waitForFunction(() => window.aelunaeAnimation);
+    if (process.argv.includes('--no-grain')) await page.evaluate(() => window.aelunaeAnimation.setGrain(false));
 
     const total = Math.floor(((to - from) / 1000) * fps);
     for (let i = 0; i <= total; i++) {
       const t = from + (i * 1000) / fps;
-      await page.evaluate((ms) => window.achernarAnimation.render(ms), t);
+      await page.evaluate((ms) => window.aelunaeAnimation.render(ms), t);
       await page.screenshot({ path: path.join(outDir, `frame-${String(i).padStart(5, '0')}.png`) });
       if (i % fps === 0) process.stdout.write(`\r${(t / 1000).toFixed(0)}s / ${(to / 1000).toFixed(0)}s`);
     }
     process.stdout.write('\n');
     if (errors.length) throw new Error(`Page reported errors:\n${errors.join('\n')}`);
     console.log(`${total + 1} frames → ${outDir}`);
-    console.log(`ffmpeg -framerate ${fps} -i "${path.join(outDir, 'frame-%05d.png')}" -c:v libx264 -pix_fmt yuv420p -crf 18 achernar-code.mp4`);
+    console.log(`ffmpeg -framerate ${fps} -i "${path.join(outDir, 'frame-%05d.png')}" -c:v libx264 -pix_fmt yuv420p -crf 18 aelunae-code.mp4`);
   } finally {
     await browser.close();
   }

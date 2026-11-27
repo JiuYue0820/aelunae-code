@@ -1,4 +1,4 @@
-name: Achernar project checks
+name: Aelunae project checks
 on:
   push:
   pull_request:
@@ -15,7 +15,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 25
     env:
-      ACHERNAR_NOTIFICATIONS: "0"
+      AELUNAE_NOTIFICATIONS: "0"
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -39,15 +39,15 @@ jobs:
     name: Live coding regression
     # Run with secrets only for trusted pushes to the default branch or an explicit
     # maintainer dispatch. pull_request never receives model credentials.
-    if: (github.event_name == 'workflow_dispatch' && inputs.live_eval) || (github.event_name == 'push' && vars.ACHERNAR_LIVE_EVAL_ENABLED == 'true' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch))
+    if: (github.event_name == 'workflow_dispatch' && inputs.live_eval) || (github.event_name == 'push' && vars.AELUNAE_LIVE_EVAL_ENABLED == 'true' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch))
     runs-on: windows-latest
     timeout-minutes: 25
     env:
-      ACHERNAR_EVAL_API_KEY: ${{ secrets.ACHERNAR_EVAL_API_KEY }}
-      ACHERNAR_EVAL_BASE_URL: ${{ vars.ACHERNAR_EVAL_BASE_URL }}
-      ACHERNAR_EVAL_MODELS: ${{ vars.ACHERNAR_EVAL_MODELS }}
-      ACHERNAR_EVAL_API_FORMAT: ${{ vars.ACHERNAR_EVAL_API_FORMAT }}
-      ACHERNAR_NOTIFICATIONS: "0"
+      AELUNAE_EVAL_API_KEY: ${{ secrets.AELUNAE_EVAL_API_KEY }}
+      AELUNAE_EVAL_BASE_URL: ${{ vars.AELUNAE_EVAL_BASE_URL }}
+      AELUNAE_EVAL_MODELS: ${{ vars.AELUNAE_EVAL_MODELS }}
+      AELUNAE_EVAL_API_FORMAT: ${{ vars.AELUNAE_EVAL_API_FORMAT }}
+      AELUNAE_NOTIFICATIONS: "0"
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7

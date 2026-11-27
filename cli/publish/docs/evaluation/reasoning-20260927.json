@@ -1,6 +1,6 @@
 {
   "measuredAt": "2026-09-27",
-  "kind": "achernar-reasoning-regression",
+  "kind": "aelunae-reasoning-regression",
   "note": "Exact API model IDs, isolated synthetic tasks. Model versions are provider aliases. No product comparisons. Costs use configured conservative peak prices and are estimates, not invoices. Source fingerprints describe the tested revisions before final packaging refactors.",
   "blockedProvider": {
     "name": "OpenCode Zen",

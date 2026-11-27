@@ -13,21 +13,21 @@ Promplate Dev Team (MIT). The latter packages retain their licenses in node_modu
 
 The user-requested Context7 integration connects to the official Upstash
 service at https://mcp.context7.com/mcp. Its remote implementation and returned
-documentation are third-party resources; only the Achernar configuration and
+documentation are third-party resources; only the Aelunae configuration and
 integration notes are maintained by this project. See https://context7.com.
 Public Bing and 360 search results and npm registry metadata retain their
 respective source ownership. No remote plugin implementation was vendored.
 
 The workspace contains no imported third-party plugin or Skill packages. The
 notice below covers only the separately documented motion reference used by
-Achernar's own cursor implementation; it is not an installed extension.
+Aelunae's own cursor implementation; it is not an installed extension.
 
 The Bezier path selection and damped cursor rotation in
 `src/services/cursor-motion.js` and `runtime/control-cursor.ps1` were informed by
 `CursorMotionModel.swift` from
 https://github.com/iFurySt/open-codex-computer-use at commit
 `386a260d1ab8b690adbbb27f7471595cf0c2b752`.
-Achernar retains its own cursor artwork and Windows UIA/Win32 workflow.
+Aelunae retains its own cursor artwork and Windows UIA/Win32 workflow.
 
 The reference project is MIT licensed:
 

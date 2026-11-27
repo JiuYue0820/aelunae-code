@@ -29,8 +29,8 @@ test('delayed Electron initialization never displays an obsolete request', async
   assert.equal(shown, 0);
 });
 test('Windows helper is terminated when its waiting request is answered', async t => {
-  const before = process.env.ACHERNAR_NOTIFICATIONS; delete process.env.ACHERNAR_NOTIFICATIONS;
-  t.after(() => { if (before === undefined) delete process.env.ACHERNAR_NOTIFICATIONS; else process.env.ACHERNAR_NOTIFICATIONS = before; });
+  const before = process.env.AELUNAE_NOTIFICATIONS; delete process.env.AELUNAE_NOTIFICATIONS;
+  t.after(() => { if (before === undefined) delete process.env.AELUNAE_NOTIFICATIONS; else process.env.AELUNAE_NOTIFICATIONS = before; });
   let killed = false;
   const spawnProcess = () => {
     const child = new EventEmitter();
@@ -52,7 +52,7 @@ test('task notifications deduplicate requests and success, ignore redraws/cancel
   await run.attention('question', 'choice'); await run.complete(); await run.complete(); await run.attention('approval', 'late');
   assert.deepEqual(sent.map(s => s.kind), ['approval', 'question', 'complete']);
   const canceled = service.start(); canceled.close(); await canceled.complete(); assert.equal(sent.length, 3);
-  await service.start({ source: 'cli', language: 'en' }).complete(); assert.match(sent.at(-1).title, /Achernar Code.*Task complete/);
+  await service.start({ source: 'cli', language: 'en' }).complete(); assert.match(sent.at(-1).title, /Aelunae Code.*Task complete/);
   await createTaskNotifications({ send: () => { throw Error('offline'); }, enabled: true }).start().complete();
   await createTaskNotifications({ send: () => assert.fail('disabled'), enabled: false }).start().complete();
 });
@@ -81,7 +81,7 @@ test('Electron adapter clicks focus target and fails harmlessly when unsupported
   Notification.isSupported = () => false; assert.equal(await createElectronNotificationSender({ Notification })({}), false);
 });
 test('Windows helper uses hidden structured stdin, isolates output and bounds process lifetime', async () => {
-  const before = process.env.ACHERNAR_NOTIFICATIONS; delete process.env.ACHERNAR_NOTIFICATIONS;
+  const before = process.env.AELUNAE_NOTIFICATIONS; delete process.env.AELUNAE_NOTIFICATIONS;
   try {
     let options, args, text = '';
     const spawnProcess = (_exe, argv, opts) => { args = argv; options = opts; const p = new EventEmitter(); p.stdout = new PassThrough(); p.stderr = new PassThrough(); p.stdin = new PassThrough(); p.kill = () => {};
@@ -91,5 +91,5 @@ test('Windows helper uses hidden structured stdin, isolates output and bounds pr
     let killed = false;
     const hang = () => { const p = new EventEmitter(); for (const key of ['stdin', 'stdout', 'stderr']) p[key] = new PassThrough(); p.kill = () => killed = true; return p; };
     assert.equal(await createWindowsNotificationSender({ platform: 'win32', spawnProcess: hang, timeoutMs: 10 })({}), false); assert.equal(killed, true);
-  } finally { if (before === undefined) delete process.env.ACHERNAR_NOTIFICATIONS; else process.env.ACHERNAR_NOTIFICATIONS = before; }
+  } finally { if (before === undefined) delete process.env.AELUNAE_NOTIFICATIONS; else process.env.AELUNAE_NOTIFICATIONS = before; }
 });

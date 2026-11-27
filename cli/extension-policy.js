@@ -1,36 +1,36 @@
 'use strict';
 // The desktop catalog stays intact. CLI distribution is an explicit capability allowlist.
 const plugins = new Set([
-  'achernar-context7',
-  'achernar-git-tools',
-  'achernar-json-tools',
-  'achernar-package-tools',
-  'achernar-project-tools',
-  'achernar-runtime-checks',
-  'achernar-web-search',
+  'aelunae-context7',
+  'aelunae-git-tools',
+  'aelunae-json-tools',
+  'aelunae-package-tools',
+  'aelunae-project-tools',
+  'aelunae-runtime-checks',
+  'aelunae-web-search',
 ]);
 const skills = new Set([
-  'achernar-architecture',
-  'achernar-code-review',
-  'achernar-codebase-inspection',
-  'achernar-debugging',
-  'achernar-designer',
-  'achernar-electron-ui',
-  'achernar-ui-design',
-  'achernar-implementation',
-  'achernar-mcp-development',
-  'achernar-product-planning',
-  'achernar-security',
-  'achernar-verification',
-  'achernar-web-research',
-  'achernar-browser-automation',
-  'achernar-web-extraction',
-  'achernar-webapp-testing',
-  'achernar-coding',
+  'aelunae-architecture',
+  'aelunae-code-review',
+  'aelunae-codebase-inspection',
+  'aelunae-debugging',
+  'aelunae-designer',
+  'aelunae-electron-ui',
+  'aelunae-ui-design',
+  'aelunae-implementation',
+  'aelunae-mcp-development',
+  'aelunae-product-planning',
+  'aelunae-security',
+  'aelunae-verification',
+  'aelunae-web-research',
+  'aelunae-browser-automation',
+  'aelunae-web-extraction',
+  'aelunae-webapp-testing',
+  'aelunae-coding',
 ]);
 function isCliExtension(entry) {
   return (
-    entry.source === 'Achernar Project' &&
+    entry.source === 'Aelunae Project' &&
     (entry.kind === 'plugins' ? plugins : skills).has(entry.name)
   );
 }

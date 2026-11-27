@@ -63,7 +63,7 @@ test('picker search ranks the exact command above matches found only in descript
 });
 test('read-only file viewer and search work without invoking a model and refuse paths outside project', async t => {
   const fs = require('node:fs/promises'), os = require('node:os'), path = require('node:path');
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'achernar-workbench-'));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'aelunae-workbench-'));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   await fs.writeFile(path.join(root, 'sample.ts'), 'const answer: number = 42;\n');
   const views = [], ui = { view: async (...args) => views.push(args), ask: async () => '', choose: async () => '', notice() {} };

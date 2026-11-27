@@ -2,7 +2,7 @@ const test = require('node:test'), assert = require('node:assert/strict');
 const fs = require('node:fs/promises'), os = require('node:os'), path = require('node:path'), http = require('node:http');
 const { spawn } = require('node:child_process');
 test('real CLI routes native Git, hooks, restricted writes, English JSON, undo/redo and redacted export', { timeout: 30000 }, async t => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'achernar-cli-governance-'));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'aelunae-cli-governance-'));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   const project = path.join(root, 'project'), home = path.join(root, 'home');
   await fs.mkdir(project); await fs.mkdir(home); await fs.mkdir(path.join(project, 'src'));
@@ -24,10 +24,10 @@ test('real CLI routes native Git, hooks, restricted writes, English JSON, undo/r
   });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   t.after(() => { server.closeAllConnections(); server.close(); });
-  const env = { ...process.env, ACHERNAR_CLI_HOME: home, ACHERNAR_MODEL: 'integration-fixture', ACHERNAR_BASE_URL: `http://127.0.0.1:${server.address().port}/v1`, ACHERNAR_API_FORMAT: 'openai-chat-completions', ACHERNAR_API_KEY: 'private-fixture-key', ACHERNAR_NOTIFICATIONS: '0' };
+  const env = { ...process.env, AELUNAE_CLI_HOME: home, AELUNAE_MODEL: 'integration-fixture', AELUNAE_BASE_URL: `http://127.0.0.1:${server.address().port}/v1`, AELUNAE_API_FORMAT: 'openai-chat-completions', AELUNAE_API_KEY: 'private-fixture-key', AELUNAE_NOTIFICATIONS: '0' };
   const hook = path.join(root, 'hook.js');
   await fs.writeFile(hook, "let text='';process.stdin.on('data',v=>text+=v);process.stdin.on('end',()=>{const p=JSON.parse(text);require('fs').appendFileSync(process.argv[2],p.name+'\\n');console.log('{}');});");
-  await fs.writeFile(path.join(home, 'config.json'), JSON.stringify({ modelId: env.ACHERNAR_MODEL, baseUrl: env.ACHERNAR_BASE_URL, apiFormat: env.ACHERNAR_API_FORMAT, sandbox: 'restricted', writePaths: ['src'], pricing: { input: 0, output: 0 }, maxCost: .01, hooks: { tool_pre: [{ command: process.execPath, args: [hook, path.join(root, 'hooks.log')] }] } }));
+  await fs.writeFile(path.join(home, 'config.json'), JSON.stringify({ modelId: env.AELUNAE_MODEL, baseUrl: env.AELUNAE_BASE_URL, apiFormat: env.AELUNAE_API_FORMAT, sandbox: 'restricted', writePaths: ['src'], pricing: { input: 0, output: 0 }, maxCost: .01, hooks: { tool_pre: [{ command: process.execPath, args: [hook, path.join(root, 'hooks.log')] }] } }));
   const cli = args => new Promise((resolve, reject) => {
     const child = spawn(process.execPath, [path.resolve(__dirname, '../cli/index.js'), '--trust-project', '-C', project, ...args], { env, windowsHide: true, timeout: 15000 });
     let stdout = '', stderr = ''; child.stdout.on('data', bytes => stdout += bytes); child.stderr.on('data', bytes => stderr += bytes);
@@ -51,7 +51,7 @@ test('real CLI routes native Git, hooks, restricted writes, English JSON, undo/r
   const share = await fs.readFile(exported, 'utf8'); assert.doesNotMatch(share, /private-fixture-key/); assert.ok(!share.includes(project.replace(/\\/g, '\\\\')));
 });
 test('hooks observe workspace and mode controls and can block delegation before any child request', { timeout: 30000 }, async t => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'achernar-control-hooks-'));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'aelunae-control-hooks-'));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   const project = path.join(root, 'project'), home = path.join(root, 'home'), log = path.join(root, 'hooks.jsonl');
   await fs.mkdir(project); await fs.mkdir(home);
@@ -82,7 +82,7 @@ test('hooks observe workspace and mode controls and can block delegation before 
   await fs.writeFile(path.join(home, 'config.json'), JSON.stringify({ modelId: 'control-fixture', baseUrl, hooks: { tool_pre: [entry], tool_post: [entry] } }));
   const execution = await new Promise((resolve, reject) => {
     const child = spawn(process.execPath, [path.resolve(__dirname, '../cli/index.js'), '--trust-project', '-C', project, '--stream-json', 'run', '--agents', '--approval', 'auto', 'Verify control hooks'], {
-      windowsHide: true, timeout: 20000, env: { ...process.env, ACHERNAR_CLI_HOME: home, ACHERNAR_MODEL: 'control-fixture', ACHERNAR_BASE_URL: baseUrl, ACHERNAR_API_FORMAT: 'openai-chat-completions', ACHERNAR_API_KEY: 'fixture-key', ACHERNAR_NOTIFICATIONS: '0' },
+      windowsHide: true, timeout: 20000, env: { ...process.env, AELUNAE_CLI_HOME: home, AELUNAE_MODEL: 'control-fixture', AELUNAE_BASE_URL: baseUrl, AELUNAE_API_FORMAT: 'openai-chat-completions', AELUNAE_API_KEY: 'fixture-key', AELUNAE_NOTIFICATIONS: '0' },
     });
     let stdout = '', stderr = '';
     child.stdout.on('data', data => stdout += data); child.stderr.on('data', data => stderr += data);

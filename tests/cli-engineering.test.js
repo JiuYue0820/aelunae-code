@@ -21,7 +21,7 @@ test('settings save encrypts keys, resets endpoint-bound settings and synchroniz
   assert.equal(overrides.get('language'), 'ru');
 });
 test('configuration cache observes external edits and never shares mutable objects', t => {
-  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'achernar-config-reader-'));
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'aelunae-config-reader-'));
   t.after(() => fs.rmSync(home, { recursive: true, force: true }));
   const file = path.join(home, 'config.json'), read = require('../cli/config-store').createConfigReader(file);
   assert.deepEqual(read(), {});

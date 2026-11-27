@@ -4,7 +4,7 @@ const { createExecutionEnvironment, executionSettings } = require('../cli/execut
 test('Windows process environment retains OS startup variables without exposing provider keys or Node injection', () => {
   const { windowsProcessEnvironment } = require('../cli/execution-environment');
   const system = { Path: 'system-path', SystemDrive: 'C:', SystemRoot: 'C:\\Windows', USERNAME: 'test-user', USERDOMAIN: 'test-machine', HOMEDRIVE: 'C:', HOMEPATH: '\\Users\\test-user', CommonProgramFiles: 'C:\\Program Files\\Common Files', ProgramW6432: 'C:\\Program Files', PSModulePath: 'system-modules', NUMBER_OF_PROCESSORS: '2' };
-  assert.deepEqual(windowsProcessEnvironment({ ...system, ACHERNAR_API_KEY: 'fixture-secret', OPENAI_API_KEY: 'fixture-secret', GH_TOKEN: 'fixture-secret', NODE_OPTIONS: '--require malicious.js' }), system);
+  assert.deepEqual(windowsProcessEnvironment({ ...system, AELUNAE_API_KEY: 'fixture-secret', OPENAI_API_KEY: 'fixture-secret', GH_TOKEN: 'fixture-secret', NODE_OPTIONS: '--require malicious.js' }), system);
 });
 test('job settings validate real limits and keep host MCP/LSP available', () => {
   assert.throws(() => executionSettings({ sandbox: 'job', jobMemoryMb: 0 }), /memory/i);
@@ -13,9 +13,9 @@ test('job settings validate real limits and keep host MCP/LSP available', () => 
   assert.equal(env.allowsHostServices, true); assert.match(env.description(), /not.*file|not.*filesystem/i);
 });
 test('Windows Job Object executes under a real job and kills descendants when its root exits', { skip: process.platform !== 'win32', timeout: 60000 }, async t => {
-  const trace = process.env.ACHERNAR_JOB_TRACE; process.env.ACHERNAR_JOB_TRACE = '1';
-  t.after(() => { if (trace == null) delete process.env.ACHERNAR_JOB_TRACE; else process.env.ACHERNAR_JOB_TRACE = trace; });
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'achernar-job-'));
+  const trace = process.env.AELUNAE_JOB_TRACE; process.env.AELUNAE_JOB_TRACE = '1';
+  t.after(() => { if (trace == null) delete process.env.AELUNAE_JOB_TRACE; else process.env.AELUNAE_JOB_TRACE = trace; });
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'aelunae-job-'));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   const marker = path.join(root, 'late.txt');
   await fs.writeFile(path.join(root, 'child.cjs'), `setTimeout(()=>require('fs').writeFileSync(process.argv[2],'escaped'),1200);`);
@@ -29,9 +29,9 @@ test('Windows Job Object executes under a real job and kills descendants when it
   await assert.rejects(fs.access(marker), { code: 'ENOENT' });
 });
 test('Job Object active-process cap prevents launching children with no host fallback', { skip: process.platform !== 'win32', timeout: 60000 }, async t => {
-  const trace = process.env.ACHERNAR_JOB_TRACE; process.env.ACHERNAR_JOB_TRACE = '1';
-  t.after(() => { if (trace == null) delete process.env.ACHERNAR_JOB_TRACE; else process.env.ACHERNAR_JOB_TRACE = trace; });
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'achernar-job-cap-'));
+  const trace = process.env.AELUNAE_JOB_TRACE; process.env.AELUNAE_JOB_TRACE = '1';
+  t.after(() => { if (trace == null) delete process.env.AELUNAE_JOB_TRACE; else process.env.AELUNAE_JOB_TRACE = trace; });
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'aelunae-job-cap-'));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   const env = createExecutionEnvironment({ sandbox: 'job', shell: 'powershell', jobProcesses: 1, jobMemoryMb: 512 }, root);
   const result = await env.run("node -e \"require('fs').writeFileSync('unexpected.txt','bad')\"", root, AbortSignal.timeout(45000), 30000, () => {});

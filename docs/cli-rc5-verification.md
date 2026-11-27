@@ -1,4 +1,4 @@
-# Achernar CLI rc.5 核验记录
+# Aelunae CLI rc.5 核验记录
 
 日期：2026-09-27。范围：CLI 代码、交互、可靠性、发行与更新。桌面应用继续测试，不包含在发布物中。
 
@@ -48,28 +48,28 @@
 
 ## 更新与发布
 
-`/update` 和 `achernar update` 检查官方 npm 包；安装版每日后台检查并提示，用户确认后安装指定版本，重启生效。正式/预览通道分开，预览用户可升级到更新的正式版。源码链接入口不被交互式更新覆盖。
+`/update` 和 `aelunae update` 检查官方 npm 包；安装版每日后台检查并提示，用户确认后安装指定版本，重启生效。正式/预览通道分开，预览用户可升级到更新的正式版。源码链接入口不被交互式更新覆盖。
 
-独立仓库：`JiuYue0820/achernar-code`。Git 连接不稳定时，本次通过 GitHub Git Data API 以原提交为父提交上传 CLI-only 内容，未上传桌面工程。分支：`codex/cli-rc5-engineering-updates`。
+独立仓库：`JiuYue0820/aelunae-code`。Git 连接不稳定时，本次通过 GitHub Git Data API 以原提交为父提交上传 CLI-only 内容，未上传桌面工程。分支：`codex/cli-rc5-engineering-updates`。
 
-npm 尚未登录、包名尚未发布。首次发布需要维护者登录；随后可配置 trusted publisher 和 `ACHERNAR_NPM_PUBLISH_ENABLED=true`，版本标签通过检查后自动发布。首次注册表发布前，不声称用户已经能从 npm 收到公开更新。
+npm 尚未登录、包名尚未发布。首次发布需要维护者登录；随后可配置 trusted publisher 和 `AELUNAE_NPM_PUBLISH_ENABLED=true`，版本标签通过检查后自动发布。首次注册表发布前，不声称用户已经能从 npm 收到公开更新。
 
 运行时代码提交 `763ccb7e03c99096a4f24f1bcab216332d296c56` 已通过远端 CI `36292085382`：Windows/macOS/Linux × Node 22/24 全部通过，单独的真实 Docker 测试通过；可选真实模型 CI 未启用，不能计为通过。最终文档及发布流程提交为 `726269314d2ce4acf254f7732c7c9911aae98637`，对应 CI `36292348821`。
 
 最终发布文件保存在 `outputs/release/0.2.0-rc.5/`：
 
-- 已安装验证的 npm tarball：`achernar-code-0.2.0-rc.5.tgz`，SHA256 `f2b867763f750e6e91251b93479ee64e7143808e949cd5cce5c18736908880ae`。
-- CLI ZIP：`achernar-code-0.2.0-rc.5.zip`，SHA256 `d9419a5a0ef528d4ad506560ac5c9152334aa3be7915345b09a0834fe0894ef1`。
+- 已安装验证的 npm tarball：`aelunae-code-0.2.0-rc.5.tgz`，SHA256 `f2b867763f750e6e91251b93479ee64e7143808e949cd5cce5c18736908880ae`。
+- CLI ZIP：`aelunae-code-0.2.0-rc.5.zip`，SHA256 `d9419a5a0ef528d4ad506560ac5c9152334aa3be7915345b09a0834fe0894ef1`。
 - `SHA256SUMS.txt` 记录以上两份文件的校验值。
 
 最终提交 CI `36292348821` 已全部通过。源码已快进合入独立仓库 `main`；标签 `v0.2.0-rc.5` 指向上述最终提交。标签发布验证 `36292476157` 的六组跨平台检查均通过，npm publish 作业因账号尚未配置而跳过。
 
-GitHub 预览版已发布：[Achernar CLI 0.2.0-rc.5](https://github.com/JiuYue0820/achernar-code/releases/tag/v0.2.0-rc.5)。发布资产为 CLI `.tgz`、CLI `.zip`、SHA256SUMS、安装验证 JSON 和真实模型评测 JSON；不包含桌面版。
+GitHub 预览版已发布：[Aelunae CLI 0.2.0-rc.5](https://github.com/JiuYue0820/aelunae-code/releases/tag/v0.2.0-rc.5)。发布资产为 CLI `.tgz`、CLI `.zip`、SHA256SUMS、安装验证 JSON 和真实模型评测 JSON；不包含桌面版。
 
-已从公开 Release 重新下载 `.tgz` 并确认 SHA256 与本地验证包一致；另在全新目录使用下面的公开地址完成 npm 安装，执行 `achernar --version` 返回 `0.2.0-rc.5`：
+已从公开 Release 重新下载 `.tgz` 并确认 SHA256 与本地验证包一致；另在全新目录使用下面的公开地址完成 npm 安装，执行 `aelunae --version` 返回 `0.2.0-rc.5`：
 
 ```powershell
-npm install -g https://github.com/JiuYue0820/achernar-code/releases/download/v0.2.0-rc.5/achernar-code-0.2.0-rc.5.tgz
+npm install -g https://github.com/JiuYue0820/aelunae-code/archive/refs/heads/main.tar.gz
 ```
 
-剩余发布步骤：维护者在本机完成 `npm login`，发布已验证的同一份 `.tgz` 至 `next` 通道，再配置 npm trusted publisher 并启用仓库发布变量。当前不能声称 `npm install -g achernar-code@next` 或注册表更新通知已公开可用。
+剩余发布步骤：维护者在本机完成 `npm login`，发布已验证的同一份 `.tgz` 至 `next` 通道，再配置 npm trusted publisher 并启用仓库发布变量。当前不能声称 `npm install -g aelunae-code@next` 或注册表更新通知已公开可用。

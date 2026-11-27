@@ -1,6 +1,6 @@
 'use strict';
 const { segments, cellWidth, width, clip, wrap, safeText } = require('./tui-text');
-const { artwork, star } = require('./tui-art');
+const { artwork, brandName, star } = require('./tui-art');
 const { codeSpans, transcriptLines } = require('./tui-output');
 const palette = {
   bg: 'default',
@@ -146,7 +146,7 @@ function renderScreen(state, columns = 110, rows = 34) {
     hitboxes = [];
   const t = (text) => require('./i18n').translate(state.language || 'en', text);
   if (w < 30 || h < 16) {
-    canvas.text(1, 1, 'Achernar · ' + t('Enlarge terminal'));
+    canvas.text(1, 1, 'Aelunae · ' + t('Enlarge terminal'));
     return { canvas, cursor: null, layout: {} };
   }
   const inConversation = state.logs.some(
@@ -202,17 +202,16 @@ function renderScreen(state, columns = 110, rows = 34) {
         Math.max(0, state.plan.expanded ? (state.plan.offset ?? activeStep) : activeStep),
       )
     : 0;
-  canvas.text(2, 1, 'Achernar', palette.soft);
+  canvas.text(2, 1, 'Aelunae', palette.soft);
   const headerRight = 'CODE  ' + state.version;
   canvas.text(Math.max(10, w - headerRight.length), 1, headerRight, palette.dim);
   if (state.toast && (!hasPlan || planTop > 2))
     canvas.text(x, 2, t(state.toast), palette.soft, undefined, areaWidth);
   if (welcome && y >= 12 && !state.menu) {
-    const compact = w < 78,
-      pixels = artwork(state.tick, compact);
-    const artY = Math.max(1, y - (compact ? 10 : 12));
+    const pixels = artwork();
+    const artY = Math.max(1, y - 10);
     canvas.pixels(Math.floor((w - pixels[0].length) / 2), artY, pixels);
-    if (compact) canvas.text(Math.floor((w - 8) / 2), artY + 7, 'Achernar');
+    canvas.text(Math.floor((w - width(brandName)) / 2), artY + 6, brandName);
     const tagline = t('MAKE ROOM FOR YOUR NEXT IDEA');
     canvas.text(Math.floor((w - width(tagline)) / 2), y - 2, tagline, palette.dim);
   } else if (!welcome) {
@@ -267,7 +266,7 @@ function renderScreen(state, columns = 110, rows = 34) {
           canvas.text(left + span.x, row, span.text, span.color, '#1c1c1c', areaWidth - 5 - span.x);
     });
     if (showStatus) {
-      // Achernar's own busy mark: a breathing star with an orbiting companion, one row high.
+      // Aelunae's own busy mark: a breathing star with an orbiting companion, one row high.
       const glow = star(state.tick),
         row = contentBottom - 2;
       if (glow.front && glow.offset)
@@ -658,7 +657,7 @@ function renderScreen(state, columns = 110, rows = 34) {
     canvas.text(
       mx + 3,
       my + 1,
-      t(state.form?.title || state.picker?.title || 'Achernar'),
+      t(state.form?.title || state.picker?.title || 'Aelunae'),
       palette.text,
       undefined,
       mw - 10,

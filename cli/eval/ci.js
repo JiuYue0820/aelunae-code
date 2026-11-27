@@ -2,26 +2,26 @@
 // A trusted CI job must provide its own configuration. Never load a runner's
 // personal model profile or silently downgrade missing live credentials to fixtures.
 async function runCiEval(env = process.env, { run = require('./index').main } = {}) {
-  const required = ['ACHERNAR_EVAL_API_KEY', 'ACHERNAR_EVAL_BASE_URL', 'ACHERNAR_EVAL_MODELS'];
+  const required = ['AELUNAE_EVAL_API_KEY', 'AELUNAE_EVAL_BASE_URL', 'AELUNAE_EVAL_MODELS'];
   const missing = required.filter((name) => !env[name]?.trim());
   if (missing.length)
     throw new Error(
       'Configure ' + missing.join(', ') + ' before running the live regression gate.',
     );
-  const models = env.ACHERNAR_EVAL_MODELS.split(',').map((value) => value.trim());
+  const models = env.AELUNAE_EVAL_MODELS.split(',').map((value) => value.trim());
   if (
     models.length < 2 ||
     models.length > 8 ||
     new Set(models).size !== models.length ||
     models.some((id) => !id || id.length > 256 || /\s/.test(id))
   ) {
-    throw new Error('Configure 2–8 distinct model IDs in ACHERNAR_EVAL_MODELS.');
+    throw new Error('Configure 2–8 distinct model IDs in AELUNAE_EVAL_MODELS.');
   }
   let endpoint;
   try {
-    endpoint = new URL(env.ACHERNAR_EVAL_BASE_URL);
+    endpoint = new URL(env.AELUNAE_EVAL_BASE_URL);
   } catch {
-    throw new Error('Configure ACHERNAR_EVAL_BASE_URL as an HTTP(S) endpoint.');
+    throw new Error('Configure AELUNAE_EVAL_BASE_URL as an HTTP(S) endpoint.');
   }
   if (
     !['https:', 'http:'].includes(endpoint.protocol) ||
@@ -31,7 +31,7 @@ async function runCiEval(env = process.env, { run = require('./index').main } = 
     endpoint.hash
   ) {
     throw new Error(
-      'Configure ACHERNAR_EVAL_BASE_URL without credentials, query parameters or fragments.',
+      'Configure AELUNAE_EVAL_BASE_URL without credentials, query parameters or fragments.',
     );
   }
   return run(
@@ -54,8 +54,8 @@ async function runCiEval(env = process.env, { run = require('./index').main } = 
       setup: {
         modelId: models[0],
         baseUrl: endpoint.toString().replace(/\/$/, ''),
-        apiKey: env.ACHERNAR_EVAL_API_KEY,
-        apiFormat: env.ACHERNAR_EVAL_API_FORMAT || 'openai-chat-completions',
+        apiKey: env.AELUNAE_EVAL_API_KEY,
+        apiFormat: env.AELUNAE_EVAL_API_FORMAT || 'openai-chat-completions',
         contextWindow: 32768,
         pricing: null,
       },
@@ -70,7 +70,7 @@ if (require.main === module)
     .catch((error) => {
       console.error(
         require('../session-export').redact(error.message, {
-          secrets: [process.env.ACHERNAR_EVAL_API_KEY],
+          secrets: [process.env.AELUNAE_EVAL_API_KEY],
         }),
       );
       process.exitCode = 1;

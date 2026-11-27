@@ -24,7 +24,7 @@
 
 全量跳过项仍为两项原生 ASR 和一项 Docker 实机测试。日志保存在 `output/cli-followup-all.log`、`output/cli-followup-core.log`、`output/cli-followup-tui.log`、`output/cli-followup-package.log`。
 
-最新验证包为 `outputs/release/0.2.0-rc.4/achernar-code-0.2.0-rc.4.zip`，SHA-256：`0a9034239fa0ab787a216e155071b79bf91ab6234e8745571c2c74754149c400`。包内保留 13 个官方 Skills 和 7 个官方 Plugins；实际安装检查包括 MCP、LSP、审批拒绝、跨工作目录恢复、任务撤销/恢复、脱敏导出和英文 JSON 系统字段。
+最新验证包为 `outputs/release/0.2.0-rc.4/aelunae-code-0.2.0-rc.4.zip`，SHA-256：`0a9034239fa0ab787a216e155071b79bf91ab6234e8745571c2c74754149c400`。包内保留 13 个官方 Skills 和 7 个官方 Plugins；实际安装检查包括 MCP、LSP、审批拒绝、跨工作目录恢复、任务撤销/恢复、脱敏导出和英文 JSON 系统字段。
 
 本次网络验证使用本地确定性 HTTP 服务，模型标识包括 `primary-test-model`、`control-fixture`、`rate-limit-fixture`，**没有调用付费真实模型，也不是模型能力评测**。上一轮真实模型 `agnes-3.0-flash` 的两轮结果仍为 3/3、2/3，HTTP 429 失败记录与原始源码指纹保持原样。
 

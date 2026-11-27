@@ -4,10 +4,10 @@ const { spawn } = require('node:child_process');
 
 // A short-lived hidden helper uses Windows' built-in WinRT toast API. No shell
 // interpolation, Electron install or third-party notification daemon is needed.
-function createWindowsNotificationSender({ appId = 'Achernar.Code', platform = process.platform, spawnProcess = spawn, timeoutMs = 8000 } = {}) {
-  if (!['Achernar.Code', 'Achernar.Desktop'].includes(appId)) throw new Error('Unknown notification application');
+function createWindowsNotificationSender({ appId = 'Aelunae.Code', platform = process.platform, spawnProcess = spawn, timeoutMs = 8000 } = {}) {
+  if (!['Aelunae.Code', 'Aelunae.Desktop'].includes(appId)) throw new Error('Unknown notification application');
   const invoke = (action, payload = {}) => {
-    if (platform !== 'win32' || process.env.ACHERNAR_NOTIFICATIONS === '0' || payload.signal?.aborted) return Promise.resolve(false);
+    if (platform !== 'win32' || process.env.AELUNAE_NOTIFICATIONS === '0' || payload.signal?.aborted) return Promise.resolve(false);
     return new Promise(resolve => {
       let child, timer, settled = false;
       const cancel = () => { child?.kill(); finish(false); };

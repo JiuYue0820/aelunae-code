@@ -3,7 +3,7 @@ const { StdioClientTransport } = require('@modelcontextprotocol/sdk/client/stdio
 const { StreamableHTTPClientTransport } = require('@modelcontextprotocol/sdk/client/streamableHttp.js');
 async function withMcp(server, action, signal) {
   signal.throwIfAborted();
-  const client = new Client({ name: 'Achernar', version: '0.2.0' });
+  const client = new Client({ name: 'Aelunae', version: '0.2.0' });
   let transport;
   if (server.url) { const url = new URL(server.url); if (!['http:', 'https:'].includes(url.protocol)) throw new Error('MCP URL 仅支持 HTTP(S)'); transport = new StreamableHTTPClientTransport(url); }
   else {

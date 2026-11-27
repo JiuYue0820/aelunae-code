@@ -26,10 +26,10 @@ test('Docker execution has explicit confinement and never exposes host services 
   assert.throws(() => dockerSpec('', root, root, { ...settings, shell: 'powershell' }, 'id'), /Linux/);
   assert.throws(() => executionSettings({ sandbox: 'missing' }), /Sandbox/);
 });
-test('real Docker isolates host files, network and root filesystem; cancellation removes containers', { skip: process.env.ACHERNAR_TEST_DOCKER !== '1', timeout: 45000 }, async () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'achernar-container-test-')), outside = path.join(path.dirname(root), path.basename(root) + '-secret');
+test('real Docker isolates host files, network and root filesystem; cancellation removes containers', { skip: process.env.AELUNAE_TEST_DOCKER !== '1', timeout: 45000 }, async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'aelunae-container-test-')), outside = path.join(path.dirname(root), path.basename(root) + '-secret');
   fs.writeFileSync(outside, 'host-only');
-  const env = createExecutionEnvironment({ sandbox: 'docker', sandboxImage: process.env.ACHERNAR_TEST_IMAGE || 'node:24-bookworm-slim' }, root);
+  const env = createExecutionEnvironment({ sandbox: 'docker', sandboxImage: process.env.AELUNAE_TEST_IMAGE || 'node:24-bookworm-slim' }, root);
   assert.equal((await env.probe()).available, true);
   const script = `const fs=require('fs');fs.writeFileSync('inside.txt','sandbox');if(fs.existsSync(${JSON.stringify(outside)}))process.exit(2);try{fs.writeFileSync('/host-root-write','bad');process.exit(3)}catch{};require('dns').lookup('example.com',e=>process.exit(e?0:4));`;
   const result = await env.run(`node -e '${script.replace(/'/g, "'\\''")}'`, root, AbortSignal.timeout(15000), 12000, () => {});
@@ -37,6 +37,6 @@ test('real Docker isolates host files, network and root filesystem; cancellation
   const canceled = await env.run('sleep 30; touch should-not-exist', root, AbortSignal.timeout(15000), 1000, () => {});
   assert.equal(canceled.timedOut, true); assert.ok(!fs.existsSync(path.join(root, 'should-not-exist')));
   const { runProcess } = require('../src/services/commands');
-  const containers = await runProcess('docker', ['ps', '-aq', '--filter', 'name=achernar-'], root, AbortSignal.timeout(5000));
+  const containers = await runProcess('docker', ['ps', '-aq', '--filter', 'name=aelunae-'], root, AbortSignal.timeout(5000));
   assert.equal(containers.stdout.trim(), '');
 });

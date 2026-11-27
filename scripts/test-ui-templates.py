@@ -4,7 +4,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-ASSETS = ROOT / 'extensions/skills/achernar/achernar-ui-design/assets/templates'
+ASSETS = ROOT / 'extensions/skills/aelunae/aelunae-ui-design/assets/templates'
 OUT = Path('D:/User/Desktop/Project/Test-CLI/ui-templates-20260926')
 OUT.mkdir(parents=True, exist_ok=True)
 results = []

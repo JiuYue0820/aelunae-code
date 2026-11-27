@@ -8,7 +8,7 @@ results = []
 with sync_playwright() as p:
     browser = p.chromium.launch(channel='msedge', headless=True)
     try:
-        for variant in ['achernar', 'opencode']:
+        for variant in ['aelunae', 'opencode']:
             evidence = ROOT / variant
             page = browser.new_page(viewport={'width': 1366, 'height': 900}, color_scheme='light', reduced_motion='reduce')
             errors, requests, checks = [], [], []
@@ -18,8 +18,8 @@ with sync_playwright() as p:
                 route.abort()
             page.route('http://**/*', block)
             page.route('https://**/*', block)
-            row = '.item' if variant == 'achernar' else '.row'
-            panel = '#detail' if variant == 'achernar' else '#panel-body'
+            row = '.item' if variant == 'aelunae' else '.row'
+            panel = '#detail' if variant == 'aelunae' else '#panel-body'
             def record(name, condition):
                 checks.append({'check': name, 'passed': bool(condition)})
             try:

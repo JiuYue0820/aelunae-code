@@ -1,6 +1,6 @@
-# Achernar Code
+# Aelunae Code
 
-专注编程的 Node.js CLI，与 Achernar 桌面端共用模型适配、工具循环和执行准则。
+专注编程的 Node.js CLI，与 Aelunae 桌面端共用模型适配、工具循环和执行准则。
 
 ## 安装
 
@@ -9,17 +9,17 @@
 ```powershell
 npm ci
 npm link
-achernar
-achernar --json doctor
+aelunae
+aelunae --json doctor
 ```
 
-在项目源码内也可运行 `node cli/index.js`。`npm link` 后可以从其他项目运行 `achernar`。
+在项目源码内也可运行 `node cli/index.js`。`npm link` 后可以从其他项目运行 `aelunae`。
 
 ZIP 含固定版本的 `package-lock.json`，`npm ci` 安装经测试的依赖图。当前源码准备的是 `0.2.0-rc.6` 候选包；公共 npm registry 的发布状态以实际查询结果为准。安装需要 npm registry 网络访问。通过 npm 分发的包固定直接依赖版本，但不保证所有传递依赖与源码锁文件完全一致。桌面应用、桌面语音运行时和系统控制能力不包含在独立 CLI 包中。
 
-安装后，在 **CMD 或 PowerShell 直接输入 `achernar`** 即进入英文终端界面。黑白填充标题和恒星环绕动画居中，背景沿用终端默认底色；圆角多行输入框下方左侧显示 token/s 与累计用量，右侧显示上下文占用。开始对话后，输入框固定底部，双方输出靠左并保留少量边距。思考、工具调用、正文与代码块分层显示，执行时有小恒星旋转动画。
+安装后，在 **CMD 或 PowerShell 直接输入 `aelunae`** 即进入英文终端界面。黑白填充标题和恒星环绕动画居中，背景沿用终端默认底色；圆角多行输入框下方左侧显示 token/s 与累计用量，右侧显示上下文占用。开始对话后，输入框固定底部，双方输出靠左并保留少量边距。思考、工具调用、正文与代码块分层显示，执行时有小恒星旋转动画。
 
-使用 `achernar --no-animation` 或 `ACHERNAR_NO_ANIMATION=1` 关闭动画；`NO_COLOR` 关闭颜色；`--plain` 保留简单行式聊天（不含管理弹窗与鼠标交互）。JSON 命令不输出界面控制码。
+使用 `aelunae --no-animation` 或 `AELUNAE_NO_ANIMATION=1` 关闭动画；`NO_COLOR` 关闭颜色；`--plain` 保留简单行式聊天（不含管理弹窗与鼠标交互）。JSON 命令不输出界面控制码。
 
 ## 交互与实时控制
 
@@ -27,7 +27,7 @@ ZIP 含固定版本的 `package-lock.json`，`npm ci` 安装经测试的依赖�
 
 **Ctrl+P** 或 `/commands` 搜索所有命令，命令名称匹配优先于说明文字；取消会回到原草稿。`/settings` 是模型、执行限制、预算、扩展与语言的分组入口。多行输入支持按视觉列上下移动、Ctrl+←/→ 跳词和 Ctrl+W 删除前一个词；打开选择框或文件预览后，原草稿和光标位置会保留。
 
-在 **`/session`** 列表选中会话后，按 **Delete** 或点击底部 **Del 删除**，即可打开删除确认框。确认框显示会话名称、ID 和删除范围，默认选中“保留会话”，Esc 取消。删除只移除会话记录，保留项目文件；正在运行的会话不能删除。删除当前会话后回到新会话，删除其他会话不影响当前内容。右下角 Tips 和 `/shortcuts` → Text and navigation 都会提示这个操作。脚本中可使用 `achernar session-delete <id> --yes`。
+在 **`/session`** 列表选中会话后，按 **Delete** 或点击底部 **Del 删除**，即可打开删除确认框。确认框显示会话名称、ID 和删除范围，默认选中“保留会话”，Esc 取消。删除只移除会话记录，保留项目文件；正在运行的会话不能删除。删除当前会话后回到新会话，删除其他会话不影响当前内容。右下角 Tips 和 `/shortcuts` → Text and navigation 都会提示这个操作。脚本中可使用 `aelunae session-delete <id> --yes`。
 
 | 工作台入口 | 可用操作 |
 | --- | --- |
@@ -41,8 +41,8 @@ ZIP 含固定版本的 `package-lock.json`，`npm ci` 安装经测试的依赖�
 上述本地浏览、搜索、Git 查看和配置菜单不调用模型。预览目前是只读的；文件编辑由 AI 文件工具执行。需要传入多行代码时也可使用以下无交互入口，UTF-8 任务文件和 stdin 都有 200000 字节上限：
 
 ```powershell
-achernar run --task-file .\task.md --approval code
-Get-Content -Raw .\task.md | achernar --stream-json run --stdin --approval code
+aelunae run --task-file .\task.md --approval code
+Get-Content -Raw .\task.md | aelunae --stream-json run --stdin --approval code
 ```
 
 输入框上方显示执行模式与审批档位。**F2** 循环切换审批；**Shift+Tab** 循环切换 Code / Plan / Review。可点击标签，或输入 `/approval strict|code|auto` 与 `/mode code|plan|review`。运行中同样生效，并有即时提示。
@@ -61,17 +61,17 @@ Plan / Review 在工具层强制只读。AI 可以使用 `execution_mode` 随任
 
 ## 工作目录与跨目录
 
-默认以启动命令时所在目录为项目，而不是 Achernar 的安装目录。例如：
+默认以启动命令时所在目录为项目，而不是 Aelunae 的安装目录。例如：
 
 ```powershell
 cd D:\Projects\Website
-achernar
+aelunae
 ```
 
 也可以直接指定项目，并将需要协作的其他目录加入同一工作区：
 
 ```powershell
-achernar -C D:\Projects\Website --add-dir D:\Projects\Shared
+aelunae -C D:\Projects\Website --add-dir D:\Projects\Shared
 ```
 
 `--add-dir` 可以重复传入。交互中支持：
@@ -89,9 +89,9 @@ achernar -C D:\Projects\Website --add-dir D:\Projects\Shared
 ## 模型
 
 ```powershell
-achernar config set --model your-model --base-url https://your-provider.example/v1
-$env:ACHERNAR_API_KEY = '你的密钥'
-achernar doctor --probe
+aelunae config set --model your-model --base-url https://your-provider.example/v1
+$env:AELUNAE_API_KEY = '你的密钥'
+aelunae doctor --probe
 ```
 
 支持 `openai-chat-completions`、`openai-responses`、`anthropic-messages`、`gemini`，通过 `--format` 指定。
@@ -100,7 +100,7 @@ achernar doctor --probe
 
 API Key 输入会遮挡，不进入会话日志或进程参数。Windows 使用当前用户 DPAPI 加密，保存到 CLI home 的 `credentials.json`；其他系统使用环境变量。保存的密钥绑定接口地址和格式，不在切换地址后自动复用。配置文件和模型资料只保存加密凭据的引用，不保存明文 Key。
 
-端点/模型优先级：命令参数 → `ACHERNAR_BASE_URL` / `ACHERNAR_MODEL` / `ACHERNAR_API_FORMAT` → `~/.achernar-cli/config.json`。密钥优先级：`ACHERNAR_API_KEY` → 匹配的 Windows 加密凭据 → `keyEnv` 或提供商标准环境变量。本地无鉴权服务可留空。`ACHERNAR_CLI_HOME` 可覆盖保存目录。
+端点/模型优先级：命令参数 → `AELUNAE_BASE_URL` / `AELUNAE_MODEL` / `AELUNAE_API_FORMAT` → `~/.aelunae-cli/config.json`。密钥优先级：`AELUNAE_API_KEY` → 匹配的 Windows 加密凭据 → `keyEnv` 或提供商标准环境变量。本地无鉴权服务可留空。`AELUNAE_CLI_HOME` 可覆盖保存目录。
 
 模型列表会查询当前服务商；服务商不支持模型发现时可手动填写 ID。`/model import <文件>` 或 `/import models <文件>` 支持：
 
@@ -113,19 +113,19 @@ API Key 输入会遮挡，不进入会话日志或进程参数。Windows 使用�
 ## 使用
 
 ```powershell
-achernar -C D:\YourProject chat
-achernar run "修复登录超时问题，运行相关测试"
-achernar run --plan "为项目添加导出功能"
-achernar review "检查最近修改的认证逻辑"
-achernar sessions
-achernar resume <会话ID> "继续验证"
-achernar diff
-achernar search "handleSubmit"
-achernar search "handle[A-Z]\w+" --regex --include "**/*.{ts,tsx}" --exclude "**/*.test.ts" --limit 80
-achernar inspect
-achernar skills
-achernar skills skills/achernar/achernar-coding
-achernar tool-call files '{"action":"read","path":"package.json"}'
+aelunae -C D:\YourProject chat
+aelunae run "修复登录超时问题，运行相关测试"
+aelunae run --plan "为项目添加导出功能"
+aelunae review "检查最近修改的认证逻辑"
+aelunae sessions
+aelunae resume <会话ID> "继续验证"
+aelunae diff
+aelunae search "handleSubmit"
+aelunae search "handle[A-Z]\w+" --regex --include "**/*.{ts,tsx}" --exclude "**/*.test.ts" --limit 80
+aelunae inspect
+aelunae skills
+aelunae skills skills/aelunae/aelunae-coding
+aelunae tool-call files '{"action":"read","path":"package.json"}'
 ```
 
 完整终端支持 `/help`、`/model`、`/provider`、`/format`、`/context`、`/new`、`/clear`、`/sessions`、`/resume`、`/status`、`/approval`、`/mode`、`/plan`、`/review`、`/test`、`/cd`、`/add-dir`、`/dirs`、`/skills`、`/plugins`、`/mcp`、`/import`、`/exit` 和实际安装的扩展指令。管理指令不消耗模型 Token。`/clear` 清空显示但保留会话；`/new` 开始新会话；`/sessions` 恢复记录但不自动执行任务。
@@ -144,7 +144,7 @@ achernar tool-call files '{"action":"read","path":"package.json"}'
 
 ## 扩展导入与联网
 
-CLI 能力白名单内的官方 Achernar Skills 和 Plugins 随 ZIP 打包，作为受保护的内置库保留；桌面专用资源不进入 CLI 包。用户导入内容位于独立目录，不覆盖官方资源，界面不提供删除官方扩展的入口。
+CLI 能力白名单内的官方 Aelunae Skills 和 Plugins 随 ZIP 打包，作为受保护的内置库保留；桌面专用资源不进入 CLI 包。用户导入内容位于独立目录，不覆盖官方资源，界面不提供删除官方扩展的入口。
 
 - `/skills`：查看、调用、导入含 `SKILL.md` 的目录。
 - `/plugins`：查看、调用、导入含 `README.md` 和可选 `.mcp.json` 的目录。
@@ -159,9 +159,9 @@ CLI 能力白名单内的官方 Achernar Skills 和 Plugins 随 ZIP 打包，作
 
 已接入官方搜索、Context7、Git、JSON、npm、项目检索、运行时检查插件；发现和调用遵循实时审批。外观、桌宠、原生桌面操控等插件保留说明并标明需要桌面宿主；任意第三方宿主钩子不会仅因导入而自动可执行。
 
-联网可以直接调用 `web.search` / `web.read`，或通过 MCP 调用官方检索插件。内置 `achernar-web-research` 已补充 CLI 工具路径、官方文档优先、版本核对、按需读取、引用来源及查询失败处理。
+联网可以直接调用 `web.search` / `web.read`，或通过 MCP 调用官方检索插件。内置 `aelunae-web-research` 已补充 CLI 工具路径、官方文档优先、版本核对、按需读取、引用来源及查询失败处理。
 
-官方 `achernar-coding` 用于编程实现和验证，`achernar-ui-design` 用于网站与软件界面。UI Skill 附带三套可运行的原创 HTML 模板：`workbench`（工作台）、`data-overview`（数据概览）、`editorial`（内容展示）。均支持离线运行、SVG、深浅色和窄屏。CLI Agent 通过 `skills` 的 `read` 操作取得模板资源，再将返回的 HTML 作为 `files.write` 的 `content` 写入新文件并按任务改造；当前 CLI 文件工具不提供 `template` 参数。写入仍受实时审批和只读模式限制，不覆盖现有文件。可通过 `/skills` 选择 UI Skill；自然语言 UI 任务也有自动路由提示。模板含示例数据，接入真实业务仍需实现并验证。
+官方 `aelunae-coding` 用于编程实现和验证，`aelunae-ui-design` 用于网站与软件界面。UI Skill 附带三套可运行的原创 HTML 模板：`workbench`（工作台）、`data-overview`（数据概览）、`editorial`（内容展示）。均支持离线运行、SVG、深浅色和窄屏。CLI Agent 通过 `skills` 的 `read` 操作取得模板资源，再将返回的 HTML 作为 `files.write` 的 `content` 写入新文件并按任务改造；当前 CLI 文件工具不提供 `template` 参数。写入仍受实时审批和只读模式限制，不覆盖现有文件。可通过 `/skills` 选择 UI Skill；自然语言 UI 任务也有自动路由提示。模板含示例数据，接入真实业务仍需实现并验证。
 
 ## Token 状态
 
@@ -175,11 +175,11 @@ AI 提出的选项会以终端菜单呈现：支持单选、多选、自定义�
 
 `/model` 默认仅列出已配置模型，当前模型不重复显示。选择 **Show provider models** 才查询其他模型；**Hide provider models** 可收起，展开操作本身不会切换模型。
 
-回复正文相对 Achernar 标题缩进，标题前不再显示星星。思考默认收起；工具命令与控制台输出使用灰色底、细边框卡片，可点击标题展开/收起，控制台结果可单独折叠。工具执行时实时显示输出，成功后自动收起；手动调整后保留选择，失败保留错误详情。**F3** 切换最近一张卡片，**F4** 展开/收起全部详情。欢迎页的恒星标题动画保留。
+回复正文相对 Aelunae 标题缩进，标题前不再显示星星。思考默认收起；工具命令与控制台输出使用灰色底、细边框卡片，可点击标题展开/收起，控制台结果可单独折叠。工具执行时实时显示输出，成功后自动收起；手动调整后保留选择，失败保留错误详情。**F3** 切换最近一张卡片，**F4** 展开/收起全部详情。欢迎页的恒星标题动画保留。
 
-Windows 系统通知默认开启：任务完成后提醒一次，等待审批、回答或授权新工作目录时提醒。自动批准的操作、菜单重绘和模型配置不触发提醒；取消或失败不提示“已完成”。CLI 通知跟随所选语言，使用当前用户注册的 Achernar Code 通知身份，不在通知中展示命令、密钥或对话正文。通知失败不影响任务或 `--json` 输出。
+Windows 系统通知默认开启：任务完成后提醒一次，等待审批、回答或授权新工作目录时提醒。自动批准的操作、菜单重绘和模型配置不触发提醒；取消或失败不提示“已完成”。CLI 通知跟随所选语言，使用当前用户注册的 Aelunae Code 通知身份，不在通知中展示命令、密钥或对话正文。通知失败不影响任务或 `--json` 输出。
 
-通知通常出现在 Windows 右下角；系统的免打扰及通知设置决定是否显示横幅。默认仅交互终端发送任务通知，JSON、管道和无人值守运行保持安静。可用 `--no-notifications` 或 `ACHERNAR_NOTIFICATIONS=0` 关闭。已解决的审批、取消和失败不发送完成提醒。CLI 通知用于提醒，查看结果与回答请返回原终端。
+通知通常出现在 Windows 右下角；系统的免打扰及通知设置决定是否显示横幅。默认仅交互终端发送任务通知，JSON、管道和无人值守运行保持安静。可用 `--no-notifications` 或 `AELUNAE_NOTIFICATIONS=0` 关闭。已解决的审批、取消和失败不发送完成提醒。CLI 通知用于提醒，查看结果与回答请返回原终端。
 
 左侧显示服务商报告的累计输入/输出 Token（包括子代理）和主代理输出速率。`token/s` = 已报告输出 Token / 模型请求时间，包含首字等待，排除工具时间。重复累计 usage 包按调用轮次去重；服务商未报告时显示 `—`。只有收到 usage 才刷新真实计数，不伪造逐字符速率。
 
@@ -196,48 +196,48 @@ Windows 系统通知默认开启：任务完成后提醒一次，等待审批、
 ```
 
 ```json
-{"ok":false,"error":{"code":"ACHERNAR_ERROR","message":"..."}}
+{"ok":false,"error":{"code":"AELUNAE_ERROR","message":"..."}}
 ```
 
 `doctor` 返回配置、授权来源与缺项，默认不联网；缺少凭据以 `ready`/`missing` 表示。`--probe` 实际读取模型列表。`skills` 返回扩展条目数组或单项文档，`search` 返回 `matches` 与 `truncated`，`diff` 返回 `status/diff/staged`，`run/review/resume` 返回会话 ID、结果与事件。退出码成功 0，配置/网络/执行错误非 0。`tool-call` 为只读逃生口，不能借此运行任意命令。
 
-示例：`achernar --json run --approval auto "修复并验证指定缺陷"`。自动执行仅适合你信任的项目与任务。
+示例：`aelunae --json run --approval auto "修复并验证指定缺陷"`。自动执行仅适合你信任的项目与任务。
 
 ## 运行设置与验证
 
-`/settings` 打开设置菜单，`achernar settings` 输出当前配置。例如：
+`/settings` 打开设置菜单，`aelunae settings` 输出当前配置。例如：
 
 ```powershell
-achernar settings retries 3
-achernar settings commandTimeoutMs 600000
-achernar settings taskTimeoutMs 1800000
-achernar settings autoDiagnostics true
-achernar settings readCache true
+aelunae settings retries 3
+aelunae settings commandTimeoutMs 600000
+aelunae settings taskTimeoutMs 1800000
+aelunae settings autoDiagnostics true
+aelunae settings readCache true
 ```
 
 时间单位为毫秒。命令默认 10 分钟，可指定最长 1 小时；整项任务默认 30 分钟，可配置到 4 小时，任务取消/到期仍终止命令。`--retries`、`--timeout-ms`、`--task-timeout-ms` 可覆盖单次启动配置。设置从下一项任务生效；审批档位仍实时生效。桌面「设置 → 程序设置 → 任务运行」使用同一套校验规则，分别保存两端的配置。
 
 请求在网络暂时失败或 HTTP 408/429/500/502/503/504 时执行有上限的指数退避，遵守 Retry-After。等待可取消；服务商要求的等待超过配置上限时返回错误，不提前重试。已经开始输出的响应不自动重放。
 
-`files.search` 和 `achernar search` 都支持 `regex`、`include`、`exclude`、`caseSensitive`、`limit`。无目录前缀的通配符匹配任意深度文件。正则在独立 Worker 中执行，超过 1 秒终止。结果有文件数、字节和行数上限，`truncated` 表示可能还有结果。
+`files.search` 和 `aelunae search` 都支持 `regex`、`include`、`exclude`、`caseSensitive`、`limit`。无目录前缀的通配符匹配任意深度文件。正则在独立 Worker 中执行，超过 1 秒终止。结果有文件数、字节和行数上限，`truncated` 表示可能还有结果。
 
 修改文件前显示统一 diff；终端使用 PgUp/PgDn 或预览区滚轮翻页，上下方向键选择审批操作。预览生成后文件若被用户改动，写入会拒绝并要求重新读取。普通文件读取按当前字节指纹去重，`fresh:true` 可强制重新返回内容。
 
 写入与编辑完成后自动诊断 JS/TS 和 JSON，将结果传给下一轮模型请求。CLI 使用已打包 LSP，桌面使用独立 TypeScript Worker，均不运行项目脚本。其他语言显示未验证，仍需相应编译器或测试。Docker 模式不启动宿主 LSP。单文件诊断通过不等于项目构建或测试通过。
 
-原生代码查询：`achernar code symbols src/main.ts`、`achernar code diagnostics src/main.ts`。定义、引用和类型查询使用 `--line`、`--column`，从 1 开始，列号按 UTF-16 计算。
+原生代码查询：`aelunae code symbols src/main.ts`、`aelunae code diagnostics src/main.ts`。定义、引用和类型查询使用 `--line`、`--column`，从 1 开始，列号按 UTF-16 计算。
 
-`/shell` 与 `/sandbox` 保存执行环境，`--shell`、`--sandbox` 可临时覆盖。Docker 隔离终端，宿主 MCP/LSP 仍禁用；`achernar --json doctor` 显示实际边界与可用性。`achernar ide --write` 可添加 VS Code 任务；扩展包用 `extensions pack/import` 分发。
+`/shell` 与 `/sandbox` 保存执行环境，`--shell`、`--sandbox` 可临时覆盖。Docker 隔离终端，宿主 MCP/LSP 仍禁用；`aelunae --json doctor` 显示实际边界与可用性。`aelunae ide --write` 可添加 VS Code 任务；扩展包用 `extensions pack/import` 分发。
 
 ## Git、预算与故障转移
 
 Agent 可调用原生 `git` 工具的 `status`、`diff`、`log`、`stage` 操作。暂存只处理明确指定的路径，不执行提交、重置或清理，仍受审批约束。裸 `exit 0`、`true`、`echo done` 等没有实际检查作用的命令会被抑制。
 
 ```powershell
-achernar pricing 1 2
-achernar budget 0.50
-achernar --max-cost 0.25 run --approval code "修复指定错误并验证"
-achernar budget off
+aelunae pricing 1 2
+aelunae budget 0.50
+aelunae --max-cost 0.25 run --approval code "修复指定错误并验证"
+aelunae budget off
 ```
 
 `1 2` **仅是配置格式示例，不是任何模型的真实价格**：分别为每百万输入/输出 Token 的美元单价。`/pricing`、`/budget` 是对应交互入口；`--input-price`、`--output-price` 可覆盖费率。任务费用包含摘要和子代理，显示在输入框下方。未知价格显示 unknown，不当成免费；预算要求所有候选模型都有费率。切换模型会清除未随新配置提供的旧费率。
@@ -246,20 +246,20 @@ achernar budget off
 
 每次请求预留输入与有上限的输出费用，并发调用共享预算。缺少 usage 或连接中断时保守记账。服务商计量、隐藏推理和额外收费可能与估算不同，所以这是后续请求熔断，**不是服务商账单的绝对上限**。`--max-output-tokens` 默认 4096。
 
-`/fallbacks` 或 `achernar fallbacks add <档案名称或模型ID>` 选择已配置备用模型，`fallbacks clear` 清空。导入模型 JSON 可包含 `pricing: {"input":1,"output":2}` 与 `keyEnv`，禁止内嵌密钥。HTTP 4xx/5xx 或网络故障只在尚未输出文字、思考或工具参数时切换；已开始的流不会重播。记录每次实际模型，上下文按候选模型中最小容量约束。
+`/fallbacks` 或 `aelunae fallbacks add <档案名称或模型ID>` 选择已配置备用模型，`fallbacks clear` 清空。导入模型 JSON 可包含 `pricing: {"input":1,"output":2}` 与 `keyEnv`，禁止内嵌密钥。HTTP 4xx/5xx 或网络故障只在尚未输出文字、思考或工具参数时切换；已开始的流不会重播。记录每次实际模型，上下文按候选模型中最小容量约束。
 
 ## 中间限制与 Hooks
 
 ```powershell
-achernar --sandbox restricted --write-dir src --write-dir tests run --approval code "修复测试"
-achernar hooks import D:\Tools\achernar-hooks.json
-achernar hooks show
-achernar hooks clear
+aelunae --sandbox restricted --write-dir src --write-dir tests run --approval code "修复测试"
+aelunae hooks import D:\Tools\aelunae-hooks.json
+aelunae hooks show
+aelunae hooks clear
 ```
 
 `restricted` 是内置文件工具的写路径白名单，未指定路径时仅允许主项目。检查包含链接真实目标，并在审批后再检查。MCP/LSP 保持可用；shell、MCP 和 Hooks 仍有宿主权限，**不是 AppContainer、Job Object 或 OS 沙箱**。终端隔离仍用 Docker。持久白名单可在 CLI home 的 `config.json` 中设置 `writePaths`。
 
-Windows 还可选 `achernar --sandbox job --job-memory-mb 1024 --job-processes 32`，或在 `/sandbox` 菜单中选择 Windows Job。终端进程先暂停创建、加入 Job 后才执行；总提交内存和活动进程数受限，根命令退出时清理子进程。无法加入 Job 时明确失败，不回退成无限制运行。MCP/LSP 保留在宿主运行；Job **不是文件系统、网络或权限隔离**，命令仍拥有用户权限。
+Windows 还可选 `aelunae --sandbox job --job-memory-mb 1024 --job-processes 32`，或在 `/sandbox` 菜单中选择 Windows Job。终端进程先暂停创建、加入 Job 后才执行；总提交内存和活动进程数受限，根命令退出时清理子进程。无法加入 Job 时明确失败，不回退成无限制运行。MCP/LSP 保留在宿主运行；Job **不是文件系统、网络或权限隔离**，命令仍拥有用户权限。
 
 Hooks 只加载显式导入的用户配置，不自动执行仓库脚本：
 
@@ -279,7 +279,7 @@ Hooks 只加载显式导入的用户配置，不自动执行仓库脚本：
 - `/undo`：恢复上一任务之前的文件和对话，把用户原话放回输入框。
 - `/redo`：恢复刚撤销的任务。开始新任务后不保留 redo 分支。
 - `/export <文件>`：导出脱敏会话 JSON，移除附件、凭据字段、工作目录与已知密钥，不修改原会话。
-- 无交互入口：`achernar undo <ID>`、`achernar redo <ID>`、`achernar export <ID> <文件>`。
+- 无交互入口：`aelunae undo <ID>`、`aelunae redo <ID>`、`aelunae export <ID> <文件>`。
 
 真实快照支持跨 admitted 目录、部分失败任务和重启。用户后续修改文件时，撤销拒绝覆盖。默认容量 256 MB / 20,000 条目；超限、链接变化、不完整快照、项目外 Git 索引等情况会明确报告不可撤销。终端/MCP/Hooks 在已跟踪项目之外的副作用不在快照范围内。导出无法识别所有自然语言隐私，分享前仍应查看文件。
 
@@ -290,9 +290,9 @@ Hooks 只加载显式导入的用户配置，不自动执行仓库脚本：
 `/reasoning` 选择当前模型支持的强度，或配置自定义显示名称和实际 API 值。`Provider default` 不发送参数，交给服务商决定，并不保证关闭思考。自定义项须采用服务商支持的值；更换端点或模型时会清理旧模型的强度能力，保存的模型资料保留各自的设置。
 
 ```powershell
-achernar reasoning high
-achernar reasoning --mode custom --options-file reasoning-options.json
-achernar --reasoning low run "Inspect this project"
+aelunae reasoning high
+aelunae reasoning --mode custom --options-file reasoning-options.json
+aelunae --reasoning low run "Inspect this project"
 ```
 
 在 `/model` 中选中已保存的模型后，Ctrl+E 编辑、Delete 删除；删除需确认。移除模型不会删除会话或项目文件。
@@ -305,7 +305,7 @@ achernar --reasoning low run "Inspect this project"
 
 ## CLI 更新
 
-安装发行版后，`/update` 提供检查更新、提醒开关和确认安装。命令行也支持 `achernar update`、`achernar update --install`。预览版使用 `next` 通道，正式版使用 `latest`，预览安装也能识别更高的正式版。
+安装发行版后，`/update` 提供检查更新、提醒开关和确认安装。命令行也支持 `aelunae update`、`aelunae update --install`。预览版使用 `next` 通道，正式版使用 `latest`，预览安装也能识别更高的正式版。
 
 安装版每天检查一次官方 npm 包，离线不影响使用，不在后台强制安装；源码链接入口不会被交互式更新覆盖。更新后重启，配置和会话保留在 CLI home。注册表发布尚需完成 npm 的发布验证，完整发布步骤见 `docs/UPDATES.md`。
 
@@ -317,13 +317,13 @@ npm run eval:cli -- --live --out output/eval-live-unique --threshold 1
 npm run eval:cli -- --live --models model-a,model-b --out output/eval-matrix-unique
 ```
 
-以上用于源码仓库；独立包用 `npm run eval -- ...`。安装后也可 `achernar eval --live --out <新目录>`。`--live` 使用当前模型完成五个固定编程任务并独立验收：JSON 修复、跨文件计算、边界函数修复、过滤搜索和带诊断的类型修复。记录模型、源码指纹、Token、耗时与失败，会产生服务商用量。`--models` 对同一端点的多个明确模型逐个执行，每个模型都需独立达标。`--fixture` 只测试协议和验收链路，不是模型能力评测。完整状态见 `docs/RELIABILITY.md`，测量见 `docs/EVALUATION.md`。
+以上用于源码仓库；独立包用 `npm run eval -- ...`。安装后也可 `aelunae eval --live --out <新目录>`。`--live` 使用当前模型完成五个固定编程任务并独立验收：JSON 修复、跨文件计算、边界函数修复、过滤搜索和带诊断的类型修复。记录模型、源码指纹、Token、耗时与失败，会产生服务商用量。`--models` 对同一端点的多个明确模型逐个执行，每个模型都需独立达标。`--fixture` 只测试协议和验收链路，不是模型能力评测。完整状态见 `docs/RELIABILITY.md`，测量见 `docs/EVALUATION.md`。
 
 评测先验证阈值、费率和预算，再创建产物并请求模型。覆盖端点或接口格式时不读取旧端点的已保存密钥；覆盖模型时不沿用旧费率和上下文容量。失败报告保留此前已报告的 Token 和最后费用状态，并用 `usageComplete:false` 标明用量不完整，不将缺失用量记为零。
 
 `files.edit` 同时接受 `oldText + content` 和 `oldText + newText`。两者使用同一差异预览、审批、写入和自动诊断链路；两个替换值冲突会拒绝，拒批或文件已变化时不写入。`newText` 不用于 `files.write`。
 
-动画与视频任务可读取 `achernar-designer`：包含 24 个原创可修改方向、八类场景方案、
+动画与视频任务可读取 `aelunae-designer`：包含 24 个原创可修改方向、八类场景方案、
 确定性 HTML starter 和本地逐帧导出脚本。通过 `skills` 的 `read` 操作取得
 `scripts/motion-plan.cjs`、`scripts/render-video.cjs`、`assets/motion-presets.json` 与
 `assets/templates/video-starter.html`，按相同相对目录写入项目；无需 Desktop 源码或相邻仓库。

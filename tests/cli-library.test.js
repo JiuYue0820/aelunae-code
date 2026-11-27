@@ -3,7 +3,7 @@ const fs = require('node:fs'), os = require('node:os'), path = require('node:pat
 const { createCliLibrary } = require('../cli/library');
 const { withMcp } = require('../src/services/mcp');
 const root = path.resolve(__dirname, '..');
-const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'achernar-cli-library-'));
+const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'aelunae-cli-library-'));
 test('official extensions remain available after user imports; plugin MCP import is disabled', async () => {
   const home = temp(), lib = createCliLibrary(root, home), original = lib.list().filter(e => e.protected);
   const source = path.join(home, 'skill-source'); fs.mkdirSync(source); fs.writeFileSync(path.join(source, 'SKILL.md'), '---\nname: test-skill\ndescription: Test importing a skill.\n---\nUse read-only inspection.');
@@ -14,12 +14,12 @@ test('official extensions remain available after user imports; plugin MCP import
 });
 test('MCP JSON import validates credentials and only enables explicitly; official JSON tool executes', async () => {
   const home = temp(), lib = createCliLibrary(root, home), file = path.join(home, 'mcp.json');
-  fs.writeFileSync(file, JSON.stringify({ mcpServers: { local: { command: 'node', args: [], env: { TOKEN: '${env:ACHERNAR_TEST_TOKEN}' } } } }));
+  fs.writeFileSync(file, JSON.stringify({ mcpServers: { local: { command: 'node', args: [], env: { TOKEN: '${env:AELUNAE_TEST_TOKEN}' } } } }));
   const [entry] = await lib.importMcp(file); assert.equal(lib.servers(root).find(s => s.id === entry.id).enabled, false);
   assert.doesNotThrow(() => lib.servers(root, true)); // disabled credentials are never needed
   fs.writeFileSync(file, JSON.stringify({ mcpServers: { unsafe: { command: 'node', env: { TOKEN: 'do-not-store-me' } } } }));
   await assert.rejects(lib.importMcp(file), /environment|env:/); assert.ok(!fs.readFileSync(path.join(home, 'integrations.json'), 'utf8').includes('do-not-store-me'));
-  const official = lib.servers(root, true).find(s => s.name === 'achernar-json-tools'); assert.ok(official.enabled);
+  const official = lib.servers(root, true).find(s => s.name === 'aelunae-json-tools'); assert.ok(official.enabled);
   await withMcp(official, async client => { const result = await client.callTool({ name: 'json_inspect', arguments: { json: '{"test":42}', pointer: '/test' } }); assert.equal(JSON.parse(result.content[0].text).value, 42); }, AbortSignal.timeout(10000));
 });
 test('model profiles import without credentials and deduplicate by endpoint/model/format', () => {
@@ -36,19 +36,19 @@ test('download package preserves CLI official resources and excludes desktop imp
   const official = JSON.parse(fs.readFileSync(path.join(root, 'extensions/catalog.json'), 'utf8')).filter(require('../cli/extension-policy').isCliExtension);
   assert.deepEqual(catalog.map(e => e.id), official.map(e => e.id));
   const webSkills = {
-    'achernar-browser-automation': ['SKILL.md', 'references/command-recipes.md'],
-    'achernar-web-extraction': ['SKILL.md'],
-    'achernar-webapp-testing': ['SKILL.md', 'references/qa-workflow.md'],
+    'aelunae-browser-automation': ['SKILL.md', 'references/command-recipes.md'],
+    'aelunae-web-extraction': ['SKILL.md'],
+    'aelunae-webapp-testing': ['SKILL.md', 'references/qa-workflow.md'],
   };
   for (const [name, resources] of Object.entries(webSkills)) {
     assert.ok(catalog.some(entry => entry.kind === 'skills' && entry.name === name), `Packaged catalog is missing ${name}`);
     for (const resource of resources) {
-      const file = `extensions/skills/achernar/${name}/${resource}`;
+      const file = `extensions/skills/aelunae/${name}/${resource}`;
       assert.ok(zip.file(file), file);
       assert.equal(await zip.file(file).async('string'), fs.readFileSync(path.join(root, file), 'utf8'), file);
     }
   }
-  const designer = catalog.find(entry => entry.id === 'skills/achernar/achernar-designer');
+  const designer = catalog.find(entry => entry.id === 'skills/aelunae/aelunae-designer');
   assert.ok(designer, 'Designer must be discoverable in the packaged CLI catalog');
   const designerRoot = path.join(root, 'extensions', designer.path);
   const designerProject = path.join(home, 'designer-project');
@@ -84,14 +84,14 @@ test('download package preserves CLI official resources and excludes desktop imp
   assert.match(exporterHelp, /--input scene.html/);
   for (const file of ['src/services/tools.js', 'src/services/agent-desktop-host.js', 'src/services/computer.js', 'src/services/memory.js', 'src/services/skill-policy.js']) assert.equal(zip.file(file), null, file);
   assert.ok(zip.file('src/services/core-tools.js'));
-  assert.ok(!Object.keys(zip.files).some(file => /achernar-(computer-use|windows-automation|desktop-pet|appearance|voice-stack)\//.test(file)));
+  assert.ok(!Object.keys(zip.files).some(file => /aelunae-(computer-use|windows-automation|desktop-pet|appearance|voice-stack)\//.test(file)));
   for (const entry of catalog) assert.ok(zip.file('extensions/' + entry.document), entry.id);
-  for (const name of ['extensions/lib/mcp-server.js', 'extensions/plugins/achernar/achernar-json-tools/server.js', 'extensions/plugins/achernar/achernar-json-tools/.mcp.json', 'cli/library.js', 'cli/manage-integrations.js']) assert.ok(zip.file(name), name);
+  for (const name of ['extensions/lib/mcp-server.js', 'extensions/plugins/aelunae/aelunae-json-tools/server.js', 'extensions/plugins/aelunae/aelunae-json-tools/.mcp.json', 'cli/library.js', 'cli/manage-integrations.js']) assert.ok(zip.file(name), name);
   assert.ok(JSON.parse(await zip.file('package.json').async('string')).dependencies.zod);
   const manifest = JSON.parse(await zip.file('package.json').async('string')), locked = JSON.parse(await zip.file('package-lock.json').async('string'));
   const sourceManifest = JSON.parse(fs.readFileSync(path.join(root, 'cli/package-manifest.json'), 'utf8'));
   assert.equal(manifest.version, sourceManifest.version); assert.equal(locked.version, manifest.version);
-  assert.equal(manifest.name, 'achernar-code'); assert.equal(manifest.private, undefined);
+  assert.equal(manifest.name, 'aelunae-code'); assert.equal(manifest.private, undefined);
   assert.equal(manifest.publishConfig.tag, 'latest'); assert.ok(!manifest.files.includes('outputs/'));
   assert.deepEqual(locked.packages[''].dependencies, manifest.dependencies);
   assert.ok(Object.values(manifest.dependencies).every(v => /^\d+\.\d+\.\d+$/.test(v)));
@@ -99,7 +99,7 @@ test('download package preserves CLI official resources and excludes desktop imp
   assert.ok((await zip.file('RELEASE_NOTES.md').async('string')).includes(manifest.version));
   assert.ok(zip.file('README.zh-CN.md')); assert.ok(zip.file('USAGE.md'));
   for (const template of ['workbench', 'data-overview', 'editorial']) {
-    const file = `extensions/skills/achernar/achernar-ui-design/assets/templates/${template}.html`;
+    const file = `extensions/skills/aelunae/aelunae-ui-design/assets/templates/${template}.html`;
     assert.equal(await zip.file(file).async('string'), fs.readFileSync(path.join(root, file), 'utf8'));
   }
 });

@@ -66,10 +66,10 @@ const rows = {
   Later: ['稍后', 'Позже', '後で'],
   'Install update': ['安装更新', 'Установить обновление', '更新をインストール'],
   'restart required': ['需要重启', 'нужен перезапуск', '再起動が必要'],
-  'CLI update installed. Restart Achernar to use it.': [
-    'CLI 更新已安装，请重启 Achernar。',
-    'Обновление установлено. Перезапустите Achernar.',
-    '更新しました。Achernar を再起動してください。',
+  'CLI update installed. Restart Aelunae to use it.': [
+    'CLI 更新已安装，请重启 Aelunae。',
+    'Обновление установлено. Перезапустите Aelunae.',
+    '更新しました。Aelunae を再起動してください。',
   ],
   'This is a development checkout. Install the released CLI in a separate environment to avoid replacing this launcher.':
     [
@@ -822,7 +822,7 @@ const descriptions = [
     'Импорт моделей, Skills, плагинов и MCP',
     'モデル・Skills・プラグイン・MCPを読み込む',
   ],
-  ['Exit Achernar', '退出 Achernar', 'Выйти из Achernar', 'Achernarを終了'],
+  ['Exit Aelunae', '退出 Aelunae', 'Выйти из Aelunae', 'Aelunaeを終了'],
   [
     'Toggle tool details · Ctrl+O',
     '显示或隐藏工具详情',

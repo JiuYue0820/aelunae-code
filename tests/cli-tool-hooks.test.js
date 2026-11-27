@@ -3,7 +3,7 @@ const fs = require('node:fs'), os = require('node:os'), path = require('node:pat
 const api = (() => { try { return require('../cli/tool-hooks'); } catch (e) { if (e.code !== 'MODULE_NOT_FOUND') throw e; return {}; } })();
 test('user hooks receive JSON, hide secrets and can deny a tool before execution', async t => {
   assert.equal(typeof api.createToolHooks, 'function');
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'achernar-hooks-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'aelunae-hooks-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const script = path.join(root, 'hook.js');
   fs.writeFileSync(script, `let input='';process.stdin.on('data',s=>input+=s);process.stdin.on('end',()=>{const p=JSON.parse(input);if(process.env.OPENAI_API_KEY||input.includes('test-secret'))process.exit(4);console.log(JSON.stringify({decision:'deny',message:'Custom policy blocked '+p.name}));});`);
@@ -13,7 +13,7 @@ test('user hooks receive JSON, hide secrets and can deny a tool before execution
 });
 test('hook post errors are warnings; pre timeout fails closed and cancellation propagates', async t => {
   assert.equal(typeof api.createToolHooks, 'function');
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'achernar-hooks-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'aelunae-hooks-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const options = { project: root, signal: AbortSignal.timeout(10000) };
   const post = api.createToolHooks({ tool_post: [{ command: process.execPath, args: ['-e', 'process.exit(7)'] }] }, options);
@@ -27,7 +27,7 @@ test('hook post errors are warnings; pre timeout fails closed and cancellation p
 });
 test('restricted mode retains host language services and enforces actual write roots', async t => {
   const { createExecutionEnvironment } = require('../cli/execution-environment');
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'achernar-restricted-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'aelunae-restricted-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   fs.mkdirSync(path.join(root, 'src')); fs.mkdirSync(path.join(root, 'private'));
   const environment = createExecutionEnvironment({ sandbox: 'restricted', writePaths: ['src'] }, root);

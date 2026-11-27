@@ -1,7 +1,7 @@
 const test = require('node:test'), assert = require('node:assert/strict');
 const fs = require('node:fs/promises'), os = require('node:os'), path = require('node:path');
 test('model matrix runs every explicit model and retains failures without unrelated pricing', async t => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'achernar-matrix-'));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'aelunae-matrix-'));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   const { runMatrix } = require('../cli/eval/matrix'), profiles = [];
   const report = await runMatrix({ models: ['one', 'two'], out: path.join(root, 'run'), live: true, threshold: 1, setup: { modelId: 'one', baseUrl: 'http://localhost/v1', apiKey: 'matrix-secret', pricing: { input: 1, output: 2 }, contextWindow: 100000 } }, {

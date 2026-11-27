@@ -79,7 +79,7 @@ function windowsProcessEnvironment(source = process.env) {
   // environment on server images too. Keep an explicit allowlist: API tokens
   // and NODE_OPTIONS must not enter the command process.
   const allowed =
-    /^(?:path|pathext|systemroot|systemdrive|windir|comspec|temp|tmp|userprofile|username|userdomain(?:_roamingprofile)?|homedrive|homepath|logonserver|appdata|localappdata|programfiles(?:\(x86\))?|programw6432|commonprogramfiles(?:\(x86\))?|commonprogramw6432|programdata|processor_(?:architecture|identifier|level|revision)|number_of_processors|os|psmodulepath|achernar_job_trace)$/i;
+    /^(?:path|pathext|systemroot|systemdrive|windir|comspec|temp|tmp|userprofile|username|userdomain(?:_roamingprofile)?|homedrive|homepath|logonserver|appdata|localappdata|programfiles(?:\(x86\))?|programw6432|commonprogramfiles(?:\(x86\))?|commonprogramw6432|programdata|processor_(?:architecture|identifier|level|revision)|number_of_processors|os|psmodulepath|aelunae_job_trace)$/i;
   return Object.fromEntries(Object.entries(source).filter(([key]) => allowed.test(key)));
 }
 function createExecutionEnvironment(value, root) {
@@ -161,7 +161,7 @@ function createExecutionEnvironment(value, root) {
               cwd,
               processes: settings.jobProcesses,
               memoryBytes: settings.jobMemoryMb * 1024 * 1024,
-              trace: process.env.ACHERNAR_JOB_TRACE === '1',
+              trace: process.env.AELUNAE_JOB_TRACE === '1',
             }) + '\n',
         },
       );
@@ -177,7 +177,7 @@ function createExecutionEnvironment(value, root) {
     }
     if (settings.sandbox !== 'docker')
       return runCommand(command, cwd, signal, timeout, onOutput, settings);
-    const name = 'achernar-' + randomUUID(),
+    const name = 'aelunae-' + randomUUID(),
       spec = dockerSpec(command, root, cwd, settings, name);
     let result, failure, cleanupFailure;
     try {
@@ -216,10 +216,10 @@ function createExecutionEnvironment(value, root) {
   async function probe(signal = AbortSignal.timeout(10000)) {
     if (settings.sandbox === 'job') {
       try {
-        const result = await run('echo achernar-job-ok', root, signal, 9000, () => {});
+        const result = await run('echo aelunae-job-ok', root, signal, 9000, () => {});
         return {
           ...settings,
-          available: result.exitCode === 0 && result.stdout.includes('achernar-job-ok'),
+          available: result.exitCode === 0 && result.stdout.includes('aelunae-job-ok'),
           boundary: description(),
         };
       } catch (error) {
@@ -267,7 +267,7 @@ function createExecutionEnvironment(value, root) {
     }
     try {
       const spec = shellSpec(
-        settings.shell === 'cmd' ? 'echo achernar-shell-ok' : 'echo achernar-shell-ok',
+        settings.shell === 'cmd' ? 'echo aelunae-shell-ok' : 'echo aelunae-shell-ok',
         settings.shell,
       );
       const result = await runProcess(spec.command, spec.args, root, signal, 5000);

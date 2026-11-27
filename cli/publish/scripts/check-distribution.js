@@ -1,11 +1,11 @@
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), os = require('node:os');
 const { spawnSync } = require('node:child_process');
-const root = path.resolve(__dirname, '..'), scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'achernar-distribution-'));
+const root = path.resolve(__dirname, '..'), scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'aelunae-distribution-'));
 const npm = process.env.npm_execpath;
 if (!npm) throw new Error('Run this check through npm run test:package');
 function run(command, args) {
-  const result = spawnSync(command, args, { cwd: root, env: { ...process.env, ACHERNAR_NOTIFICATIONS: '0' }, encoding: 'utf8', windowsHide: true, timeout: 120000, maxBuffer: 8 * 1024 * 1024 });
+  const result = spawnSync(command, args, { cwd: root, env: { ...process.env, AELUNAE_NOTIFICATIONS: '0' }, encoding: 'utf8', windowsHide: true, timeout: 120000, maxBuffer: 8 * 1024 * 1024 });
   if (result.error || result.status !== 0) throw new Error(result.error?.message || result.stderr + result.stdout);
   return result.stdout;
 }

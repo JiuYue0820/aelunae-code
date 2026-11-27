@@ -4,7 +4,7 @@ const { execFileSync } = require('node:child_process');
 const api = (() => { try { return require('../cli/git-tools'); } catch { return {}; } })();
 test('native Git returns structured status/log, literal path diffs and stages only named files', async t => {
   assert.equal(typeof api.createGitTools, 'function', 'native Git tools must exist');
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'achernar-git-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'aelunae-git-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const git = (...args) => execFileSync('git', args, { cwd: root, windowsHide: true, encoding: 'utf8' });
   git('init', '-q'); git('config', 'core.autocrlf', 'false'); git('config', 'user.name', 'Test'); git('config', 'user.email', 'test@example.invalid');

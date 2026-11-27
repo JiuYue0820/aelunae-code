@@ -14,7 +14,7 @@ async function main() {
   assert.ok(packageRoot !== sourceRoot && !packageRoot.startsWith(sourceRoot + path.sep), 'Extract outside the source checkout to prevent dependency fallback');
   const manifest = JSON.parse(fs.readFileSync(path.join(packageRoot, 'package.json'), 'utf8'));
   const entry = path.join(packageRoot, 'cli/index.js');
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'achernar-package-check-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'aelunae-package-check-'));
   const home = path.join(root, 'home'), project = path.join(root, 'project');
   fs.mkdirSync(project);
   fs.writeFileSync(path.join(project, 'AGENTS.md'), 'Package acceptance project. Verify actual saved bytes.');
@@ -66,7 +66,7 @@ async function main() {
     }
   });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
-  const env = { ...process.env, NODE_PATH: '', ACHERNAR_CLI_HOME: home, ACHERNAR_NOTIFICATIONS: '0', ACHERNAR_MODEL: 'package-fixture', ACHERNAR_BASE_URL: `http://127.0.0.1:${server.address().port}/v1`, ACHERNAR_API_FORMAT: 'openai-chat-completions', ACHERNAR_API_KEY: 'isolated-test-secret', NO_COLOR: '1' };
+  const env = { ...process.env, NODE_PATH: '', AELUNAE_CLI_HOME: home, AELUNAE_NOTIFICATIONS: '0', AELUNAE_MODEL: 'package-fixture', AELUNAE_BASE_URL: `http://127.0.0.1:${server.address().port}/v1`, AELUNAE_API_FORMAT: 'openai-chat-completions', AELUNAE_API_KEY: 'isolated-test-secret', NO_COLOR: '1' };
   async function cli(args, expected = 0, cwd = project, input = '') {
     const result = await new Promise((resolve, reject) => {
       const child = spawn(process.execPath, [entry, ...args], { cwd, env, windowsHide: true, timeout: 30000 });
@@ -107,12 +107,12 @@ async function main() {
     const extensions = JSON.parse(await cli(['--json', 'skills'])).data;
     const catalog = JSON.parse(fs.readFileSync(path.join(packageRoot, 'extensions/catalog.json'), 'utf8'));
     assert.equal(extensions.length, catalog.length);
-    const skill = JSON.parse(await cli(['--json', 'skills', 'skills/achernar/achernar-ui-design'])).data;
+    const skill = JSON.parse(await cli(['--json', 'skills', 'skills/aelunae/aelunae-ui-design'])).data;
     assert.match(skill.content, /template/);
     const { createCliLibrary } = require(path.join(packageRoot, 'cli/library.js'));
-    mcpId = createCliLibrary(packageRoot, home).servers(project, true).find(s => s.name === 'achernar-json-tools')?.id;
+    mcpId = createCliLibrary(packageRoot, home).servers(project, true).find(s => s.name === 'aelunae-json-tools')?.id;
     assert.ok(mcpId); checks.push('all bundled Skills and Plugins discoverable');
-    assert.ok(!catalog.some(e => /achernar-(computer-use|windows-automation|desktop-pet|appearance|voice-stack)/.test(e.id)));
+    assert.ok(!catalog.some(e => /aelunae-(computer-use|windows-automation|desktop-pet|appearance|voice-stack)/.test(e.id)));
     for (const file of ['src/services/tools.js', 'src/services/agent-desktop-host.js', 'src/services/computer.js']) assert.ok(!fs.existsSync(path.join(packageRoot, file)), file);
     fs.writeFileSync(path.join(project, 'semantic.ts'), 'export const amount: number = "wrong";\n');
     const diagnostics = JSON.parse(await cli(['--json', 'code', 'diagnostics', 'semantic.ts'])).data;
@@ -129,7 +129,7 @@ async function main() {
     for (const row of rows.filter(row => row.event?.type === 'status')) assert.doesNotMatch(row.event.message, /[\u3400-\u9fff]/);
     assert.equal(result.data.checkpoint.available, true);
     assert.equal(fs.readFileSync(path.join(project, 'result.txt'), 'utf8'), 'verified-from-standalone-package');
-    assert.equal(fs.readFileSync(path.join(project, 'index.html'), 'utf8'), fs.readFileSync(path.join(packageRoot, 'extensions/skills/achernar/achernar-ui-design/assets/templates/workbench.html'), 'utf8'));
+    assert.equal(fs.readFileSync(path.join(project, 'index.html'), 'utf8'), fs.readFileSync(path.join(packageRoot, 'extensions/skills/aelunae/aelunae-ui-design/assets/templates/workbench.html'), 'utf8'));
     checks.push('real file write, template copy, shell verification, bundled MCP execution and JSONL completion');
     await cli(['--json', 'undo', result.data.sessionId]);
     assert.equal(fs.existsSync(path.join(project, 'result.txt')), false);
@@ -139,7 +139,7 @@ async function main() {
     const exported = path.join(root, 'shared-session.json');
     await cli(['--json', 'export', result.data.sessionId, exported]);
     const shared = JSON.parse(fs.readFileSync(exported, 'utf8'));
-    assert.equal(shared.format, 'achernar-session'); assert.equal(shared.redacted, true);
+    assert.equal(shared.format, 'aelunae-session'); assert.equal(shared.redacted, true);
     assert.doesNotMatch(JSON.stringify(shared), /isolated-test-secret/);
     checks.push('installed task checkpoint undo/redo, redacted export and English JSON system statuses');
     assert.deepEqual(JSON.parse(await cli(['--trust-project', '--json', 'sessions'], 0, root)).data, []);

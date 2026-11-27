@@ -22,7 +22,7 @@ function register(item) {
 
 function sourceFor(relative) {
   const first = relative.split('/')[1];
-  return first === 'achernar' ? 'Achernar Project' : first === 'user' ? '用户导入' : null;
+  return first === 'aelunae' ? 'Aelunae Project' : first === 'user' ? '用户导入' : null;
 }
 
 // Skills surface their catalog description through skills.list; the frontmatter
@@ -55,20 +55,20 @@ function scanSkillDirectory(directory, source) {
       path: portable(directory),
       document: portable(document),
       status: 'imported',
-      description: readSkillDescription(document) || 'Achernar Skill instructions'
+      description: readSkillDescription(document) || 'Aelunae Skill instructions'
     });
   }
 }
 
 function scanSkills() {
-  for (const bucket of ['achernar', 'user']) {
+  for (const bucket of ['aelunae', 'user']) {
     const directory = path.join(root, 'skills', bucket);
     if (isDirectory(directory)) scanSkillDirectory(directory, sourceFor(`skills/${bucket}`));
   }
 }
 
 function scanPlugins() {
-  for (const bucket of ['achernar', 'user']) {
+  for (const bucket of ['aelunae', 'user']) {
     const directory = path.join(root, 'plugins', bucket);
     if (!isDirectory(directory)) continue;
     for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
@@ -87,7 +87,7 @@ function scanPlugins() {
         source: sourceFor(`plugins/${bucket}`),
         path: portable(pluginRoot),
         document: portable(fs.existsSync(readme) ? readme : manifestFile),
-        status: bucket === 'achernar' ? 'ready' : 'adapter-required',
+        status: bucket === 'aelunae' ? 'ready' : 'adapter-required',
         description: manifest.description || ''
       });
     }

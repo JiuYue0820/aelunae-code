@@ -146,7 +146,7 @@ function createCliLibrary(appRoot, home) {
     return [...builtin, ...overrides.servers].map((server) => {
       const item = { ...server, enabled: overrides.enabled?.[server.id] ?? server.enabled };
       if (resolveEnvironment && item.enabled && (!onlyId || item.id === onlyId)) {
-        item.env = { ...item.env, ACHERNAR_PROJECT_ROOT: project };
+        item.env = { ...item.env, AELUNAE_PROJECT_ROOT: project };
         for (const [key, value] of Object.entries(item.env))
           item.env[key] = value.replace(/\$\{env:([A-Za-z_][A-Za-z0-9_]*)\}/g, (_match, name) => {
             if (process.env[name] == null) throw new Error('Missing environment variable: ' + name);

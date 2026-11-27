@@ -1,5 +1,5 @@
 'use strict';
-// Achernar Code · 60s promo. Every frame is a pure function of `t` (ms), so
+// Aelunae Code · 60s promo. Every frame is a pure function of `t` (ms), so
 // scrubbing, looping and frame-by-frame export always produce identical images.
 (() => {
   const DURATION = 60000;
@@ -33,8 +33,8 @@
 
   // ---------- storyboard (导演分镜) ----------
   const SHOTS = [
-    { at: 0, n: '01', t: '一颗恒星，一个终端', d: 'Achernar Code — 专注编程的 CLI' },
-    { at: 10000, n: '02', t: '输入 achernar 即可开始', d: '输入 / 展开指令，管理操作不消耗 Token' },
+    { at: 0, n: '01', t: '一颗恒星，一个终端', d: 'Aelunae Code — 专注编程的 CLI' },
+    { at: 10000, n: '02', t: '输入 aelunae 即可开始', d: '输入 / 展开指令，管理操作不消耗 Token' },
     { at: 20000, n: '03', t: '模式与审批，一键切换', d: 'Shift+Tab 切换 Code / Plan / Review · F2 切换审批档位' },
     { at: 30000, n: '04', t: '先读后改，计划实时可见', d: '任务计划卡片、工具调用摘要与 diff 同屏呈现' },
     { at: 40000, n: '05', t: '关键操作，由你批准', d: '终端命令需要审批，测试结果流式返回' },
@@ -70,7 +70,7 @@
       if (i === 0) { put(x - 1, y, '#868686'); put(x + 1, y, '#868686'); put(x, y - 1, '#868686'); put(x, y + 1, '#868686'); }
     }
     if (!compact)
-      [...'Achernar'].forEach((l, i) => GLYPHS[l].forEach((row, y) => [...row].forEach((p, x) => {
+      [...'Aelunae'].forEach((l, i) => GLYPHS[l].forEach((row, y) => [...row].forEach((p, x) => {
         if (p === '1') put(27 + i * 6 + x, y + 5, i < 2 ? '#a4a4a4' : '#e6e6e6');
       })));
     return px;
@@ -204,7 +204,7 @@
     let text = '';
     if (t >= 13000 && t < 18000) text = SLASH.filter(([at]) => t >= at).pop()[1];
     if (t >= 27600 && t < 30000) text = typed(TASK, t, 27600, 9);
-    const body = text ? esc(text) + caret(t) : `${caret(t)}<span class="ph">Ask Achernar to change code, or type / for commands</span>`;
+    const body = text ? esc(text) + caret(t) : `${caret(t)}<span class="ph">Ask Aelunae to change code, or type / for commands</span>`;
     return `<div class="input">${body}</div>`;
   }
   function menu(t) {
@@ -259,7 +259,7 @@
   const titleParts = [...title.querySelectorAll('.code, .motto, .cmd')];
   // Persistent head (shell line + banner canvas) so the canvas is not recreated each frame.
   out.innerHTML = `<div class="shell" id="shell"></div><div class="banner" id="banner"><canvas id="mini"></canvas>
-    <div><div class="name">Achernar Code</div><div class="sub">0.2.0 · your-model · D:\\Projects\\Website</div></div></div><div id="lines"></div>`;
+    <div><div class="name">Aelunae Code</div><div class="sub">0.2.0 · your-model · D:\\Projects\\Website</div></div></div><div id="lines"></div>`;
   const shell = $('shell'), banner = $('banner'), mini = $('mini'), lines = $('lines');
   lines.style.display = 'contents';
   const cache = new Map();
@@ -295,7 +295,7 @@
     const termScale = t < 30000 ? lerp(1.08, 1, termIn) : lerp(0.9, 1, 1 - outro);
     term.style.transform = `translateY(${((1 - termIn) * 24).toFixed(1)}px) scale(${termScale.toFixed(4)})`;
     if (termIn > 0) {
-      const cmd = typed('achernar', t, 10400, 11);
+      const cmd = typed('aelunae', t, 10400, 11);
       set(shell, 'shell', `PS D:\\Projects\\Website&gt; <b>${cmd}</b>${t < 11300 ? caret(t) : ''}`);
       const b = seg(t, 11300, 12300, easeOut);
       banner.style.opacity = b.toFixed(3);
@@ -333,7 +333,7 @@
   fit();
 
   // Deterministic entry points for the frame exporter and for screenshots.
-  window.achernarAnimation = { duration: DURATION, shots: SHOTS, render, setGrain: (on) => { grainOn = on; } };
+  window.aelunaeAnimation = { duration: DURATION, shots: SHOTS, render, setGrain: (on) => { grainOn = on; } };
   const startAt = Number(params.get('t')) || 0;
   if (exporting) { render(startAt); return; }
 

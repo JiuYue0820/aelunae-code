@@ -1,11 +1,11 @@
 {
-  "name": "achernar-code",
+  "name": "aelunae-code",
   "version": "0.2.0-rc.9",
   "lockfileVersion": 3,
   "requires": true,
   "packages": {
     "": {
-      "name": "achernar-code",
+      "name": "aelunae-code",
       "version": "0.2.0-rc.9",
       "license": "MIT",
       "dependencies": {
@@ -21,7 +21,7 @@
         "zod": "4.6.4"
       },
       "bin": {
-        "achernar": "cli/index.js"
+        "aelunae": "cli/index.js"
       },
       "devDependencies": {
         "@eslint/js": "10.0.1",

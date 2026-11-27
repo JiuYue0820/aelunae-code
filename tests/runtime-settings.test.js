@@ -85,11 +85,11 @@ test('timeouts are validated and command overrides above the old 120-second ceil
   assert.throws(() => normalize({ autoDiagnostics: 'true' }));
 });
 test('CLI settings survive process restarts and invalid values do not replace saved config', async t => {
-  const { spawnSync } = require('node:child_process'), home = fs.mkdtempSync(path.join(os.tmpdir(), 'achernar-runtime-settings-'));
+  const { spawnSync } = require('node:child_process'), home = fs.mkdtempSync(path.join(os.tmpdir(), 'aelunae-runtime-settings-'));
   t.after(() => fs.rmSync(home, { recursive: true, force: true }));
   const entry = path.resolve(__dirname, '../cli/index.js');
   const cli = (...args) => spawnSync(process.execPath, [entry, '--json', 'settings', ...args], {
-    env: { ...process.env, ACHERNAR_CLI_HOME: home, ACHERNAR_NOTIFICATIONS: '0' }, windowsHide: true, encoding: 'utf8', timeout: 10000,
+    env: { ...process.env, AELUNAE_CLI_HOME: home, AELUNAE_NOTIFICATIONS: '0' }, windowsHide: true, encoding: 'utf8', timeout: 10000,
   });
   assert.equal(cli('commandTimeoutMs', '1200000').status, 0);
   assert.equal(JSON.parse(cli().stdout).data.commandTimeoutMs, 1200000);

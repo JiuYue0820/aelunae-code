@@ -2,7 +2,7 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const { spawn } = require('node:child_process');
-const PACKAGE = 'achernar-code';
+const PACKAGE = 'aelunae-code';
 const REGISTRY = 'https://registry.npmjs.org';
 const validVersion = (value) =>
   typeof value === 'string' && /^\d+\.\d+\.\d+(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?$/.test(value);

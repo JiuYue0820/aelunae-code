@@ -23,7 +23,7 @@ async function diagnose(project, file) {
     // Warm workers re-diagnose many files per config; reparsing tsconfig on every
     // edit wastes time, so cache by config path and mtime.
     const mtime = fs.statSync(configFile).mtimeMs;
-    const cache = (globalThis.__achernarConfigCache ||= new Map()).get(configFile);
+    const cache = (globalThis.__aelunaeConfigCache ||= new Map()).get(configFile);
     if (cache && cache.mtime === mtime) { ({ options, configErrors } = cache); }
     else {
       const read = ts.readConfigFile(configFile, ts.sys.readFile);
@@ -34,7 +34,7 @@ async function diagnose(project, file) {
         options = { ...options, ...parsed.options, noEmit: true, plugins: [] };
         configErrors = parsed.errors;
       }
-      globalThis.__achernarConfigCache.set(configFile, { mtime, options, configErrors });
+      globalThis.__aelunaeConfigCache.set(configFile, { mtime, options, configErrors });
     }
   }
   const program = ts.createProgram([target], options), source = program.getSourceFile(target);
