@@ -16,7 +16,11 @@ const taskNotifications = require('../src/services/task-notifications').createTa
   send: require('../src/services/windows-notifications').createWindowsNotificationSender(),
 });
 const home = path.resolve(
-  process.env.AELUNAE_CLI_HOME || require('./profile-upgrade').importDefaultProfile(path.join(os.homedir(), '.aelunae-cli'), 'cli'),
+  process.env.AELUNAE_CLI_HOME ||
+    require('./profile-upgrade').importDefaultProfile(
+      path.join(os.homedir(), '.aelunae-cli'),
+      'cli',
+    ),
 );
 const credentials = require('./credentials').createCredentialStore(home);
 const extensions = require('./library').createCliLibrary(path.resolve(__dirname, '..'), home);
@@ -137,9 +141,7 @@ function settings() {
 }
 function clean(value) {
   let text = typeof value === 'string' ? value : JSON.stringify(value);
-  for (const secret of [currentSecret, process.env.AELUNAE_API_KEY, ...taskSecrets].filter(
-    Boolean,
-  ))
+  for (const secret of [currentSecret, process.env.AELUNAE_API_KEY, ...taskSecrets].filter(Boolean))
     text = text.split(secret).join('[redacted]');
   return text.replace(/\x1b\[[0-9;]*[A-Za-z]/g, '');
 }

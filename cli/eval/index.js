@@ -79,7 +79,12 @@ async function main(argv = process.argv, { log = (value) => console.log(value), 
     throw new Error('Eval needs 5–600 seconds per task and 1–40 rounds.');
   if (!Number.isFinite(threshold) || threshold < 0 || threshold > 1)
     throw new Error('Pass threshold must be between zero and one');
-  const userHome = process.env.AELUNAE_CLI_HOME || require('../profile-upgrade').importDefaultProfile(path.join(os.homedir(), '.aelunae-cli'), 'cli');
+  const userHome =
+    process.env.AELUNAE_CLI_HOME ||
+    require('../profile-upgrade').importDefaultProfile(
+      path.join(os.homedir(), '.aelunae-cli'),
+      'cli',
+    );
   let saved = setup || {};
   if (!setup)
     try {

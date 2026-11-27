@@ -1,27 +1,5 @@
 [
   {
-    "id": "plugins/aelunae/aelunae-appearance",
-    "kind": "plugins",
-    "name": "aelunae-appearance",
-    "version": "1.0.0",
-    "source": "Aelunae Project",
-    "path": "plugins/aelunae/aelunae-appearance",
-    "document": "plugins/aelunae/aelunae-appearance/README.md",
-    "status": "ready",
-    "description": "First-party Aelunae theme, background, and visual-state integration."
-  },
-  {
-    "id": "plugins/aelunae/aelunae-computer-use",
-    "kind": "plugins",
-    "name": "aelunae-computer-use",
-    "version": "1.0.0",
-    "source": "Aelunae Project",
-    "path": "plugins/aelunae/aelunae-computer-use",
-    "document": "plugins/aelunae/aelunae-computer-use/README.md",
-    "status": "ready",
-    "description": "First-party Aelunae Windows observation and control integration."
-  },
-  {
     "id": "plugins/aelunae/aelunae-context7",
     "kind": "plugins",
     "name": "aelunae-context7",
@@ -31,17 +9,6 @@
     "document": "plugins/aelunae/aelunae-context7/README.md",
     "status": "ready",
     "description": "Official Context7 library resolution and current documentation, connected by Aelunae."
-  },
-  {
-    "id": "plugins/aelunae/aelunae-desktop-pet",
-    "kind": "plugins",
-    "name": "aelunae-desktop-pet",
-    "version": "1.0.0",
-    "source": "Aelunae Project",
-    "path": "plugins/aelunae/aelunae-desktop-pet",
-    "document": "plugins/aelunae/aelunae-desktop-pet/README.md",
-    "status": "ready",
-    "description": "First-party Aelunae desktop companion and work-state indicator."
   },
   {
     "id": "plugins/aelunae/aelunae-git-tools",
@@ -64,17 +31,6 @@
     "document": "plugins/aelunae/aelunae-json-tools/README.md",
     "status": "ready",
     "description": "Validate, format and inspect JSON data with JSON Pointer."
-  },
-  {
-    "id": "plugins/aelunae/aelunae-memory",
-    "kind": "plugins",
-    "name": "aelunae-memory",
-    "version": "1.0.0",
-    "source": "Aelunae Project",
-    "path": "plugins/aelunae/aelunae-memory",
-    "document": "plugins/aelunae/aelunae-memory/README.md",
-    "status": "ready",
-    "description": "First-party layered memory integration for Aelunae sessions and characters."
   },
   {
     "id": "plugins/aelunae/aelunae-package-tools",
@@ -151,16 +107,6 @@
     "description": "Aelunae Skill instructions"
   },
   {
-    "id": "skills/aelunae/aelunae-data-analysis",
-    "kind": "skills",
-    "name": "aelunae-data-analysis",
-    "source": "Aelunae Project",
-    "path": "skills/aelunae/aelunae-data-analysis",
-    "document": "skills/aelunae/aelunae-data-analysis/SKILL.md",
-    "status": "imported",
-    "description": "数据分析、Vega-Lite 统计图表与 LaTeX 公式；真实数据、可复算输出。"
-  },
-  {
     "id": "skills/aelunae/aelunae-debugging",
     "kind": "skills",
     "name": "aelunae-debugging",
@@ -169,16 +115,6 @@
     "document": "skills/aelunae/aelunae-debugging/SKILL.md",
     "status": "imported",
     "description": "Aelunae Skill instructions"
-  },
-  {
-    "id": "skills/aelunae/aelunae-documents",
-    "kind": "skills",
-    "name": "aelunae-documents",
-    "source": "Aelunae Project",
-    "path": "skills/aelunae/aelunae-documents",
-    "document": "skills/aelunae/aelunae-documents/SKILL.md",
-    "status": "imported",
-    "description": "PDF、Word、DOCX 文档设计与编辑：模板检索、公式、图表、导出和页面验证。"
   },
   {
     "id": "skills/aelunae/aelunae-electron-ui",
@@ -221,16 +157,6 @@
     "description": "Aelunae Skill instructions"
   },
   {
-    "id": "skills/aelunae/aelunae-memory",
-    "kind": "skills",
-    "name": "aelunae-memory",
-    "source": "Aelunae Project",
-    "path": "skills/aelunae/aelunae-memory",
-    "document": "skills/aelunae/aelunae-memory/SKILL.md",
-    "status": "imported",
-    "description": "Aelunae Skill instructions"
-  },
-  {
     "id": "skills/aelunae/aelunae-product-planning",
     "kind": "skills",
     "name": "aelunae-product-planning",
@@ -261,32 +187,12 @@
     "description": "Aelunae Skill instructions"
   },
   {
-    "id": "skills/aelunae/aelunae-voice-stack",
-    "kind": "skills",
-    "name": "aelunae-voice-stack",
-    "source": "Aelunae Project",
-    "path": "skills/aelunae/aelunae-voice-stack",
-    "document": "skills/aelunae/aelunae-voice-stack/SKILL.md",
-    "status": "imported",
-    "description": "Aelunae Skill instructions"
-  },
-  {
     "id": "skills/aelunae/aelunae-web-research",
     "kind": "skills",
     "name": "aelunae-web-research",
     "source": "Aelunae Project",
     "path": "skills/aelunae/aelunae-web-research",
     "document": "skills/aelunae/aelunae-web-research/SKILL.md",
-    "status": "imported",
-    "description": "Aelunae Skill instructions"
-  },
-  {
-    "id": "skills/aelunae/aelunae-windows-automation",
-    "kind": "skills",
-    "name": "aelunae-windows-automation",
-    "source": "Aelunae Project",
-    "path": "skills/aelunae/aelunae-windows-automation",
-    "document": "skills/aelunae/aelunae-windows-automation/SKILL.md",
     "status": "imported",
     "description": "Aelunae Skill instructions"
   },

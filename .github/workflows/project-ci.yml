@@ -1,4 +1,4 @@
-name: CLI validation
+name: Aelunae project checks
 on:
   push:
   pull_request:
