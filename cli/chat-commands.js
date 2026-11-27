@@ -100,7 +100,11 @@ function createChatCommands({
       (t) => t.start <= block.messageIndex && t.end > block.messageIndex,
     );
     const action = await ui.choose(t('Message actions'), [
-      { value: 'copy', command: t('Copy message'), description: t('Copy the complete original text') },
+      {
+        value: 'copy',
+        command: t('Copy message'),
+        description: t('Copy the complete original text'),
+      },
       ...(!isRunning() && turn
         ? [
             {
@@ -130,9 +134,7 @@ function createChatCommands({
     session = changed.session;
     restoreConversation();
     ui.editor.set(changed.result.prompt || block.text);
-    ui.notice(
-      t('Rewound tasks: ') + changed.result.tasks + '. ' + t('Use /redo to restore.'),
-    );
+    ui.notice(t('Rewound tasks: ') + changed.result.tasks + '. ' + t('Use /redo to restore.'));
   }
   async function handle(text) {
     if (await workbench.handle(text)) return true;
@@ -190,10 +192,10 @@ function createChatCommands({
         command === 'export'
           ? t('Redacted session exported: ') + changed.result.path
           : t(command === 'undo' ? 'Undone last task' : 'Restored last task') +
-            ' · ' +
-            changed.result.files +
-            ' ' +
-            t('files'),
+              ' · ' +
+              changed.result.files +
+              ' ' +
+              t('files'),
       );
       return true;
     }
@@ -235,7 +237,10 @@ function createChatCommands({
                       'restricted',
                       t('File write allowlist; host MCP/LSP available; shell is not confined'),
                     ],
-                    ['job', t('Windows process / memory limits; no filesystem or network isolation')],
+                    [
+                      'job',
+                      t('Windows process / memory limits; no filesystem or network isolation'),
+                    ],
                     [
                       'docker',
                       t('No-network container; host MCP/LSP disabled; pre-pulled image required'),
@@ -299,18 +304,42 @@ function createChatCommands({
         async () => {
           const s = settings();
           ui.notice(
-            t('Model: ') + (s.modelId || t('(not selected)')) +
-              '\n' + t('Provider: ') + s.baseUrl +
-              '\n' + t('Format: ') + s.apiFormat +
-              '\n' + t('API key: ') + (s.apiKey ? t('available via') + ' ' + s.authSource : t('not configured (optional for local services)')) +
-              '\n' + t('Context limit: ') + (s.contextWindow || 32768) +
-              '\n' + t('Mode: ') + (ui.state.mode || (options.review ? 'review' : options.plan ? 'plan' : 'code')) +
-              '\n' + t('Approval: ') + options.approval +
-              '\n' + t('Subagents: ') + (options.agents ? t('enabled') : t('disabled')) +
-              '\n' + t('Project: ') + cwd() +
-              '\n' + t('Session: ') + (session?.id || t('(new)')) +
-              '\n' + t('Reported tokens: ') + (ui.metrics.snapshot().total ?? t('unavailable')) +
-              '\n\n' + t('Use /settings for configuration and /doctor for diagnostics.'),
+            t('Model: ') +
+              (s.modelId || t('(not selected)')) +
+              '\n' +
+              t('Provider: ') +
+              s.baseUrl +
+              '\n' +
+              t('Format: ') +
+              s.apiFormat +
+              '\n' +
+              t('API key: ') +
+              (s.apiKey
+                ? t('available via') + ' ' + s.authSource
+                : t('not configured (optional for local services)')) +
+              '\n' +
+              t('Context limit: ') +
+              (s.contextWindow || 32768) +
+              '\n' +
+              t('Mode: ') +
+              (ui.state.mode || (options.review ? 'review' : options.plan ? 'plan' : 'code')) +
+              '\n' +
+              t('Approval: ') +
+              options.approval +
+              '\n' +
+              t('Subagents: ') +
+              (options.agents ? t('enabled') : t('disabled')) +
+              '\n' +
+              t('Project: ') +
+              cwd() +
+              '\n' +
+              t('Session: ') +
+              (session?.id || t('(new)')) +
+              '\n' +
+              t('Reported tokens: ') +
+              (ui.metrics.snapshot().total ?? t('unavailable')) +
+              '\n\n' +
+              t('Use /settings for configuration and /doctor for diagnostics.'),
           );
         },
       ]),
@@ -337,7 +366,10 @@ function createChatCommands({
           const url =
             value ||
             (await ui.ask(
-              t('Current API base: ') + settings().baseUrl + '\n' + t('Enter a new API base URL (Esc to cancel):'),
+              t('Current API base: ') +
+                settings().baseUrl +
+                '\n' +
+                t('Enter a new API base URL (Esc to cancel):'),
             ));
           if (url.trim()) {
             let parsed;
@@ -385,7 +417,10 @@ function createChatCommands({
           const raw =
             value ||
             (await ui.ask(
-              t('Context limit: ') + (settings().contextWindow || 32768) + '\n' + t('Enter the model context limit in tokens (1024–2000000):'),
+              t('Context limit: ') +
+                (settings().contextWindow || 32768) +
+                '\n' +
+                t('Enter the model context limit in tokens (1024–2000000):'),
             ));
           if (raw) {
             const count = Number(raw);
@@ -414,7 +449,9 @@ function createChatCommands({
               options.approval !== 'auto' &&
               !/^y(?:es)?$/i.test(
                 await ui.ask(
-                  t('Automatic execution can modify files and run shell commands with your permissions. Enable for this CLI session? [y/N]'),
+                  t(
+                    'Automatic execution can modify files and run shell commands with your permissions. Enable for this CLI session? [y/N]',
+                  ),
                 ),
               )
             )

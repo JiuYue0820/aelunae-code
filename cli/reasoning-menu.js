@@ -100,9 +100,13 @@ async function editLevels(input, ui) {
         continue;
       }
     }
-    const label = await ui.ask(t('Display name') + (item ? ' (' + t('currently') + ' ' + item.label + ')' : '') + ':');
+    const label = await ui.ask(
+      t('Display name') + (item ? ' (' + t('currently') + ' ' + item.label + ')' : '') + ':',
+    );
     if (!label.trim()) continue;
-    const value = await ui.ask(t('API value') + (item ? ' (' + t('currently') + ' ' + item.value + ')' : '') + ':');
+    const value = await ui.ask(
+      t('API value') + (item ? ' (' + t('currently') + ' ' + item.value + ')' : '') + ':',
+    );
     if (!value.trim()) continue;
     const next = [...draft];
     next[index] = { label: label.trim(), value: value.trim() };
@@ -134,24 +138,29 @@ async function configureReasoning(value, context, options = {}) {
     draft = { ...draft, ...reasoning.select(draft, value) };
     change = true;
   } else if (ui && !change) {
-    const selected = await ui.choose(t('Reasoning strength') + ' · ' + (draft.modelId || t('current model')), [
-      {
-        value: '@default',
-        command: t('Provider default'),
-        description: t('Omit reasoning parameter; this does not disable thinking'),
-      },
-      ...reasoning.supported(draft).map((item) => ({
-        value: item.value,
-        command: item.label,
-        description:
-          (draft.reasoningLevel === item.value ? t('Selected') + ' · ' : '') + 'API: ' + item.value,
-      })),
-      {
-        value: '@configure',
-        command: t('Configure levels'),
-        description: t('Automatic, custom labels / API values, or unsupported'),
-      },
-    ]);
+    const selected = await ui.choose(
+      t('Reasoning strength') + ' · ' + (draft.modelId || t('current model')),
+      [
+        {
+          value: '@default',
+          command: t('Provider default'),
+          description: t('Omit reasoning parameter; this does not disable thinking'),
+        },
+        ...reasoning.supported(draft).map((item) => ({
+          value: item.value,
+          command: item.label,
+          description:
+            (draft.reasoningLevel === item.value ? t('Selected') + ' · ' : '') +
+            'API: ' +
+            item.value,
+        })),
+        {
+          value: '@configure',
+          command: t('Configure levels'),
+          description: t('Automatic, custom labels / API values, or unsupported'),
+        },
+      ],
+    );
     if (!selected) return null;
     if (selected === '@configure') {
       const mode = await ui.choose(t('Reasoning configuration'), [

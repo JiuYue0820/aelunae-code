@@ -23,7 +23,8 @@ async function selectModel(
 ) {
   if (value) setModel(value);
   else {
-    const s = settings(), t = translator(ui, settings);
+    const s = settings(),
+      t = translator(ui, settings);
     let models = [],
       metadata = {},
       expanded = false,
@@ -65,7 +66,8 @@ async function selectModel(
             ? [
                 {
                   value: '@toggle-provider',
-                  command: (expanded ? '▾ ' + t('Hide') : '▸ ' + t('Show')) + ' ' + t('provider models'),
+                  command:
+                    (expanded ? '▾ ' + t('Hide') : '▸ ' + t('Show')) + ' ' + t('provider models'),
                   description: discovered
                     ? `${extra.length} ${t('other models')} · ${s.providerName || t('Current provider')}`
                     : t('Discover other models only when expanded'),
@@ -125,8 +127,10 @@ async function selectModel(
         } catch (error) {
           expanded = false;
           ui.notice(
-            t('Model discovery failed.') + ' ' +
-              t('Enter an ID manually or check /provider and /format.') + ' ' +
+            t('Model discovery failed.') +
+              ' ' +
+              t('Enter an ID manually or check /provider and /format.') +
+              ' ' +
               error.message,
             'error',
           );

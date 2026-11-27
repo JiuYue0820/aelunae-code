@@ -49,7 +49,11 @@ function createWorkbenchCommands({ ui, cwd, settings, options, saveSettings, dis
     const action =
       value ||
       (await ui.choose(t('Git'), [
-        { value: 'status', command: t('Changed files'), description: t('Index and worktree status') },
+        {
+          value: 'status',
+          command: t('Changed files'),
+          description: t('Index and worktree status'),
+        },
         { value: 'diff', command: t('Working changes'), description: t('Unstaged unified diff') },
         { value: 'staged', command: t('Staged changes'), description: t('Index unified diff') },
         { value: 'log', command: t('Recent commits'), description: t('Read-only history') },
@@ -96,7 +100,8 @@ function createWorkbenchCommands({ ui, cwd, settings, options, saveSettings, dis
       const result = await service.execute({ action: 'diff', staged: action === 'staged' });
       await view(
         action === 'staged' ? t('Staged changes') : t('Working changes'),
-        (result.diff || t('No changes.')) + (result.truncated ? '\n' + t('[Preview truncated]') : ''),
+        (result.diff || t('No changes.')) +
+          (result.truncated ? '\n' + t('[Preview truncated]') : ''),
         { language: 'diff' },
       );
     } else throw new Error('Use /git status, diff, staged or log.');
@@ -151,7 +156,11 @@ function createWorkbenchCommands({ ui, cwd, settings, options, saveSettings, dis
       if (!value) {
         const mode = await ui.choose(t('Search mode'), [
           { value: 'literal', command: t('Literal text'), description: t('Case insensitive') },
-          { value: 'regex', command: t('Regular expression'), description: t('Bounded to one second') },
+          {
+            value: 'regex',
+            command: t('Regular expression'),
+            description: t('Bounded to one second'),
+          },
         ]);
         if (!mode) return true;
         const include = await ui.ask(t('Include glob (empty means all): e.g. *.{ts,tsx}'));
@@ -165,7 +174,8 @@ function createWorkbenchCommands({ ui, cwd, settings, options, saveSettings, dis
       }
       const result = await search(cwd(), query, searchOptions);
       await view(
-        t('Search') + ` · ${result.matches.length} ${t('matches')}${result.truncated ? ' · ' + t('partial') : ''}`,
+        t('Search') +
+          ` · ${result.matches.length} ${t('matches')}${result.truncated ? ' · ' + t('partial') : ''}`,
         result.matches.map((m) => `${m.path}:${m.line}  ${m.text}`).join('\n') || t('No matches.'),
       );
     }
@@ -180,14 +190,20 @@ function createWorkbenchCommands({ ui, cwd, settings, options, saveSettings, dis
         t('Model: ') + (s.modelId || t('(not selected)')),
         t('Format: ') + (s.apiFormat || 'openai-chat-completions'),
         t('Endpoint: ') + (s.baseUrl || t('(not configured)')),
-        t('API key: ') + (s.apiKey ? t('available') : t('missing (optional for keyless local models)')),
+        t('API key: ') +
+          (s.apiKey ? t('available') : t('missing (optional for keyless local models)')),
         t('Execution: ') + (probe.available ? t('available') : t('unavailable')),
         t('Boundary: ') + probe.boundary,
         t('Subagents: ') + (options.agents ? t('enabled') : t('disabled')),
       ];
       if (value === 'probe') {
         const result = await require('../src/services/providers').testProvider(s);
-        lines.push(t('Provider discovery: ') + (result.ok ? t('passed') : t('failed')) + ' · ' + result.message);
+        lines.push(
+          t('Provider discovery: ') +
+            (result.ok ? t('passed') : t('failed')) +
+            ' · ' +
+            result.message,
+        );
       }
       await view(t('Environment diagnostics'), lines.join('\n'));
     }
@@ -233,7 +249,9 @@ function createWorkbenchCommands({ ui, cwd, settings, options, saveSettings, dis
       const entered =
         value ||
         (await ui.ask(
-          t('Maximum output tokens including thinking (or auto), current ') + (settings().maxOutputTokens || 16384) + ':',
+          t('Maximum output tokens including thinking (or auto), current ') +
+            (settings().maxOutputTokens || 16384) +
+            ':',
         ));
       if (entered) {
         if (entered.toLowerCase() === 'auto') {

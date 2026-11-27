@@ -35,7 +35,15 @@ async function modelWizard(ui, current = {}, edit = false) {
     if (step === 5 && capabilities(draft)) {
       Object.assign(draft, applyCapabilities(draft), { limitsMode: 'auto' });
       ui.notice?.(
-        t('Model limits configured automatically') + ' · ' + t('Context') + ' ' + draft.contextWindow.toLocaleString() + ' · ' + t('Output') + ' ' + draft.maxOutputTokens.toLocaleString(),
+        t('Model limits configured automatically') +
+          ' · ' +
+          t('Context') +
+          ' ' +
+          draft.contextWindow.toLocaleString() +
+          ' · ' +
+          t('Output') +
+          ' ' +
+          draft.maxOutputTokens.toLocaleString(),
       );
       break;
     }
@@ -82,7 +90,9 @@ async function modelWizard(ui, current = {}, edit = false) {
       title: t(edit ? 'Edit model' : 'Create model') + ' · ' + t(label),
       description:
         key === 'apiKey'
-          ? t('Masked input. Enter keeps an existing key; leave empty for local/no-auth services. Saved with Windows encryption.')
+          ? t(
+              'Masked input. Enter keeps an existing key; leave empty for local/no-auth services. Saved with Windows encryption.',
+            )
           : key === 'contextWindow'
             ? t('Model context capacity in tokens (1024–2000000).')
             : key === 'maxOutputTokens'

@@ -18,9 +18,14 @@ function createIntegrationCommands({ ui, library, cwd, settings, saveSettings, r
     const filename =
       supplied ||
       (await ui.ask(
-        t('Path to') + ' ' +
-          (kind === 'skills' || kind === 'plugins' ? kind + ' ' + t('directory') : kind + ' ' + t('JSON file')) +
-          ' (' + t('Esc to cancel') + '):',
+        t('Path to') +
+          ' ' +
+          (kind === 'skills' || kind === 'plugins'
+            ? kind + ' ' + t('directory')
+            : kind + ' ' + t('JSON file')) +
+          ' (' +
+          t('Esc to cancel') +
+          '):',
       ));
     if (!filename.trim()) return;
     const target = require('node:path').resolve(cwd(), filename.trim().replace(/^"(.*)"$/, '$1'));
@@ -31,12 +36,20 @@ function createIntegrationCommands({ ui, library, cwd, settings, saveSettings, r
     } else if (kind === 'mcp') {
       const servers = await library.importMcp(target);
       ui.notice(
-        t('Imported') + ' ' + servers.length + ' ' + t('MCP servers (disabled). Use /mcp to review and enable.'),
+        t('Imported') +
+          ' ' +
+          servers.length +
+          ' ' +
+          t('MCP servers (disabled). Use /mcp to review and enable.'),
       );
     } else {
       const profiles = library.importModels(target);
       ui.notice(
-        t('Imported') + ' ' + profiles.length + ' ' + t('model profiles. Use /model to select a saved profile.'),
+        t('Imported') +
+          ' ' +
+          profiles.length +
+          ' ' +
+          t('model profiles. Use /model to select a saved profile.'),
       );
     }
   };
@@ -129,7 +142,10 @@ function createIntegrationCommands({ ui, library, cwd, settings, saveSettings, r
           if (
             !/^y(?:es)?$/i.test(
               await ui.ask(
-                t('Connect to') + ' ' + server.name + ' ' +
+                t('Connect to') +
+                  ' ' +
+                  server.name +
+                  ' ' +
                   t('and list its tools? This can start its configured process. [y/N]'),
               ),
             )
