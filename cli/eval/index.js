@@ -11,9 +11,9 @@ const { Command } = require('commander'),
   { evaluateReport, executionMetrics } = require('./report');
 const reasoning = require('../../src/reasoning');
 function resolveEvalProfile(saved, env, getCredential) {
-  const apiFormat = env.ACHERNAR_API_FORMAT || saved.apiFormat || 'openai-chat-completions';
-  const baseUrl = env.ACHERNAR_BASE_URL || saved.baseUrl,
-    modelId = env.ACHERNAR_MODEL || saved.modelId;
+  const apiFormat = env.AELUNAE_API_FORMAT || saved.apiFormat || 'openai-chat-completions';
+  const baseUrl = env.AELUNAE_BASE_URL || saved.baseUrl,
+    modelId = env.AELUNAE_MODEL || saved.modelId;
   const endpoint = (value) =>
     String(value || '')
       .trim()
@@ -30,7 +30,7 @@ function resolveEvalProfile(saved, env, getCredential) {
         : 'OPENAI_API_KEY';
   const keyEnv = (sameEndpoint && saved.keyEnv) || standardKey;
   const apiKey =
-    env.ACHERNAR_API_KEY ||
+    env.AELUNAE_API_KEY ||
     env[keyEnv] ||
     (sameEndpoint && saved.credentialId ? getCredential(saved.credentialId) : '');
   return {
@@ -79,7 +79,7 @@ async function main(argv = process.argv, { log = (value) => console.log(value), 
     throw new Error('Eval needs 5–600 seconds per task and 1–40 rounds.');
   if (!Number.isFinite(threshold) || threshold < 0 || threshold > 1)
     throw new Error('Pass threshold must be between zero and one');
-  const userHome = process.env.ACHERNAR_CLI_HOME || path.join(os.homedir(), '.achernar-cli');
+  const userHome = process.env.AELUNAE_CLI_HOME || require('../profile-upgrade').importDefaultProfile(path.join(os.homedir(), '.aelunae-cli'), 'cli');
   let saved = setup || {};
   if (!setup)
     try {
@@ -249,12 +249,12 @@ async function main(argv = process.argv, { log = (value) => console.log(value), 
           timeout: deadline + 15000,
           env: {
             ...process.env,
-            ACHERNAR_CLI_HOME: home,
-            ACHERNAR_MODEL: model,
-            ACHERNAR_BASE_URL: baseUrl,
-            ACHERNAR_API_FORMAT: opts.fixture ? 'openai-chat-completions' : format,
-            ACHERNAR_API_KEY: key,
-            ACHERNAR_NOTIFICATIONS: '0',
+            AELUNAE_CLI_HOME: home,
+            AELUNAE_MODEL: model,
+            AELUNAE_BASE_URL: baseUrl,
+            AELUNAE_API_FORMAT: opts.fixture ? 'openai-chat-completions' : format,
+            AELUNAE_API_KEY: key,
+            AELUNAE_NOTIFICATIONS: '0',
           },
         });
         let stdout = '',

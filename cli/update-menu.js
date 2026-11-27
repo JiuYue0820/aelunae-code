@@ -61,6 +61,6 @@ async function configureUpdates(
     return;
   }
   await install(release);
-  ui.notice('CLI update installed. Restart Achernar to use it.');
+  ui.notice('CLI update installed. Restart Aelunae to use it.');
 }
 module.exports = { configureUpdates };

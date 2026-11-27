@@ -16,7 +16,7 @@ const taskNotifications = require('../src/services/task-notifications').createTa
   send: require('../src/services/windows-notifications').createWindowsNotificationSender(),
 });
 const home = path.resolve(
-  process.env.ACHERNAR_CLI_HOME || path.join(os.homedir(), '.achernar-cli'),
+  process.env.AELUNAE_CLI_HOME || require('./profile-upgrade').importDefaultProfile(path.join(os.homedir(), '.aelunae-cli'), 'cli'),
 );
 const credentials = require('./credentials').createCredentialStore(home);
 const extensions = require('./library').createCliLibrary(path.resolve(__dirname, '..'), home);
@@ -54,7 +54,7 @@ function settings() {
   const saved = config(),
     opts = program.opts();
   const apiFormat =
-    opts.format || process.env.ACHERNAR_API_FORMAT || saved.apiFormat || 'openai-chat-completions';
+    opts.format || process.env.AELUNAE_API_FORMAT || saved.apiFormat || 'openai-chat-completions';
   const standard =
     apiFormat === 'anthropic-messages'
       ? 'ANTHROPIC_API_KEY'
@@ -64,17 +64,17 @@ function settings() {
   const keyEnv = saved.keyEnv || standard;
   const baseUrl =
     opts.baseUrl ||
-    process.env.ACHERNAR_BASE_URL ||
+    process.env.AELUNAE_BASE_URL ||
     saved.baseUrl ||
     require('../src/provider-formats').find((f) => f.id === apiFormat)?.baseUrl;
   const storedKey =
     saved.credentialId &&
     baseUrl === saved.baseUrl &&
     apiFormat === saved.apiFormat &&
-    !process.env.ACHERNAR_API_KEY
+    !process.env.AELUNAE_API_KEY
       ? credentials.get(saved.credentialId)
       : '';
-  const modelId = opts.model || process.env.ACHERNAR_MODEL || saved.modelId || '';
+  const modelId = opts.model || process.env.AELUNAE_MODEL || saved.modelId || '';
   const modelReasoning = require('../src/model-capabilities').forModel(saved, {
     baseUrl,
     apiFormat,
@@ -98,7 +98,7 @@ function settings() {
             input: Number(opts.inputPrice ?? saved.pricing?.input),
             output: Number(opts.outputPrice ?? saved.pricing?.output),
           }
-        : (opts.model || process.env.ACHERNAR_MODEL || saved.modelId) !== saved.modelId ||
+        : (opts.model || process.env.AELUNAE_MODEL || saved.modelId) !== saved.modelId ||
             baseUrl !== saved.baseUrl ||
             apiFormat !== (saved.apiFormat || 'openai-chat-completions')
           ? null
@@ -121,10 +121,10 @@ function settings() {
     }),
     apiFormat,
     baseUrl,
-    modelId: opts.model || process.env.ACHERNAR_MODEL || saved.modelId || '',
-    apiKey: process.env.ACHERNAR_API_KEY || storedKey || process.env[keyEnv] || '',
-    authSource: process.env.ACHERNAR_API_KEY
-      ? 'ACHERNAR_API_KEY'
+    modelId: opts.model || process.env.AELUNAE_MODEL || saved.modelId || '',
+    apiKey: process.env.AELUNAE_API_KEY || storedKey || process.env[keyEnv] || '',
+    authSource: process.env.AELUNAE_API_KEY
+      ? 'AELUNAE_API_KEY'
       : storedKey
         ? 'Windows encrypted store'
         : process.env[keyEnv]
@@ -137,7 +137,7 @@ function settings() {
 }
 function clean(value) {
   let text = typeof value === 'string' ? value : JSON.stringify(value);
-  for (const secret of [currentSecret, process.env.ACHERNAR_API_KEY, ...taskSecrets].filter(
+  for (const secret of [currentSecret, process.env.AELUNAE_API_KEY, ...taskSecrets].filter(
     Boolean,
   ))
     text = text.split(secret).join('[redacted]');
@@ -501,7 +501,7 @@ async function execute(prompt, options = {}, saved) {
     );
   await ensureWorkspace(cwd(), [...(saved?.directories || []), ...(program.opts().addDir || [])]);
   const setup = settings();
-  if (!setup.modelId) throw new Error('Set ACHERNAR_MODEL or run achernar config set --model <id>');
+  if (!setup.modelId) throw new Error('Set AELUNAE_MODEL or run aelunae config set --model <id>');
   liveControls ||= new (require('./live-controls').LiveControls)({
     approval: options.approval || 'strict',
     mode: options.plan ? 'plan' : options.review ? 'review' : 'code',
@@ -790,18 +790,18 @@ async function execute(prompt, options = {}, saved) {
   return session;
 }
 program
-  .name('achernar')
+  .name('aelunae')
   .option('--trust-project', 'explicitly trust the selected startup directory (automation)')
   .option('--no-notifications', 'disable system task notifications for this process')
   .description(
-    'Achernar Code — inspect, implement, verify, resume. PowerShell on Windows; sh elsewhere.',
+    'Aelunae Code — inspect, implement, verify, resume. PowerShell on Windows; sh elsewhere.',
   )
   .version(require('../package.json').version)
   .option('--json', 'one JSON envelope on stdout; no interactive approvals')
   .option('--stream-json', 'JSONL progress events followed by a result/error envelope')
   .option(
     '-C, --cwd <path>',
-    'project directory (defaults to the directory where you start achernar)',
+    'project directory (defaults to the directory where you start aelunae)',
   )
   .option(
     '--add-dir <path>',
@@ -809,7 +809,7 @@ program
     (value, list) => [...list, value],
     [],
   )
-  .option('--no-animation', 'show a static title instead of the startup star animation')
+  .option('--no-animation', 'show a static title instead of the animated startup title')
   .option('--plain', 'use line-based chat instead of the terminal interface')
   .option('--retries <number>', 'retry transient provider failures (0-8)')
   .option('--timeout-ms <number>', 'default command timeout, up to one hour')
@@ -1193,7 +1193,7 @@ program
   });
 program
   .command('ide')
-  .description('Preview VS Code tasks; --write merges missing Achernar tasks')
+  .description('Preview VS Code tasks; --write merges missing Aelunae tasks')
   .option('--write')
   .action(async (opts) => out(await require('./integration-kit').setupVscode(cwd(), opts.write)));
 const extensionCommand = program
@@ -1329,7 +1329,7 @@ execution(
   );
   let session;
   while (true) {
-    const prompt = (await question('\nAchernar › ')).trim();
+    const prompt = (await question('\nAelunae › ')).trim();
     if (!prompt) continue;
     if (['/exit', '/quit'].includes(prompt)) break;
     if (prompt === '/new') {
@@ -1393,7 +1393,7 @@ execution(
         const changed = await sessionOperation(
           action,
           session.id,
-          rest.join(' ') || path.join(cwd(), 'achernar-session-' + session.id + '.json'),
+          rest.join(' ') || path.join(cwd(), 'aelunae-session-' + session.id + '.json'),
         );
         session = changed.session;
         out(changed.result);

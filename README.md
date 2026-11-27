@@ -1,35 +1,31 @@
-# Achernar Code
+<img src="docs/assets/aelunae-icon.png" width="64" height="64" alt="">
+
+# Aelunae Code
 
 A terminal coding agent with live approval controls, resumable sessions and bundled Skills.
 
 [中文介绍](README.zh-CN.md) · [Full usage guide](USAGE.md) · [Evaluation data](docs/EVALUATION.md) · [Release notes](RELEASE_NOTES.md)
 
-**CLI preview: 0.2.0-rc.8.** The desktop application is not released. Bring your own model endpoint and credentials; no model subscription or API credits are included. Install the CLI tarball from the versioned GitHub release below. npm registry publication is pending publishing verification.
+**CLI preview: 0.2.0-rc.8.** The desktop application is not released. Bring your own model endpoint and credentials; no model subscription or API credits are included.
 
 This candidate adds runtime settings, transient request retries, configurable command/task deadlines, regex/glob search, scrollable diff approvals and automatic file diagnostics. See [reliability status](docs/RELIABILITY.md) for implemented behavior and remaining work.
 
 rc.8 keeps the system prompt stable across rounds so provider prompt caches can hit, measures the request deadline as inactivity, and reports task timeouts with a resume hint. See [release notes](RELEASE_NOTES.md).
 
-![Achernar terminal interface](docs/assets/terminal.png)
+![Aelunae terminal interface](docs/assets/terminal.png)
 
 *Renderer preview of the actual terminal cell grid, using fixture content; not a native terminal capture or a model benchmark.*
 
 ## Install from GitHub
 
-Requires **Node.js 22.22.2+** and npm. Download the npm tarball from this release:
+Requires **Node.js 22.22.2+** and npm. Install the current Aelunae CLI from the official GitHub source archive:
 
 ```powershell
-npm install -g https://github.com/JiuYue0820/achernar-code/releases/download/v0.2.0-rc.8/achernar-code-0.2.0-rc.8.tgz
-achernar --version
+npm install -g https://github.com/JiuYue0820/aelunae-code/archive/refs/heads/main.tar.gz
+aelunae --version
 ```
 
-Alternatively, install the tagged source with Git:
-
-```powershell
-npm install -g github:JiuYue0820/achernar-code#v0.2.0-rc.8
-```
-
-The planned npm registry package name is `achernar-code`, but registry publication is pending account authentication. **`npm install -g achernar-code@next` is not yet advertised as available.** The GitHub tarball command above does not require the project to be published to the npm registry.
+Run the same command to update. The npm registry package is pending publication. Historical release tarballs contain the original executable for their release.
 
 ## First task
 
@@ -37,7 +33,7 @@ Start in the project directory you want to work on:
 
 ```powershell
 cd D:\Projects\YourProject
-achernar
+aelunae
 ```
 
 Use `/model add` to configure the provider, base URL, API key, model ID and protocol. Type `/` for commands.
@@ -67,27 +63,27 @@ Use `/model add` to configure the provider, base URL, API key, model ID and prot
 - Main controls and notifications follow English/Chinese/Russian/Japanese/Korean/Spanish locales; technical details use English fallback. Machine status/error fields stay English.
 
 ```powershell
-achernar --json doctor
-achernar run --plan "Inspect this project and propose a small change"
-achernar --stream-json run --approval code "Fix the parsing error and run the relevant tests"
+aelunae --json doctor
+aelunae run --plan "Inspect this project and propose a small change"
+aelunae --stream-json run --approval code "Fix the parsing error and run the relevant tests"
 ```
 
 ## Code intelligence and integrations
 
 - Bundled JS/TS LSP: symbols, definitions, references, hover and compiler diagnostics.
 - `/shell` selects the command shell; `/sandbox` selects host, restricted file writes, Windows Job process limits or Docker execution. Job mode limits process count/memory and cleans up child processes. Restricted/Job modes retain host MCP/LSP and do not isolate filesystem or network access.
-- `achernar ide --write` adds VS Code terminal tasks while preserving existing tasks.
-- `achernar extensions pack/import` shares hashed Skill/plugin bundles; imported MCP remains disabled.
+- `aelunae ide --write` adds VS Code terminal tasks while preserving existing tasks.
+- `aelunae extensions pack/import` shares hashed Skill/plugin bundles; imported MCP remains disabled.
 
 See [code intelligence and execution](docs/CODE_INTELLIGENCE.md) and [integration instructions](docs/INTEGRATIONS.md).
 
 ## Evaluation, without rankings
 
-We publish **Achernar-only measurements**, including incomplete runs and evaluator-assisted continuations. See [evaluation data and methodology](docs/EVALUATION.md) and [implemented reliability features](docs/RELIABILITY.md).
+We publish **Aelunae-only measurements**, including incomplete runs and evaluator-assisted continuations. See [evaluation data and methodology](docs/EVALUATION.md) and [implemented reliability features](docs/RELIABILITY.md).
 
 **September 27 reasoning regression:** `deepseek-flash` at `low` and `deepseek-v4-pro` at `high`, through `https://api.deepseek.com`, each passed 5/5 fixed coding tasks. Separate `none` and custom `max` typed-edit checks passed 1/1 each. The new OpenCode Zen credential check returned HTTP 401 and produced no successful run. Exact effort, tokens, elapsed time and estimated cost are retained in the report.
 
-**New fixed-suite model: `agnes-3.0-flash`, through `https://apihub.agnes-ai.com/v1`.** Two runs passed 3/3 and 2/3; the second retained an HTTP 429 completion failure. These six small task attempts are not a broad quality guarantee. Run `achernar eval --live --out <fresh-directory>` to evaluate your configured model; this uses provider credits.
+**New fixed-suite model: `agnes-3.0-flash`, through `https://apihub.agnes-ai.com/v1`.** Two runs passed 3/3 and 2/3; the second retained an HTTP 429 completion failure. These six small task attempts are not a broad quality guarantee. Run `aelunae eval --live --out <fresh-directory>` to evaluate your configured model; this uses provider credits.
 
 On September 27 the suite expanded to five tasks and two models: `agnes-3.0-flash` and `agnes-2.5-flash` on the same endpoint. Both full matrices passed 2/10; the first had seven HTTP 429 failures and one edit-argument incompatibility, the second had eight HTTP 429 failures. After the compatibility fix, a separate `agnes-2.5-flash` typed-edit rerun passed 1/1 with `oldText/newText` and clean LSP diagnostics. This targeted check does not replace the full failed runs.
 
@@ -102,7 +98,7 @@ One repair task finished in 77.769 seconds with 13 tool calls and 11 tests. A CS
 - Built-in semantic tooling currently supports JavaScript/TypeScript. Docker needs a running Linux engine and a pre-pulled image; there is no host fallback.
 - Third-party providers, MCP servers and services have their own access requirements and costs.
 - Long tasks can still need intervention or continuation. Model quality depends on the configured provider.
-- Achernar's own code is released under the [MIT License](LICENSE). Third-party notices are preserved in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- Aelunae's own code is released under the [MIT License](LICENSE). Third-party notices are preserved in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Development and feedback
 

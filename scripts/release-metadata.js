@@ -4,10 +4,10 @@ const path = require('node:path');
 const manifest = require('../package.json');
 const { validVersion } = require('../cli/updates');
 const tag = process.env.GITHUB_REF_NAME;
-if (manifest.name !== 'achernar-code' || !validVersion(manifest.version) || tag !== `v${manifest.version}`) {
-  throw new Error('Release tag must match the standalone achernar-code package version.');
+if (manifest.name !== 'aelunae-code' || !validVersion(manifest.version) || tag !== `v${manifest.version}`) {
+  throw new Error('Release tag must match the standalone aelunae-code package version.');
 }
-if (manifest.main || manifest.dependencies?.electron || manifest.bin?.achernar !== 'cli/index.js') {
+if (manifest.main || manifest.dependencies?.electron || manifest.bin?.aelunae !== 'cli/index.js') {
   throw new Error('Only the standalone CLI can be published by this workflow.');
 }
 for (const file of ['main.js', 'preload.js', 'index.html', 'src/renderer.js']) {

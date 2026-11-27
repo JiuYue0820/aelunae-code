@@ -1,0 +1,16 @@
+{
+  "name": "aelunae-desktop-pet",
+  "version": "1.0.0",
+  "description": "First-party Aelunae desktop companion and work-state indicator.",
+  "author": { "name": "Aelunae Project" },
+  "keywords": ["aelunae", "desktop", "pet", "status"],
+  "interface": {
+    "displayName": "Aelunae Desktop Pet",
+    "shortDescription": "Desktop companion tied to agent state",
+    "longDescription": "Show a local desktop companion whose lifecycle and animation reflect Aelunae idle, thinking, working, voice, and control states.",
+    "developerName": "Aelunae Project",
+    "category": "Productivity",
+    "capabilities": ["Interactive"],
+    "defaultPrompt": ["Show the desktop companion settings"]
+  }
+}

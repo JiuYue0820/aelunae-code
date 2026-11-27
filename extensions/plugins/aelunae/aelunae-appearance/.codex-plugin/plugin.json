@@ -1,0 +1,16 @@
+{
+  "name": "aelunae-appearance",
+  "version": "1.0.0",
+  "description": "First-party Aelunae theme, background, and visual-state integration.",
+  "author": { "name": "Aelunae Project" },
+  "keywords": ["aelunae", "theme", "background"],
+  "interface": {
+    "displayName": "Aelunae Appearance",
+    "shortDescription": "Built-in themes and backgrounds",
+    "longDescription": "Control Aelunae's self-drawn light and dark themes, backgrounds, icon colors, and restart persistence.",
+    "developerName": "Aelunae Project",
+    "category": "Design",
+    "capabilities": ["Interactive"],
+    "defaultPrompt": ["Adjust the workspace theme and background"]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "aelunae-git-tools",
+  "version": "1.0.0",
+  "description": "Read-only Git status, history and diff inspection for project reviews.",
+  "author": {
+    "name": "Aelunae Project"
+  },
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "longDescription": "Inspect Git working-tree status, recent history and staged or unstaged diffs using bounded, read-only commands inside the configured project.",
+    "displayName": "Aelunae Git Tools",
+    "shortDescription": "Read-only Git status, history and diff inspection for project reviews.",
+    "developerName": "Aelunae Project",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read"
+    ],
+    "defaultPrompt": [
+      "Use Git Tools for this project"
+    ]
+  }
+}

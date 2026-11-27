@@ -1,0 +1,16 @@
+{
+  "name": "aelunae-memory",
+  "version": "1.0.0",
+  "description": "First-party layered memory integration for Aelunae sessions and characters.",
+  "author": { "name": "Aelunae Project" },
+  "keywords": ["aelunae", "memory", "sessions"],
+  "interface": {
+    "displayName": "Aelunae Memory",
+    "shortDescription": "Layered project and conversation memory",
+    "longDescription": "Maintain user-authorized global, recent, session, and character facts while excluding credentials and transient noise.",
+    "developerName": "Aelunae Project",
+    "category": "Productivity",
+    "capabilities": ["Read", "Write"],
+    "defaultPrompt": ["Read the relevant project memory before planning"]
+  }
+}

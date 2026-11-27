@@ -106,7 +106,7 @@ class LspClient extends EventEmitter {
         else if (message.method === 'workspace/applyEdit')
           this.send({
             id: message.id,
-            result: { applied: false, failureReason: 'Achernar language tools are read-only' },
+            result: { applied: false, failureReason: 'Aelunae language tools are read-only' },
           });
         else
           this.send({

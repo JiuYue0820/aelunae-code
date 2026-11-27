@@ -68,7 +68,7 @@ function createLanguageTools(root, { signal = new AbortController().signal } = {
           workspace: { configuration: true },
         },
         initializationOptions: {
-          hostInfo: 'Achernar Code',
+          hostInfo: 'Aelunae Code',
           plugins: [],
           disableAutomaticTypingAcquisition: true,
           maxTsServerMemory: 512,

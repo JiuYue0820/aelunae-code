@@ -21,7 +21,7 @@ This records the requested review items against the current local candidate. It 
 | P2.15 CLI language | Main TUI controls and notifications support en/zh-CN/ja/ko/es, defaulting to system locale with `/language` override. Technical details and untranslated help fall back to English. JSON/JSONL host status/message/error fields stay English, while user/model data keeps its language. |
 | P2.16 Live-model regression | Five fixed coding tasks with independent acceptance, threshold exit status, exact model/endpoint, hashed source-file list, tokens, elapsed time and failures. `--models` evaluates multiple model IDs independently. Two models were exercised; 429 failures remain in the denominator. See EVALUATION.md. |
 | P2.17 CI | Push/PR workflows include complete core/TUI tests, fixture eval and ZIP/npm installation checks. Default-branch pushes require the real-model matrix; missing setup fails rather than silently switching to fixtures. Manual dispatch supports the same gate. Remote validation for this working tree is still unconfirmed. |
-| Session share/export | `/export` and `achernar export` produce versioned redacted JSON without changing source history or overwriting existing destinations. Credentials, attachments, known local paths and common secret patterns are removed. Review natural-language privacy before sharing. |
+| Session share/export | `/export` and `aelunae export` produce versioned redacted JSON without changing source history or overwriting existing destinations. Credentials, attachments, known local paths and common secret patterns are removed. Review natural-language privacy before sharing. |
 
 ## Settings that actually run
 
@@ -29,7 +29,7 @@ This records the requested review items against the current local candidate. It 
 - Default command timeout and overall task timeout.
 - Automatic file diagnostics and revision-aware read-result deduplication.
 
-CLI: `/settings` or `achernar settings <key> <value>`.
+CLI: `/settings` or `aelunae settings <key> <value>`.
 Desktop: program settings → task runtime. The two applications share validation/defaults but keep independent configuration files. Approval modes remain live controls.
 
 CLI additions: `/pricing`, `/budget`, `/fallbacks`, `/hooks`, `/language`, `/undo`, `/redo`, `/export`. See USAGE.md for their noninteractive equivalents and configuration examples. No gateway, scheduler, cloud backend, PPT engine or autonomous learning loop was added.
@@ -52,14 +52,14 @@ npm run eval:cli -- --live --out output/fresh-live-directory --threshold 1
 
 Local HTTP fixtures explicitly use `runtime-fixture`, `package-fixture`, or `fixture` model IDs. They verify protocol flow, retries, approvals and validation feedback, not language-model capability or comparative rankings.
 
-Both project and standalone workflows include a `Live coding regression` job on manual dispatch with `live_eval` selected, or on default-branch pushes when `ACHERNAR_LIVE_EVAL_ENABLED=true`. This opt-in consumes provider credits. It runs `node cli/eval/ci.js`, requires every configured model to pass all five tasks, and preserves failed reports. Configuration:
+Both project and standalone workflows include a `Live coding regression` job on manual dispatch with `live_eval` selected, or on default-branch pushes when `AELUNAE_LIVE_EVAL_ENABLED=true`. This opt-in consumes provider credits. It runs `node cli/eval/ci.js`, requires every configured model to pass all five tasks, and preserves failed reports. Configuration:
 
-- Secret `ACHERNAR_EVAL_API_KEY`.
-- Variable `ACHERNAR_EVAL_BASE_URL`.
-- Variable `ACHERNAR_EVAL_MODELS`: 2–8 distinct comma-separated model IDs on that endpoint.
-- Optional variable `ACHERNAR_EVAL_API_FORMAT`, default `openai-chat-completions`.
+- Secret `AELUNAE_EVAL_API_KEY`.
+- Variable `AELUNAE_EVAL_BASE_URL`.
+- Variable `AELUNAE_EVAL_MODELS`: 2–8 distinct comma-separated model IDs on that endpoint.
+- Optional variable `AELUNAE_EVAL_API_FORMAT`, default `openai-chat-completions`.
 
-Missing settings fail the gate. `ACHERNAR_EVAL_MODEL` and `ACHERNAR_EVAL_ENABLED` are no longer used by this gate. Pull-request events never receive model credentials; maintainers can evaluate a reviewed branch with manual dispatch. A skipped PR live job is not evidence that the model regression passed. Configure repository branch/ruleset requirements separately if merge protection is desired; this local change does not configure GitHub rules. Model requests consume provider quota, with per-task round/time limits. The job's 25-minute total limit is authoritative.
+Missing settings fail the gate. `AELUNAE_EVAL_MODEL` and `AELUNAE_EVAL_ENABLED` are no longer used by this gate. Pull-request events never receive model credentials; maintainers can evaluate a reviewed branch with manual dispatch. A skipped PR live job is not evidence that the model regression passed. Configure repository branch/ruleset requirements separately if merge protection is desired; this local change does not configure GitHub rules. Model requests consume provider quota, with per-task round/time limits. The job's 25-minute total limit is authoritative.
 
 ## Follow-up integration fixes — September 27, 2026
 
@@ -77,4 +77,4 @@ These fixes are covered by local HTTP/process tests, including a deliberate HTTP
 - Multiline input handles wide characters and word navigation. Dialogs preserve the draft and cursor. `run --stdin` / `--task-file` preserve multiline code and have installed-package checks.
 - `files.edit` accepts `newText` as an alias for `content`; conflict detection, diff approvals, revision checks and automatic diagnostics are shared. Invalid argument errors identify rejected fields and expose `INVALID_TOOL_ARGUMENTS`.
 - Standalone packaging now includes task-input and Windows Job runtime files. The installed package retains 13 official Skills and 7 Plugins and excludes desktop control.
-- The desktop workspace has no Git remote. CLI-only source is pushed separately to `JiuYue0820/achernar-code`. Remote CI must be inspected for each release; local passing checks alone do not establish it.
+- The desktop workspace has no Git remote. CLI-only source is pushed separately to `JiuYue0820/aelunae-code`. Remote CI must be inspected for each release; local passing checks alone do not establish it.

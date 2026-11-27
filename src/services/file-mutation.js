@@ -21,7 +21,7 @@ async function prepareFileMutation(project, args, extensions) {
   const original = await snapshot(file);
   if (args.template && original.exists) throw new Error('Template destination already exists; read and edit the existing file');
   const replacement = args.content ?? args.newText;
-  let after = args.template ? extensions.detail('skills/achernar/achernar-ui-design', `assets/templates/${args.template}.html`).content : replacement;
+  let after = args.template ? extensions.detail('skills/aelunae/aelunae-ui-design', `assets/templates/${args.template}.html`).content : replacement;
   if (typeof after !== 'string' || after.length > 200000) throw new Error('文件操作或内容无效');
   if (args.action === 'edit') {
     if (!original.exists || !args.oldText || original.text.split(args.oldText).length !== 2) throw new Error('替换文本必须精确且仅出现一次，请重新读取文件');

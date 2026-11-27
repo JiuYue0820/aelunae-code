@@ -111,7 +111,7 @@ function transcriptLines(state, size) {
       return;
     }
     if (['assistant', 'reasoning', 'tool', 'terminal'].includes(block.kind) && !assistantHeader) {
-      content.push({ text: 'Achernar', tone: 'text' });
+      content.push({ text: 'Aelunae', tone: 'text' });
       assistantHeader = true;
     }
     if (foldable(block)) {

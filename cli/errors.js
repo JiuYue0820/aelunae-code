@@ -8,7 +8,7 @@ const categories = [
   ['SESSION_NOT_FOUND', /session not found|no active session|no session checkpoint/i],
   ['CHECKPOINT_CONFLICT', /checkpoint|conversation changed|快照|撤销|恢复/],
   ['APPROVAL_DENIED', /not approved|operation denied|refusal/i],
-  ['MODEL_NOT_CONFIGURED', /model ID|Set ACHERNAR_MODEL/i],
+  ['MODEL_NOT_CONFIGURED', /model ID|Set AELUNAE_MODEL/i],
   ['NETWORK_ERROR', /fetch failed|network|connection|timed? ?out/i],
   ['UPDATE_ERROR', /update registry|package update|release.*channel/i],
 ];
@@ -25,7 +25,7 @@ function errorCode(error) {
   if (error.name === 'TimeoutError') return 'TASK_TIMEOUT';
   return (
     categories.find(([, pattern]) => pattern.test(error.message || String(error)))?.[0] ||
-    'ACHERNAR_ERROR'
+    'AELUNAE_ERROR'
   );
 }
 module.exports = { errorCode };

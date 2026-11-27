@@ -22,6 +22,6 @@ is pending account authentication.
   desktop control are not included.
 - Bring your own model endpoint and credentials; no model subscription or API
   credits are bundled.
-- Evaluation data in this repository is Achernar-only measurement, including
+- Evaluation data in this repository is Aelunae-only measurement, including
   incomplete runs and evaluator-assisted continuations; it is not a benchmark
   ranking. See [docs/EVALUATION.md](docs/EVALUATION.md).

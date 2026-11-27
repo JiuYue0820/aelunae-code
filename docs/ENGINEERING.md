@@ -35,7 +35,7 @@ Windows is locally tested. The runtime candidate passed all six GitHub matrix jo
 
 Release procedures: [UPDATES.md](UPDATES.md). Measured model runs: [EVALUATION.md](EVALUATION.md).
 
-Live CI evaluation is opt-in because it consumes a maintainer's provider credits. Use a manual `live_eval` dispatch, or set `ACHERNAR_LIVE_EVAL_ENABLED=true` plus the documented model/endpoint variables and API-key secret for default-branch pushes. An enabled live run fails if its configuration is incomplete; it never substitutes fixture success. Regular commits always run the deterministic checks. The published local model reports remain separately identified.
+Live CI evaluation is opt-in because it consumes a maintainer's provider credits. Use a manual `live_eval` dispatch, or set `AELUNAE_LIVE_EVAL_ENABLED=true` plus the documented model/endpoint variables and API-key secret for default-branch pushes. An enabled live run fails if its configuration is incomplete; it never substitutes fixture success. Regular commits always run the deterministic checks. The published local model reports remain separately identified.
 
 ## Local checks on September 27, 2026
 

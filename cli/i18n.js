@@ -4,7 +4,7 @@ function resolveLocale(value = 'auto', env = process.env) {
   const input =
     value && value !== 'auto'
       ? value
-      : env.ACHERNAR_LANGUAGE ||
+      : env.AELUNAE_LANGUAGE ||
         env.LC_ALL ||
         env.LC_MESSAGES ||
         env.LANG ||

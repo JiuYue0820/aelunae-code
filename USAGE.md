@@ -1,22 +1,18 @@
-# Achernar Code — Usage Guide
+# Aelunae Code — Usage Guide
 
 A complete command and shortcut reference for the standalone coding CLI.
 For the short tour, see [README.md](README.md).
 
 ## Install
 
-Requires **Node.js 22.22.2+** and npm.
+Requires **Node.js 22.22.2+** and npm. Install the current Aelunae CLI from the official GitHub source archive:
 
 ```powershell
-npm install -g https://github.com/JiuYue0820/achernar-code/releases/download/v0.2.0-rc.8/achernar-code-0.2.0-rc.8.tgz
-achernar --version
+npm install -g https://github.com/JiuYue0820/aelunae-code/archive/refs/heads/main.tar.gz
+aelunae --version
 ```
 
-Or install the tagged source with Git:
-
-```powershell
-npm install -g github:JiuYue0820/achernar-code#v0.2.0-rc.8
-```
+Run the same command to update. The npm registry package is pending publication. Historical release tarballs contain the original executable for their release.
 
 ## Start
 
@@ -24,7 +20,7 @@ Run inside the project you want to work on:
 
 ```powershell
 cd D:\Projects\YourProject
-achernar
+aelunae
 ```
 
 Type `/` to open the command menu, or press **Ctrl+P** to search commands.
@@ -49,11 +45,11 @@ Type `/` to open the command menu, or press **Ctrl+P** to search commands.
 Headless / scripting entry points:
 
 ```powershell
-achernar run --task-file task.md
-achernar run --stdin
-achernar run --plan "Inspect this project and propose a small change"
-achernar --stream-json run --approval code "Fix the parsing error and run the relevant tests"
-achernar --json doctor
+aelunae run --task-file task.md
+aelunae run --stdin
+aelunae run --plan "Inspect this project and propose a small change"
+aelunae --stream-json run --approval code "Fix the parsing error and run the relevant tests"
+aelunae --json doctor
 ```
 
 ## Key bindings
@@ -91,7 +87,7 @@ achernar --json doctor
 ## Extensions
 
 - 13 bundled coding Skills and 7 CLI-compatible official Plugins.
-- `achernar extensions pack/import` shares hashed Skill/plugin bundles; imported MCP remains disabled until enabled.
+- `aelunae extensions pack/import` shares hashed Skill/plugin bundles; imported MCP remains disabled until enabled.
 - Built-in JS/TS LSP: symbols, definitions, references, hover and compiler diagnostics.
 
 ## Sandbox notes

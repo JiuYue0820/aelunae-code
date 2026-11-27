@@ -6,9 +6,9 @@ const { createHash } = require('node:crypto');
 const digest = (data) => createHash('sha256').update(data).digest('hex');
 function vscodeTasks() {
   return ['chat', 'review', 'inspect'].map((command) => ({
-    label: `Achernar: ${command}`,
+    label: `Aelunae: ${command}`,
     type: 'process',
-    command: 'achernar',
+    command: 'aelunae',
     args: ['-C', '${workspaceFolder}', command],
     problemMatcher: [],
     presentation: { reveal: 'always', panel: 'dedicated', focus: command === 'chat' },
@@ -43,7 +43,7 @@ async function setupVscode(root, write = false) {
     written: Boolean(write && added.length),
     added: added.map((task) => task.label),
     tasks: result,
-    note: 'VS Code task integration; not a marketplace extension. achernar must be on PATH. Existing tasks are preserved.',
+    note: 'VS Code task integration; not a marketplace extension. aelunae must be on PATH. Existing tasks are preserved.',
   };
 }
 async function packExtension(directory, kind, output) {
@@ -76,7 +76,7 @@ async function packExtension(directory, kind, output) {
   }
   walk(root);
   const payload = {
-    format: 'achernar-extension',
+    format: 'aelunae-extension',
     version: 1,
     name: path.basename(root),
     kind,
@@ -99,7 +99,7 @@ async function importBundle(filename, library) {
   if (stat.size > 8 * 1024 * 1024) throw new Error('Extension bundle exceeds 8 MB');
   const data = JSON.parse(fs.readFileSync(filename, 'utf8'));
   if (
-    data.format !== 'achernar-extension' ||
+    data.format !== 'aelunae-extension' ||
     data.version !== 1 ||
     !['skills', 'plugins'].includes(data.kind) ||
     !Array.isArray(data.files) ||
@@ -139,7 +139,7 @@ async function importBundle(filename, library) {
       throw new Error('Bundle content hash mismatch or size limit exceeded');
     return { path: file.path, bytes };
   });
-  const staging = fs.mkdtempSync(path.join(os.tmpdir(), 'achernar-extension-'));
+  const staging = fs.mkdtempSync(path.join(os.tmpdir(), 'aelunae-extension-'));
   const name =
     typeof data.name === 'string' && /^[A-Za-z0-9_-]{1,80}$/.test(data.name)
       ? data.name
@@ -158,7 +158,7 @@ async function importBundle(filename, library) {
     const resolved = fs.realpathSync(staging);
     if (
       path.dirname(resolved) === fs.realpathSync(os.tmpdir()) &&
-      path.basename(resolved).startsWith('achernar-extension-')
+      path.basename(resolved).startsWith('aelunae-extension-')
     )
       fs.rmSync(resolved, { recursive: true, force: true });
   }

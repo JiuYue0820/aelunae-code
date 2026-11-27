@@ -172,7 +172,7 @@ function createChatCommands({
       const changed = await sessionOperation(
         command,
         session.id,
-        value || require('node:path').join(cwd(), 'achernar-session-' + session.id + '.json'),
+        value || require('node:path').join(cwd(), 'aelunae-session-' + session.id + '.json'),
       );
       session = changed.session;
       if (command !== 'export') {
@@ -262,7 +262,7 @@ function createChatCommands({
             commandCatalog(),
             ui.state.shortcuts,
           );
-          if (ui.view) await ui.view('Achernar', text);
+          if (ui.view) await ui.view('Aelunae', text);
           else ui.notice(text);
         },
       ]),

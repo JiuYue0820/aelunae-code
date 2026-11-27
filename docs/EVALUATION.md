@@ -1,6 +1,6 @@
-# Achernar CLI evaluation
+# Aelunae CLI evaluation
 
-These are **Achernar's own measurements only**. This report contains no competitor results, compiler comparisons, ratings or rankings.
+These are **Aelunae's own measurements only**. This report contains no competitor results, compiler comparisons, ratings or rankings.
 
 ## Reasoning regression — September 27, 2026
 
@@ -41,7 +41,7 @@ No confirmed model price was configured, so dollar cost is recorded as **unknown
 - [Attempt 1 JSON](evaluation/reliability-agnes-r1.json)
 - [Attempt 2 JSON, including the failure](evaluation/reliability-agnes-r2.json)
 - Fixed prompts, seed files and independent checks: `cli/eval/tasks.js`
-- Reproduce: `achernar eval --live --out <fresh-directory> --threshold 1`
+- Reproduce: `aelunae eval --live --out <fresh-directory> --threshold 1`
 
 `--fixture` runs a deterministic local HTTP protocol fixture and must not be cited as a real-model quality score. The new release pipeline separately exercises ZIP extraction, dependency installation, npm packing, clean npm installation and CLI execution.
 
@@ -57,7 +57,7 @@ No confirmed model price was configured, so dollar cost is recorded as **unknown
 | Protocol | OpenAI-compatible Chat Completions |
 | Task run date | **2026-09-26** |
 | Host | Windows, PowerShell, Node.js 24.15.0 |
-| Tool host under evaluation | Achernar CLI development build |
+| Tool host under evaluation | Aelunae CLI development build |
 | Approval policy | Automatic, in separate synthetic test projects |
 | First attempt time budget | 240 seconds |
 | UI first attempt additional limit | 24 model rounds |
@@ -88,7 +88,7 @@ The history summary was a single no-tool request using compact prior execution r
 
 ## Public evidence
 
-- [Recorded metrics](evaluation/metrics.json): values curated from the individual Achernar run files, including missing measurements and stop reasons.
+- [Recorded metrics](evaluation/metrics.json): values curated from the individual Aelunae run files, including missing measurements and stop reasons.
 - [Task prompts](evaluation/tasks/): repair, CSV, reading-list UI and UI continuation instructions.
 - [UI acceptance checks](evaluation/ui-acceptance.json): the 17 checks with their observed pass/fail values.
 - Source tests in [`tests/`](../tests/) exercise terminal interaction, permissions, context handling and model fixtures.
@@ -105,7 +105,7 @@ The parent project's last full suite contained 163 tests: 161 passed, 2 native A
 
 For this standalone `0.2.0-rc.2` candidate, the local Windows / Node 24.15.0 run passed **42/42 tests with no skips**, followed by **8 grouped acceptance checks** against an npm tarball installed outside the checkout. Those checks made 10 local HTTP fixture requests and discovered all 18 official Skills and 11 official Plugins. The fixture model ID was `package-fixture`; it is not an LLM and has no meaningful performance or token score.
 
-The initial public [GitHub Actions run](https://github.com/JiuYue0820/achernar-code/actions/runs/36254934938) also passed all **six OS/runtime combinations**: Windows, Ubuntu and macOS, each with Node 22 and 24. Each job ran both source tests and installation acceptance. This adds automated cross-platform coverage; it is not a manual terminal, model-provider or native notification test on every OS.
+The initial public [GitHub Actions run](https://github.com/JiuYue0820/aelunae-code/actions/runs/36254934938) also passed all **six OS/runtime combinations**: Windows, Ubuntu and macOS, each with Node 22 and 24. Each job ran both source tests and installation acceptance. This adds automated cross-platform coverage; it is not a manual terminal, model-provider or native notification test on every OS.
 
 `npm run test:package` creates the actual npm tarball, installs it outside the checkout and exercises the installed command. Its file allowlist check ensures tests, build scripts, local configuration and session directories are not included in the npm package.
 

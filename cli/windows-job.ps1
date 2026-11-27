@@ -1,16 +1,16 @@
 $ErrorActionPreference = 'Stop'
-if ($env:ACHERNAR_JOB_TRACE -eq '1') { [Console]::Error.WriteLine('Achernar job: helper started') }
+if ($env:AELUNAE_JOB_TRACE -eq '1') { [Console]::Error.WriteLine('Aelunae job: helper started') }
 $ProgressPreference = 'SilentlyContinue'
 [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
 # One JSON frame. Waiting for EOF can stall on inherited Windows pipe handles.
 $config = [Console]::In.ReadLine() | ConvertFrom-Json
-if ($config.trace) { [Console]::Error.WriteLine('Achernar job: input received') }
+if ($config.trace) { [Console]::Error.WriteLine('Aelunae job: input received') }
 $source = @'
 using System;
 using System.ComponentModel;
 using System.Runtime.InteropServices;
 using System.Text;
-public static class AchernarJob {
+public static class AelunaeJob {
   [StructLayout(LayoutKind.Sequential)] struct Basic {
     public long ProcessTime, JobTime; public uint Flags;
     public UIntPtr MinWorkingSet, MaxWorkingSet; public uint ActiveProcesses;
@@ -50,7 +50,7 @@ public static class AchernarJob {
     result.Append('\\',slashes*2); return result.Append('"').ToString();
   }
   public static int Run(string executable, string[] args, string cwd, uint processes, ulong memoryBytes, bool trace) {
-    if (trace) Console.Error.WriteLine("Achernar job: creating job");
+    if (trace) Console.Error.WriteLine("Aelunae job: creating job");
     IntPtr job = CreateJobObject(IntPtr.Zero, null); Check(job != IntPtr.Zero);
     ProcessInfo info = new ProcessInfo(); bool resumed = false;
     try {
@@ -71,14 +71,14 @@ public static class AchernarJob {
         foreach (string arg in args) command.Append(" ").Append(Quote(arg));
       }
       Check(CreateProcess(executable, command, IntPtr.Zero, IntPtr.Zero, true, 0x4 | 0x08000000, IntPtr.Zero, cwd, ref startup, out info));
-      if (trace) Console.Error.WriteLine("Achernar job: suspended process created");
+      if (trace) Console.Error.WriteLine("Aelunae job: suspended process created");
       // No code runs before assignment. Assignment failure never falls back to an unrestricted process.
       Check(AssignProcessToJobObject(job, info.Process));
-      if (trace) Console.Error.WriteLine("Achernar job: process assigned");
+      if (trace) Console.Error.WriteLine("Aelunae job: process assigned");
       Check(ResumeThread(info.Thread) != 0xffffffff); resumed = true;
-      if (trace) Console.Error.WriteLine("Achernar job: process resumed");
+      if (trace) Console.Error.WriteLine("Aelunae job: process resumed");
       Check(WaitForSingleObject(info.Process, 0xffffffff) == 0);
-      if (trace) Console.Error.WriteLine("Achernar job: process exited");
+      if (trace) Console.Error.WriteLine("Aelunae job: process exited");
       uint exit; Check(GetExitCodeProcess(info.Process, out exit)); return unchecked((int)exit);
     } finally {
       if (!resumed && info.Process != IntPtr.Zero) TerminateProcess(info.Process, 1);
@@ -94,15 +94,15 @@ public static class AchernarJob {
 try { Add-Type -TypeDefinition $source } catch {
   $userTemp = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Temp'
   if (-not (Test-Path -LiteralPath $userTemp -PathType Container) -or $env:TEMP -eq $userTemp) { throw }
-  if ($config.trace) { [Console]::Error.WriteLine('Achernar job: retrying compile in user temp') }
+  if ($config.trace) { [Console]::Error.WriteLine('Aelunae job: retrying compile in user temp') }
   $env:TEMP = $userTemp; $env:TMP = $userTemp
   Add-Type -TypeDefinition $source
 }
-if ($config.trace) { [Console]::Error.WriteLine('Achernar job: helper compiled') }
+if ($config.trace) { [Console]::Error.WriteLine('Aelunae job: helper compiled') }
 try {
   $executable = (Get-Command -Name $config.command -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
-  if ($config.trace) { [Console]::Error.WriteLine('Achernar job: executable resolved') }
-  $result = [AchernarJob]::Run($executable, [string[]]$config.args, [string]$config.cwd, [uint32]$config.processes, [uint64]$config.memoryBytes, [bool]$config.trace)
+  if ($config.trace) { [Console]::Error.WriteLine('Aelunae job: executable resolved') }
+  $result = [AelunaeJob]::Run($executable, [string[]]$config.args, [string]$config.cwd, [uint32]$config.processes, [uint64]$config.memoryBytes, [bool]$config.trace)
   exit $result
 } catch {
   [Console]::Error.WriteLine('Windows Job Object could not execute the command; no host fallback: ' + $_.Exception.Message)

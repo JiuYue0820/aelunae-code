@@ -2,21 +2,21 @@
 
 ## VS Code
 
-Install `achernar` on PATH, then run `achernar ide` inside a project to preview
+Install `aelunae` on PATH, then run `aelunae ide` inside a project to preview
 three process tasks: interactive chat, read-only review and project inspection.
-`achernar ide --write` merges missing tasks into `.vscode/tasks.json`. Existing
+`aelunae ide --write` merges missing tasks into `.vscode/tasks.json`. Existing
 labels are preserved and subsequent runs are idempotent. Files containing JSON
 comments are left untouched; merge the displayed preview manually.
 
-Use **Terminal → Run Task → Achernar: chat**. The launch root is `${workspaceFolder}`.
+Use **Terminal → Run Task → Aelunae: chat**. The launch root is `${workspaceFolder}`.
 This is integrated-terminal task support, not a VS Code marketplace extension.
 
 ## Share Skills and plugins
 
 ```sh
-achernar extensions pack ./my-skill --kind skills --out my-skill.achernar.json
-achernar extensions pack ./my-plugin --kind plugins --out my-plugin.achernar.json
-achernar extensions import ./my-plugin.achernar.json
+aelunae extensions pack ./my-skill --kind skills --out my-skill.aelunae.json
+aelunae extensions pack ./my-plugin --kind plugins --out my-plugin.aelunae.json
+aelunae extensions import ./my-plugin.aelunae.json
 ```
 
 A Skill needs `SKILL.md`; a plugin needs `README.md`. Plugin `.mcp.json` uses the

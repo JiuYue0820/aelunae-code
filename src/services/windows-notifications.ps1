@@ -1,6 +1,6 @@
 param(
   [ValidateSet('show', 'register')][string]$Action = 'show',
-  [ValidateSet('Achernar.Code', 'Achernar.Desktop')][string]$AppId = 'Achernar.Code'
+  [ValidateSet('Aelunae.Code', 'Aelunae.Desktop')][string]$AppId = 'Aelunae.Code'
 )
 $ErrorActionPreference = 'Stop'
 [Console]::InputEncoding = New-Object System.Text.UTF8Encoding($false)
@@ -9,7 +9,7 @@ try {
   # Register only this app for the current user. Do not change global banner,
   # sound, Focus Assist or lock-screen preferences.
   $registration = 'HKCU:\Software\Classes\AppUserModelId\' + $AppId
-  $displayName = if ($AppId -eq 'Achernar.Code') { 'Achernar Code' } else { 'Achernar' }
+  $displayName = if ($AppId -eq 'Aelunae.Code') { 'Aelunae Code' } else { 'Aelunae' }
   if (-not (Test-Path -LiteralPath $registration)) { New-Item -Path $registration -Force | Out-Null }
   if ((Get-ItemProperty -LiteralPath $registration -Name DisplayName -ErrorAction SilentlyContinue).DisplayName -ne $displayName) {
     New-ItemProperty -LiteralPath $registration -Name DisplayName -Value $displayName -PropertyType String -Force | Out-Null

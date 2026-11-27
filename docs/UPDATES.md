@@ -1,30 +1,32 @@
 # CLI distribution and updates
 
-Only `achernar-code` is published. The Electron entry points, renderer, pets, native desktop control and private user state are excluded. The development workspace builds a standalone tree with `scripts/prepare-cli-publish.js`; publish from that tree's GitHub repository, never from the desktop root package.
+The publishable package is `aelunae-code`. The Electron entry points, renderer, pets, native desktop control and private user state are excluded. The development workspace builds a standalone tree with `scripts/prepare-cli-publish.js`; publish from that tree's GitHub repository, never from the desktop root package.
+
+For the current GitHub installation instructions, see the [README](../README.md#install).
 
 ## User flow
 
 Once a release exists on npm:
 
 ```powershell
-npm install --global achernar-code
-achernar --version
-achernar update
-achernar update --install
+npm install --global aelunae-code
+aelunae --version
+aelunae update
+aelunae update --install
 ```
 
-For previews use `npm install --global achernar-code@next`. In the interactive CLI, `/update` checks for a release and offers installation or notification settings. `achernar update --channel next` explicitly checks previews.
+For previews use `npm install --global aelunae-code@next`. In the interactive CLI, `/update` checks for a release and offers installation or notification settings. `aelunae update --channel next` explicitly checks previews.
 
 Startup checks at most once a day per installed version/channel, with a six-second timeout. Only the package name is requested from the official npm registry; no task text, paths, keys or conversations are sent. An offline check never prevents starting a task. Checks notify; they do not install in the background.
 
-The updater pins the version returned by the official registry. It does not downgrade. A preview installation also recognizes a newer stable release. Restart after installation. Models and conversations remain in `ACHERNAR_CLI_HOME` (default `~/.achernar-cli`). A source-linked `achernar` launcher is identified as a development checkout and is not replaced by the interactive updater.
+The updater pins the version returned by the official registry. It does not downgrade. A preview installation also recognizes a newer stable release. Restart after installation. Models and conversations remain in `AELUNAE_CLI_HOME` (default `~/.aelunae-cli`). A source-linked `aelunae` launcher is identified as a development checkout and is not replaced by the interactive updater.
 
 To return to a known version explicitly, install that version with npm. This is a manual rollback; the automatic checker will not suggest older versions.
 
 ## Maintainer setup
 
 1. Authenticate to the CLI GitHub repository and npm account. The first npm publication may need an interactive `npm publish --tag next --access public` from the verified standalone release directory with the account's required two-factor authentication.
-2. In the npm package settings, add a GitHub Actions trusted publisher for owner `JiuYue0820`, repository `achernar-code`, workflow `publish.yml`, environment `npm`. Create the corresponding GitHub environment and set the repository variable `ACHERNAR_NPM_PUBLISH_ENABLED=true` after setup. Until then, tags still run validation but do not attempt an unauthenticated npm publication.
+2. In the npm package settings, add a GitHub Actions trusted publisher for owner `JiuYue0820`, repository `aelunae-code`, workflow `publish.yml`, environment `npm`. Create the corresponding GitHub environment and set the repository variable `AELUNAE_NPM_PUBLISH_ENABLED=true` after setup. Until then, tags still run validation but do not attempt an unauthenticated npm publication.
 3. Keep `package.json` and `package-lock.json` at the same version. Previews must have `publishConfig.tag: next`; stable releases use `latest`. Do not overwrite an existing version.
 4. Push the CLI-only source and a matching version tag such as `v0.2.0-rc.6`. The workflow rejects a tag/version mismatch or desktop entry points.
 5. Wait for the release validation matrix (Windows/macOS/Linux, Node 22/24), lint, format, tests, fixture evaluation and installed-package checks.

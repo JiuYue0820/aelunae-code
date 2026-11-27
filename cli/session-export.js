@@ -72,7 +72,7 @@ async function exportSession(session, destination, options = {}) {
     attachments: true,
   });
   const document = {
-    format: 'achernar-session',
+    format: 'aelunae-session',
     version: 1,
     exportedAt: new Date().toISOString(),
     redacted: true,

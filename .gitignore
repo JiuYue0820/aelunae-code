@@ -5,7 +5,7 @@ node_modules/
 /coverage/
 /memory/
 /.claude/
-/.achernar/
+/.aelunae/
 *.log
 *.tmp
 *.tgz

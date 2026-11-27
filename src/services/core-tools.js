@@ -28,10 +28,10 @@ const { projectPath } = require('./project-path');
 async function readWeb(args, signal, fetchPage = fetch) {
   const { parseHTML } = await import('linkedom');
   if (args.action === 'search') {
-    const { searchWeb } = require('../../extensions/plugins/achernar/achernar-web-search/search');
+    const { searchWeb } = require('../../extensions/plugins/aelunae/aelunae-web-search/search');
     const found = await searchWeb({ query: args.query }, async url => {
       signal.throwIfAborted();
-      const response = await fetchPage(url.toString(), { headers: { 'User-Agent': 'Achernar-Web-Search/1.0', Accept: 'text/html,application/rss+xml,application/xml;q=0.9,*/*;q=0.5' }, signal: AbortSignal.any([signal, AbortSignal.timeout(12000)]) });
+      const response = await fetchPage(url.toString(), { headers: { 'User-Agent': 'Aelunae-Web-Search/1.0', Accept: 'text/html,application/rss+xml,application/xml;q=0.9,*/*;q=0.5' }, signal: AbortSignal.any([signal, AbortSignal.timeout(12000)]) });
       if (!response.ok) throw new Error('Search HTTP ' + response.status);
       let bytes = 0;
       const chunks = [];

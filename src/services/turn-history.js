@@ -9,7 +9,7 @@ const depth = file => file.split(/[\\/]/).length;
 function createTurnHistory(dataRoot, { maxBytes = 256 * 1024 * 1024, maxEntries = 20000, excludePaths = [] } = {}) {
   const directory = path.resolve(dataRoot, 'turn-history');
   const objects = path.join(directory, 'objects'), turns = path.join(directory, 'turns'), transactions = path.join(directory, 'transactions');
-  const excluded = new Set(['achernar-state.json', 'achernar-state.json.tmp', 'provider-keys.json', 'provider-keys.json.tmp'].map(name => path.resolve(dataRoot, name)));
+  const excluded = new Set(['aelunae-state.json', 'aelunae-state.json.tmp', 'provider-keys.json', 'provider-keys.json.tmp'].map(name => path.resolve(dataRoot, name)));
   const safeId = id => { if (!/^[a-zA-Z0-9_-]{1,120}$/.test(id || '')) throw new Error('快照 ID 无效'); return id; };
   const objectPath = hash => { if (!/^[a-f0-9]{64}$/.test(hash || '')) throw new Error('文件快照损坏'); return path.join(objects, hash); };
   async function json(file, value) {
@@ -129,7 +129,7 @@ function createTurnHistory(dataRoot, { maxBytes = 256 * 1024 * 1024, maxEntries 
       if (stat.isDirectory()) await fs.rmdir(file); else await fs.unlink(file);
     } else if (value.type === 'directory') await fs.mkdir(file);
     else if (value.type === 'file') {
-      const temp = path.join(path.dirname(file), '.achernar-restore-' + randomUUID());
+      const temp = path.join(path.dirname(file), '.aelunae-restore-' + randomUUID());
       try { await fs.copyFile(objectPath(value.hash), temp); await fs.chmod(temp, value.mode); await fs.rename(temp, file); }
       finally { await fs.unlink(temp).catch(error => { if (error.code !== 'ENOENT') throw error; }); }
     } else throw new Error('符号链接或特殊文件不支持自动撤销');
